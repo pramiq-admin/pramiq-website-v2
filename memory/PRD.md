@@ -21,10 +21,14 @@ Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq
 - Live cookie consent manager ported (`public/assets/consent/*`, `public/assets/legal/legal.config.json`), restyled to brand; "Cookie Settings" in footer and in Cookie Policy opens preferences.
 - Footer: legal links, CIN, Cookie Settings.
 
+## Implemented (2026-11-18, iteration 3) — Remaining legal pages
+- /legal/terms-and-disclaimer, /legal/security-policy, /legal/accessibility (verbatim from live) and /legal/data-request (native form: validation, honeypot, consent, PRQ-DSR reference, pre-filled mailto to admin@pramiq.in — same behaviour as live; no DB write).
+- All in-policy cross-links now resolve; footer legal row lists all 7 documents.
+
 ## Known issues / notes
 - SECURITY: anon key can currently SELECT and DELETE rows in `sales_enquiries` (RLS not insert-only). Owner must fix in Supabase.
 - Team bios for Shobhraj Parihar & Sahil Chandel, LinkedIn URLs: placeholders (live site had none).
-- Insights/Careers pages are placeholders. Terms & Disclaimer, Security Policy, Data Rights Request, Accessibility pages not migrated yet — references to them in legal text render as plain text (no link).
+- Insights/Careers pages are placeholders. Terms page keeps the live site's "[CONFIRM: add registered / pending registration status once trademarks are filed.]" note (owner to resolve).
 
 ## Backlog
 - P0: Lock RLS to insert-only (owner action).

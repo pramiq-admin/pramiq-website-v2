@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { LEGAL_ROUTES } from "./legalRoutes";
+import { DataRequestForm } from "./DataRequestForm";
 
 const key = (n, i) => `${typeof n === "string" ? "s" : n.t}-${i}`;
 
@@ -44,6 +45,8 @@ const Node = ({ n }) => {
         : <span className="font-medium text-[#1D1D1F]">{kids}</span>;
     case "button": return <button type="button" data-open-prefs data-testid="legal-cookie-settings" className="font-medium text-[#1C3FA0] underline decoration-[#1C3FA0]/30 underline-offset-4">{kids}</button>;
     case "Table": return <LegalTable n={n} />;
+    case "form": return <DataRequestForm />;
+    case "Placeholder": return <span className="mx-1 inline-flex rounded-md bg-amber-100 px-2 py-0.5 align-baseline text-[12px] font-medium text-amber-900">{n.text}</span>;
     case "ChangeLog":
       return (
         <section className="mt-16 border-t border-black/[0.08] pt-10">

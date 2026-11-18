@@ -1910,6 +1910,1760 @@
      ]
     }
    ]
+  },
+  "TermsDisclaimer": {
+   "t": "Layout",
+   "slug": "terms-and-disclaimer",
+   "pageTitle": "Terms of Use & Legal Disclaimer",
+   "metaDescription": "The terms that govern your use of the PramIQ website, including disclaimers, intellectual property, acceptable use and limitation of liability.",
+   "summaryLine": "The rules for using our website and the limits of what it offers.",
+   "toc": [
+    {
+     "id": "acceptance",
+     "label": "1. Acceptance of these terms"
+    },
+    {
+     "id": "information-only",
+     "label": "2. Information only; no professional advice"
+    },
+    {
+     "id": "ai-related-content",
+     "label": "3. AI-related content"
+    },
+    {
+     "id": "intellectual-property",
+     "label": "4. Intellectual property"
+    },
+    {
+     "id": "acceptable-use",
+     "label": "5. Acceptable use"
+    },
+    {
+     "id": "information-you-submit",
+     "label": "6. Information you submit"
+    },
+    {
+     "id": "third-party-links",
+     "label": "7. Third-party links and content"
+    },
+    {
+     "id": "disclaimer-warranties",
+     "label": "8. Disclaimer of warranties"
+    },
+    {
+     "id": "limitation-liability",
+     "label": "9. Limitation of liability"
+    },
+    {
+     "id": "indemnity",
+     "label": "10. Indemnity"
+    },
+    {
+     "id": "availability-changes",
+     "label": "11. Availability and changes"
+    },
+    {
+     "id": "governing-law",
+     "label": "12. Governing law and jurisdiction"
+    },
+    {
+     "id": "general",
+     "label": "13. General"
+    },
+    {
+     "id": "contact",
+     "label": "14. Contact"
+    }
+   ],
+   "c": [
+    {
+     "t": "Heading",
+     "id": "acceptance",
+     "level": 2,
+     "c": [
+      "1. Acceptance of these terms"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "These terms govern your access to and use of ",
+      {
+       "t": "a",
+       "href": "https://www.pramiq.in",
+       "c": [
+        "https://www.pramiq.in"
+       ]
+      },
+      " (the",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "\"Website\""
+       ]
+      },
+      "), operated by ",
+      "PramIQ Technologies Private Limited",
+      " (",
+      {
+       "t": "strong",
+       "c": [
+        "\"PramIQ\""
+       ]
+      },
+      ",",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "\"we\""
+       ]
+      },
+      ", ",
+      {
+       "t": "strong",
+       "c": [
+        "\"us\""
+       ]
+      },
+      "). By accessing or using the Website you agree to these terms. If you do not agree, please do not use the Website."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "These terms apply to the Website only. Use of PramIQ products and services is governed by the separate agreement between PramIQ and the customer, which prevails if there is a conflict."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "information-only",
+     "level": 2,
+     "c": [
+      "2. Information only; no professional advice"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The Website provides general information about PramIQ and its offerings. It is not an offer, a contract, or a commitment to provide any product or service. Content is not legal, financial, technical or other professional advice and should not be relied on as such. Product descriptions, features, timelines and roadmaps may change without notice."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "ai-related-content",
+     "level": 2,
+     "c": [
+      "3. AI-related content"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Some Website content, demonstrations or examples may illustrate AI capabilities. AI-generated outputs can be incomplete or inaccurate, and results in a live environment depend on data quality, configuration and use case. Examples shown on the Website are illustrative and are not a guarantee of performance, accuracy or outcomes."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "intellectual-property",
+     "level": 2,
+     "c": [
+      "4. Intellectual property"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The Website and its content, including text, graphics, logos, icons, images, software, designs and the selection and arrangement of them, are owned by or licensed to PramIQ and are protected by copyright, trademark and other intellectual property laws. \"PramIQ\" and related names and logos are trademarks of ",
+      "PramIQ Technologies Private Limited",
+      ".",
+      " ",
+      {
+       "t": "Placeholder",
+       "text": "[CONFIRM: add \"registered\" or \"pending registration\" status once trademarks are filed.]"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "You may view the Website and print or download extracts for your own internal, non-commercial use, provided you keep all copyright and proprietary notices intact. Except as expressly permitted, you may not copy, modify, distribute, publish, sell, create derivative works from, or reverse engineer any part of the Website without our prior written permission."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Other names, logos and trademarks on the Website belong to their respective owners."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "acceptable-use",
+     "level": 2,
+     "c": [
+      "5. Acceptable use"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "You agree not to:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "use the Website in violation of any law or regulation;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "attempt to gain unauthorised access to the Website, our systems or other users' data;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "introduce viruses, malware or other harmful or disruptive code;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "scrape, harvest or extract data at scale by automated means without our written permission, or overload or interfere with the Website's operation;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "impersonate any person or organisation, or misrepresent your affiliation;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "submit false, misleading, infringing or unlawful content; or"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "use the Website to develop a competing product by copying our content or functionality."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We may restrict or block access to the Website if we reasonably believe these terms are being breached or to protect the Website and its users."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "information-you-submit",
+     "level": 2,
+     "c": [
+      "6. Information you submit"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "If you send us information through forms or email (for example, an enquiry), you confirm it is accurate and that you have the right to provide it. We handle personal data in line with our",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/privacy-notice",
+       "c": [
+        "Privacy Notice"
+       ]
+      },
+      ". Do not send us confidential or sensitive information through the Website forms unless we have agreed in writing how it will be protected. Feedback or suggestions you give us about our offerings may be used by us without restriction or obligation to you."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "third-party-links",
+     "level": 2,
+     "c": [
+      "7. Third-party links and content"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The Website may contain links to third-party websites, resources or embedded content. They are provided for convenience. We do not control or endorse them and are not responsible for their content, availability or practices. Accessing them is at your own risk and subject to their terms."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "disclaimer-warranties",
+     "level": 2,
+     "c": [
+      "8. Disclaimer of warranties"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "To the fullest extent permitted by law, the Website and its content are provided",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "\"as is\" and \"as available\""
+       ]
+      },
+      " without warranties of any kind, whether express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose, non-infringement, or uninterrupted or error-free operation. We do not warrant that the Website will be free of viruses or other harmful components, or that defects will be corrected."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "limitation-liability",
+     "level": 2,
+     "c": [
+      "9. Limitation of liability"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "To the fullest extent permitted by law, PramIQ and its directors, officers, employees and agents will not be liable for any indirect, incidental, special, consequential or punitive damages, or for loss of profits, revenue, data, goodwill or business opportunity, arising out of or in connection with your use of, or inability to use, the Website, even if advised of the possibility of such damages. Where liability cannot be excluded, our total liability for all claims relating to the Website is limited to INR 10,000. Nothing in these terms excludes liability that cannot be excluded under applicable law, including liability for fraud or wilful misconduct.",
+      " ",
+      {
+       "t": "Placeholder",
+       "text": "[CONFIRM: lawyer to approve the cap amount]"
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "indemnity",
+     "level": 2,
+     "c": [
+      "10. Indemnity"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "You agree to indemnify and hold harmless PramIQ and its directors, officers, employees and agents from claims, losses and expenses (including reasonable legal fees) arising from your breach of these terms or your misuse of the Website."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "availability-changes",
+     "level": 2,
+     "c": [
+      "11. Availability and changes"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We may modify, suspend or discontinue any part of the Website at any time without notice. We may update these terms from time to time; the updated version applies from the date it is posted, shown by the \"Last updated\" date. Your continued use after that date means you accept the updated terms."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "governing-law",
+     "level": 2,
+     "c": [
+      "12. Governing law and jurisdiction"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "These terms are governed by the laws of India. Subject to any mandatory rights you may have under the law of your country of residence, the courts at ",
+      "Ghaziabad",
+      ", India have exclusive jurisdiction over any dispute arising out of or in connection with these terms or the Website. Before starting formal proceedings, the parties will try in good faith to resolve the dispute through discussions for at least 30 days."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "general",
+     "level": 2,
+     "c": [
+      "13. General"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "If any provision of these terms is held invalid or unenforceable, the rest remain in effect. Our failure to enforce a right is not a waiver of it. You may not assign these terms without our consent; we may assign them to an affiliate or successor. These terms, together with the Privacy Notice and Cookie Policy, are the entire agreement between you and PramIQ regarding the Website."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "contact",
+     "level": 2,
+     "c": [
+      "14. Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "PramIQ Technologies Private Limited",
+      "",
+      " · Email:",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "ChangeLog",
+     "entries": [
+      {
+       "date": "10 November 2026",
+       "version": "1.0",
+       "summary": "Initial publication of Terms of Use & Legal Disclaimer."
+      }
+     ]
+    }
+   ]
+  },
+  "SecurityPolicy": {
+   "t": "Layout",
+   "slug": "security-policy",
+   "pageTitle": "Security Policy",
+   "metaDescription": "How PramIQ protects information through governance, technical safeguards and incident response, and how to report a security vulnerability responsibly.",
+   "summaryLine": "Our approach to protecting information, and how to report a vulnerability.",
+   "toc": [
+    {
+     "id": "our-commitment",
+     "label": "1. Our commitment"
+    },
+    {
+     "id": "governance-and-risk",
+     "label": "2. Governance and risk management"
+    },
+    {
+     "id": "people",
+     "label": "3. People"
+    },
+    {
+     "id": "access-control",
+     "label": "4. Access control and identity"
+    },
+    {
+     "id": "data-protection",
+     "label": "5. Data protection"
+    },
+    {
+     "id": "secure-development",
+     "label": "6. Secure development"
+    },
+    {
+     "id": "infrastructure",
+     "label": "7. Infrastructure and network security"
+    },
+    {
+     "id": "monitoring",
+     "label": "8. Monitoring, logging and vulnerability management"
+    },
+    {
+     "id": "resilience",
+     "label": "9. Backup, resilience and business continuity"
+    },
+    {
+     "id": "incident-response",
+     "label": "10. Incident response"
+    },
+    {
+     "id": "third-party",
+     "label": "11. Third-party and supplier security"
+    },
+    {
+     "id": "physical-security",
+     "label": "12. Physical security"
+    },
+    {
+     "id": "shared-responsibility",
+     "label": "13. Shared responsibility"
+    },
+    {
+     "id": "responsible-disclosure",
+     "label": "14. Responsible disclosure"
+    },
+    {
+     "id": "contact",
+     "label": "15. Contact"
+    },
+    {
+     "id": "changes",
+     "label": "16. Changes to this policy"
+    }
+   ],
+   "c": [
+    {
+     "t": "Heading",
+     "id": "our-commitment",
+     "level": 2,
+     "c": [
+      "1. Our commitment"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Security is central to the trust our customers place in PramIQ. We protect the confidentiality, integrity and availability of information through a risk-based security programme that covers people, processes and technology. This page summarises our approach for visitors, customers and security researchers. Customer-specific security commitments are set out in customer agreements."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "governance-and-risk",
+     "level": 2,
+     "c": [
+      "2. Governance and risk management"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Executive ownership of information security, with defined roles and responsibilities."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Security and privacy requirements are considered in product and business decisions."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Periodic risk assessments, with risks tracked, prioritised and treated."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Policies are reviewed at least annually and when circumstances change."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Our practices are informed by recognised frameworks such as ISO/IEC 27001 and the OWASP guidelines."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "people",
+     "level": 2,
+     "c": [
+      "3. People"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Confidentiality obligations for employees and contractors."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Security and privacy awareness training at onboarding and at regular intervals."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Access is granted on a need-to-know basis and removed promptly when roles change or people leave."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "access-control",
+     "level": 2,
+     "c": [
+      "4. Access control and identity"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Least-privilege access and role-based permissions."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Strong authentication, with multi-factor authentication (MFA) for administrative and remote access to production systems."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Unique user accounts; shared credentials are not permitted."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Regular access reviews."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "data-protection",
+     "level": 2,
+     "c": [
+      "5. Data protection"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Encryption in transit:"
+         ]
+        },
+        " TLS 1.2 or higher for the Website and our services."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Encryption at rest:"
+         ]
+        },
+        " Industry-standard encryption for sensitive data stores and backups."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Secrets management:"
+         ]
+        },
+        " Credentials, keys and tokens are stored in protected secret stores, not in source code."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Data minimisation:"
+         ]
+        },
+        " We collect and keep only what is needed."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Data segregation:"
+         ]
+        },
+        " Customer environments are logically separated."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Customer data and AI:"
+         ]
+        },
+        " Customer data is used only to provide the contracted services, and is not used to train models for other customers without the customer's explicit agreement."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "secure-development",
+     "level": 2,
+     "c": [
+      "6. Secure development"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Secure coding standards and peer code review."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Source code and dependency scanning to find known vulnerabilities."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Separate development, testing and production environments."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Changes are tracked, tested and approved before release, with the ability to roll back."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "infrastructure",
+     "level": 2,
+     "c": [
+      "7. Infrastructure and network security"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Hosting with reputable providers that maintain independent security assurance."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Network segmentation, firewalls and hardened configurations."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Timely patching of operating systems, frameworks and libraries, prioritised by severity."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "HTTPS enforced on the Website, with modern security headers where supported (for example HSTS, Content-Security-Policy, X-Content-Type-Options)."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Malware protection and endpoint security on company devices."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "monitoring",
+     "level": 2,
+     "c": [
+      "8. Monitoring, logging and vulnerability management"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Logging of security-relevant events with protected, access-controlled storage."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Monitoring and alerting for suspicious activity."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Regular vulnerability scanning, and periodic independent penetration testing for key systems."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Identified vulnerabilities are triaged and remediated based on risk."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "resilience",
+     "level": 2,
+     "c": [
+      "9. Backup, resilience and business continuity"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Regular, encrypted backups with periodic restore testing."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Documented business continuity and disaster recovery plans for critical services."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "incident-response",
+     "level": 2,
+     "c": [
+      "10. Incident response"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We maintain an incident response process that covers detection, triage, containment, eradication, recovery and post-incident review. If an incident affects personal data or customer data, we will notify affected customers and individuals, and report to the relevant regulators (including the Data Protection Board of India and CERT-In where applicable), within the timelines required by law and our contracts."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "third-party",
+     "level": 2,
+     "c": [
+      "11. Third-party and supplier security"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We assess vendors that handle data or support our services, require appropriate contractual security and confidentiality commitments, and review them periodically."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "physical-security",
+     "level": 2,
+     "c": [
+      "12. Physical security"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Offices restrict access to authorised personnel. For on-premises or private deployments, physical security of customer-controlled infrastructure is the customer's responsibility unless the contract states otherwise."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "shared-responsibility",
+     "level": 2,
+     "c": [
+      "13. Shared responsibility"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Security is a shared effort. Customers are responsible for protecting their own credentials, managing user access, configuring their environment appropriately, and ensuring they have the right to process the data they submit. Please tell us promptly about any suspected unauthorised access to your account."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "responsible-disclosure",
+     "level": 2,
+     "c": [
+      "14. Responsible disclosure"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We welcome reports from security researchers and users who find potential vulnerabilities in our Website or services."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "How to report:"
+       ]
+      },
+      " Email",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        {
+         "t": "a",
+         "href": "mailto:admin@pramiq.in",
+         "c": [
+          "admin@pramiq.in"
+         ]
+        }
+       ]
+      },
+      " ",
+      "with:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "a clear description of the issue and its potential impact;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "the affected URL, system or component;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "step-by-step instructions or proof of concept that allows us to reproduce it; and"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "your contact details, and whether you would like to be credited."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "What we ask of you (please):"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Act in good faith and avoid privacy violations, data destruction or disruption of services."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Access only what is necessary to demonstrate the issue; stop and report if you encounter personal data."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Do not use social engineering, phishing or physical attacks."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Do not run denial-of-service tests, spam or automated scans that generate heavy traffic."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Give us a reasonable period to fix the issue before public disclosure. We ask for at least 90 days, and will keep you updated."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "What you can expect from us:"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "Acknowledgement within ",
+        {
+         "t": "strong",
+         "c": [
+          "3 business days"
+         ]
+        },
+        "."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "A triage update within ",
+        {
+         "t": "strong",
+         "c": [
+          "10 business days"
+         ]
+        },
+        ", and regular status updates until the issue is resolved."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "We will not pursue legal action against researchers who follow this policy in good faith. This commitment does not apply to activity that is unlawful beyond the scope described here, or that harms our users or customers."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "Credit in a thanks note if you wish. We do not currently run a paid bug bounty."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Out of scope:"
+       ]
+      },
+      " Findings from automated scanners without a demonstrated impact, missing best-practice headers without exploitability, self-XSS, clickjacking on pages with no sensitive actions, rate-limiting on non-sensitive forms, spam or social engineering, issues in third-party services we do not control, and reports on outdated browsers."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "contact",
+     "level": 2,
+     "c": [
+      "15. Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Security reports: ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      " · General:",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      {
+       "t": "br"
+      },
+      "Our security contact details are also published at",
+      " ",
+      {
+       "t": "a",
+       "href": "/.well-known/security.txt",
+       "c": [
+        {
+         "t": "code",
+         "c": [
+          "/.well-known/security.txt"
+         ]
+        }
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "changes",
+     "level": 2,
+     "c": [
+      "16. Changes to this policy"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We review this policy periodically and may update it as our practices evolve. See the \"Last updated\" date above."
+     ]
+    }
+   ]
+  },
+  "AccessibilityStatement": {
+   "t": "Layout",
+   "slug": "accessibility",
+   "pageTitle": "Accessibility Statement",
+   "metaDescription": "PramIQ Technologies Private Limited is committed to making its website accessible to everyone under WCAG 2.1 Level AA.",
+   "summaryLine": "Our commitment to making www.pramiq.in accessible to everyone.",
+   "toc": [
+    {
+     "id": "commitment",
+     "label": "Our commitment"
+    },
+    {
+     "id": "what-we-do",
+     "label": "What we do"
+    },
+    {
+     "id": "known-limitations",
+     "label": "Known limitations"
+    },
+    {
+     "id": "feedback",
+     "label": "Feedback"
+    }
+   ],
+   "c": [
+    {
+     "t": "Heading",
+     "id": "commitment",
+     "level": 2,
+     "c": [
+      "Our commitment"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "PramIQ Technologies Private Limited",
+      " is committed to making ",
+      {
+       "t": "a",
+       "href": "https://www.pramiq.in",
+       "c": [
+        "https://www.pramiq.in"
+       ]
+      },
+      " accessible to everyone, including people with disabilities. We aim to meet the",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "Web Content Accessibility Guidelines (WCAG) 2.1 Level AA"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "what-we-do",
+     "level": 2,
+     "c": [
+      "What we do"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We use semantic HTML and clear headings; support keyboard navigation and visible focus; provide text alternatives for meaningful images; keep sufficient colour contrast; support browser zoom and responsive layouts; and respect users' reduced-motion and dark-mode preferences."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "known-limitations",
+     "level": 2,
+     "c": [
+      "Known limitations"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Some older content or third-party embedded components may not yet fully meet these standards. We are working to improve them."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "feedback",
+     "level": 2,
+     "c": [
+      "Feedback"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "If you have difficulty using any part of the Website or need information in another format, email",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      " with the page address and a description of the problem. We aim to respond within 5 business days."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "This statement was last reviewed on ",
+      "10 November 2026",
+      "."
+     ]
+    }
+   ]
+  },
+  "DataRequest": {
+   "t": "Layout",
+   "slug": "data-request",
+   "pageTitle": "Data Rights Request",
+   "metaDescription": "Submit a request to access, correct, delete, or restrict the use of your personal data held by PramIQ Technologies Private Limited.",
+   "summaryLine": "Exercise your privacy rights under applicable data protection laws.",
+   "toc": [
+    {
+     "id": "submit-request",
+     "label": "Submit a request"
+    },
+    {
+     "id": "what-happens-next",
+     "label": "What happens next"
+    }
+   ],
+   "c": [
+    {
+     "t": "p",
+     "c": [
+      "Use this form to ask us to access, correct, delete or restrict the use of your personal data, or to withdraw your consent. We will verify your identity and respond within 30 days, or sooner if the law requires."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Please do not submit government-issued identification numbers (such as Aadhaar, PAN, or passport numbers) in this form."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "submit-request",
+     "level": 2,
+     "c": [
+      "Submit a request"
+     ]
+    },
+    {
+     "t": "form",
+     "c": [
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "label",
+         "c": [
+          "Leave this field blank"
+         ]
+        },
+        {
+         "t": "input",
+         "id": "dsr-company-website"
+        }
+       ]
+      },
+      "",
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            "Full name ",
+            {
+             "t": "span",
+             "c": [
+              "*"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "input",
+           "id": "dsr-name"
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            "Email address ",
+            {
+             "t": "span",
+             "c": [
+              "*"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "input",
+           "id": "dsr-email"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            "Country / state of residence ",
+            {
+             "t": "span",
+             "c": [
+              "*"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "select",
+           "id": "dsr-country",
+           "c": [
+            {
+             "t": "option",
+             "c": [
+              "Select country or region..."
+             ]
+            },
+            [
+             {
+              "t": "option",
+              "c": [
+               "India"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "United Kingdom"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "European Economic Area (EU/EEA)"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "United States (California)"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "United States (Other)"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Singapore"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "United Arab Emirates"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Other"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            "Relationship to PramIQ"
+           ]
+          },
+          {
+           "t": "select",
+           "id": "dsr-relationship",
+           "c": [
+            {
+             "t": "option",
+             "c": [
+              "Select (optional)..."
+             ]
+            },
+            [
+             {
+              "t": "option",
+              "c": [
+               "Website visitor"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Prospect"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Customer contact"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Job applicant"
+              ]
+             },
+             {
+              "t": "option",
+              "c": [
+               "Other"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "fieldset",
+       "c": [
+        {
+         "t": "legend",
+         "c": [
+          "Request type ",
+          {
+           "t": "span",
+           "c": [
+            "*"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Access"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Correct"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Delete"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Withdraw consent"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Object/Restrict"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Portability"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "label",
+           "c": [
+            {
+             "t": "input"
+            },
+            {
+             "t": "span",
+             "c": [
+              "Other"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "label",
+           "c": [
+            "Details ",
+            {
+             "t": "span",
+             "c": [
+              "*"
+             ]
+            }
+           ]
+          },
+          {
+           "t": "span",
+           "c": [
+            "0",
+            "/2000"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "textarea",
+         "id": "dsr-details"
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "label",
+         "c": [
+          {
+           "t": "input"
+          },
+          {
+           "t": "span",
+           "c": [
+            "I agree that PramIQ may use the details above to handle my request, as described in the",
+            " ",
+            {
+             "t": "Link",
+             "to": "/legal/privacy-notice",
+             "c": [
+              "Privacy Notice"
+             ]
+            },
+            ". ",
+            {
+             "t": "span",
+             "c": [
+              "*"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "button",
+       "c": [
+        {
+         "t": "Icon"
+        },
+        {
+         "t": "span",
+         "c": [
+          "Submit Request"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "what-happens-next",
+     "level": 2,
+     "c": [
+      "What happens next"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "You will receive a unique reference number for tracking your request."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "We may contact you at the email address provided to verify your identity before fulfilling the request."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "We aim to respond within ",
+        {
+         "t": "strong",
+         "c": [
+          "30 days"
+         ]
+        },
+        ", or sooner where required by applicable law."
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

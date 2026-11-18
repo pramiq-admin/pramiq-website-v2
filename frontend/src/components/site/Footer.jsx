@@ -36,9 +36,14 @@ export const Footer = () => (
         <Col title="Frameworks" links={[...FRAMEWORKS.map((f) => ({ label: f.name, to: `/frameworks/${f.slug}` })), { label: "Core Architecture", to: "/frameworks#architecture" }]} />
         <Col title="Sectors" links={SECTORS.map((s) => ({ label: s.name, to: `/sectors/${s.slug}` }))} />
         <Col title="Company" links={[{ label: "Company & Mission", to: "/about" }, { label: "Leadership & Team", to: "/about/team" }, { label: "Impact", to: "/impact" }, { label: "Partners & JVs", to: "/partners" }, { label: "Contact Us", to: "/contact" }]} />
-        <Col title="Resources" links={[{ label: "Insights / News", to: "/insights" }, { label: "Careers", to: "/careers" }, ...LEGAL_DOCS.map((d) => ({ label: d.label, to: d.path }))]} />
+        <Col title="Resources" links={[{ label: "Insights / News", to: "/insights" }, { label: "Careers", to: "/careers" }, { label: "Privacy Notice", to: "/legal/privacy-notice" }]} />
       </div>
-      <div className="mt-20 flex flex-col gap-3 border-t border-black/[0.06] pt-8 text-[13px] text-[#6E6E73] sm:flex-row sm:items-center sm:justify-between">
+      <nav aria-label="Legal" className="mt-16 flex flex-wrap gap-x-6 gap-y-2" data-testid="footer-legal-nav">
+        {LEGAL_DOCS.map((d) => (
+          <Link key={d.slug} to={d.path} data-testid={`footer-legal-${d.slug}`} className="text-[13px] text-[#424245] transition-colors hover:text-[#1C3FA0]">{d.label}</Link>
+        ))}
+      </nav>
+      <div className="mt-8 flex flex-col gap-3 border-t border-black/[0.06] pt-8 text-[13px] text-[#6E6E73] sm:flex-row sm:items-center sm:justify-between">
         <p data-testid="footer-legal">© 2026 PramIQ Technologies Private Limited. All rights reserved. <span className="whitespace-nowrap">CIN: {legal.company.cin}</span></p>
         <div className="flex items-center gap-6">
           <button type="button" data-open-prefs data-testid="footer-cookie-settings" className="text-[13px] text-[#6E6E73] transition-colors hover:text-[#1C3FA0]">Cookie Settings</button>
