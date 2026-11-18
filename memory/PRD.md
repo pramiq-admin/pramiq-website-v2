@@ -16,10 +16,15 @@ Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq
 - Pages: /frameworks (+ Core Architecture), /frameworks/:slug (hero slider, 2x2 bento, arch tabs + accordion, reference), /sectors, /sectors/:slug (Challenge→Module→Outcome), /impact (filter pills), /partners, /about, /about/team (portrait cards + profile drawer), /contact, /insights /careers /privacy placeholders.
 - Brief drawer + contact form: validation, honeypot + time-trap bot protection, loading/success/error states, context pre-selection. Verified real insert into Supabase.
 
+## Implemented (2026-11-18, iteration 2) — Legal pages
+- /legal/privacy-notice, /legal/cookie-policy, /legal/grievance-redressal migrated verbatim from live site bundles (converted to `src/data/legal.json`, rendered by `LegalRender.jsx`), with TOC, version/last-updated, change log. /privacy and /legal redirect to Privacy Notice.
+- Live cookie consent manager ported (`public/assets/consent/*`, `public/assets/legal/legal.config.json`), restyled to brand; "Cookie Settings" in footer and in Cookie Policy opens preferences.
+- Footer: legal links, CIN, Cookie Settings.
+
 ## Known issues / notes
 - SECURITY: anon key can currently SELECT and DELETE rows in `sales_enquiries` (RLS not insert-only). Owner must fix in Supabase.
 - Team bios for Shobhraj Parihar & Sahil Chandel, LinkedIn URLs: placeholders (live site had none).
-- Insights/Careers/Privacy pages are placeholders.
+- Insights/Careers pages are placeholders. Terms & Disclaimer, Security Policy, Data Rights Request, Accessibility pages not migrated yet — references to them in legal text render as plain text (no link).
 
 ## Backlog
 - P0: Lock RLS to insert-only (owner action).
