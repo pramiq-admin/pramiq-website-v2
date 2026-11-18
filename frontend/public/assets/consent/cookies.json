@@ -1,0 +1,11 @@
+[
+  {
+    "name": "pramiq_consent",
+    "provider": "PramIQ",
+    "category": "necessary",
+    "purpose": "Stores your cookie choices and the version of the policy you consented to",
+    "duration": "12 months",
+    "party": "first"
+  }
+]
+

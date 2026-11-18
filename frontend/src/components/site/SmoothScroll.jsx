@@ -6,7 +6,7 @@ export const SmoothScroll = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -100 } });
     window.__lenis = lenis;
     let id;
     const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };

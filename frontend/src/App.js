@@ -1,5 +1,5 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { BriefProvider } from "@/context/BriefContext";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -17,6 +17,7 @@ import Company from "@/pages/Company";
 import Team from "@/pages/Team";
 import Contact from "@/pages/Contact";
 import Utility from "@/pages/Utility";
+import Legal from "@/pages/Legal";
 
 function App() {
   return (
@@ -36,6 +37,9 @@ function App() {
             <Route path="/about" element={<Company />} />
             <Route path="/about/team" element={<Team />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/legal/:slug" element={<Legal />} />
+            <Route path="/legal" element={<Navigate to="/legal/privacy-notice" replace />} />
+            <Route path="/privacy" element={<Navigate to="/legal/privacy-notice" replace />} />
             <Route path="*" element={<Utility />} />
           </Routes>
         </main>

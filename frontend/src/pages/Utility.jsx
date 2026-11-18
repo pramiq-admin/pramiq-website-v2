@@ -4,7 +4,6 @@ import { PageHero } from "@/components/site/Sections";
 const PAGES = {
   "/insights": ["Insights / News", "Insights and news from PramIQ are coming soon.", "[Insights content to be added]"],
   "/careers": ["Careers", "Join the team engineering intelligence for the physical world.", "[Open roles to be added] — meanwhile, write to sales@pramiq.in."],
-  "/privacy": ["Privacy Policy", "How PramIQ Technologies handles your data under India's DPDP Act.", "[Privacy policy text to be migrated from the live site]"],
 };
 
 export default function Utility() {

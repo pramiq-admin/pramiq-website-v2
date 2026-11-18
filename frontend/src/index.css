@@ -88,6 +88,12 @@ body {
     .field:focus { background: #fff; box-shadow: 0 0 0 2px var(--royal); }
 }
 
+:root {
+    --pramiq-consent-bg: #1d1d1f;
+    --pramiq-consent-primary: #1c3fa0;
+    --pramiq-consent-primary-hover: #153285;
+}
+
 .marquee-track { animation: marquee 60s linear infinite; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { CONTACT, FRAMEWORKS, SECTORS } from "@/data/content";
+import { LEGAL_DOCS } from "./legalRoutes";
+import legal from "@/data/legal.json";
 
 const Col = ({ title, links }) => (
   <div>
@@ -34,11 +36,14 @@ export const Footer = () => (
         <Col title="Frameworks" links={[...FRAMEWORKS.map((f) => ({ label: f.name, to: `/frameworks/${f.slug}` })), { label: "Core Architecture", to: "/frameworks#architecture" }]} />
         <Col title="Sectors" links={SECTORS.map((s) => ({ label: s.name, to: `/sectors/${s.slug}` }))} />
         <Col title="Company" links={[{ label: "Company & Mission", to: "/about" }, { label: "Leadership & Team", to: "/about/team" }, { label: "Impact", to: "/impact" }, { label: "Partners & JVs", to: "/partners" }, { label: "Contact Us", to: "/contact" }]} />
-        <Col title="Resources" links={[{ label: "Insights / News", to: "/insights" }, { label: "Careers", to: "/careers" }, { label: "Privacy Policy", to: "/privacy" }]} />
+        <Col title="Resources" links={[{ label: "Insights / News", to: "/insights" }, { label: "Careers", to: "/careers" }, ...LEGAL_DOCS.map((d) => ({ label: d.label, to: d.path }))]} />
       </div>
       <div className="mt-20 flex flex-col gap-3 border-t border-black/[0.06] pt-8 text-[13px] text-[#6E6E73] sm:flex-row sm:items-center sm:justify-between">
-        <p data-testid="footer-legal">© 2026 PramIQ Technologies Private Limited. All rights reserved.</p>
-        <p className="font-medium text-[#1D1D1F]">Intelligence, Quantified.</p>
+        <p data-testid="footer-legal">© 2026 PramIQ Technologies Private Limited. All rights reserved. <span className="whitespace-nowrap">CIN: {legal.company.cin}</span></p>
+        <div className="flex items-center gap-6">
+          <button type="button" data-open-prefs data-testid="footer-cookie-settings" className="text-[13px] text-[#6E6E73] transition-colors hover:text-[#1C3FA0]">Cookie Settings</button>
+          <p className="font-medium text-[#1D1D1F]">Intelligence, Quantified.</p>
+        </div>
       </div>
     </div>
   </footer>

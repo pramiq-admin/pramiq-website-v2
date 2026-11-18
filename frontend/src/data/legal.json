@@ -1,0 +1,1915 @@
+{
+ "company": {
+  "companyName": "PramIQ Technologies Private Limited",
+  "brandName": "PramIQ",
+  "website": "https://www.pramiq.in",
+  "cin": "U62099UW2026PTC260421",
+  "registeredAddress": "",
+  "corporateAddress": "C–56/39, Sector-62, NOIDA - 201301",
+  "privacyEmail": "admin@pramiq.in",
+  "securityEmail": "admin@pramiq.in",
+  "grievanceOfficerName": "Avinash Kumar Srivastava",
+  "grievanceOfficerTitle": "Founder & CEO",
+  "grievanceEmail": "admin@pramiq.in",
+  "phone": "+91-9971015575",
+  "jurisdictionCity": "Ghaziabad",
+  "effectiveDate": "10 November 2026",
+  "analyticsTool": ""
+ },
+ "pages": {
+  "legal": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "privacy-notice": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "cookie-policy": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "terms-and-disclaimer": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "security-policy": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "grievance-redressal": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "data-request": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  },
+  "accessibility": {
+   "version": "1.0",
+   "lastUpdated": "2026-11-10"
+  }
+ },
+ "docs": {
+  "PrivacyNotice": {
+   "t": "Layout",
+   "slug": "privacy-notice",
+   "pageTitle": "Privacy Notice",
+   "metaDescription": "Learn how PramIQ Technologies Private Limited collects, uses, shares and protects personal data, and the rights and choices available to you.",
+   "summaryLine": "How we collect, use and protect your personal data.",
+   "toc": [
+    {
+     "id": "introduction",
+     "label": "1. Introduction"
+    },
+    {
+     "id": "who-is-responsible",
+     "label": "2. Who is responsible for your data"
+    },
+    {
+     "id": "scope",
+     "label": "3. Scope of this notice"
+    },
+    {
+     "id": "data-we-collect",
+     "label": "4. Personal data we collect"
+    },
+    {
+     "id": "how-and-why",
+     "label": "5. How and why we use personal data"
+    },
+    {
+     "id": "cookies",
+     "label": "6. Cookies and similar technologies"
+    },
+    {
+     "id": "who-we-share-with",
+     "label": "7. Who we share personal data with"
+    },
+    {
+     "id": "international-transfers",
+     "label": "8. International transfers"
+    },
+    {
+     "id": "retention",
+     "label": "9. How long we keep personal data"
+    },
+    {
+     "id": "protection",
+     "label": "10. How we protect personal data"
+    },
+    {
+     "id": "rights",
+     "label": "11. Your rights and choices"
+    },
+    {
+     "id": "children",
+     "label": "12. Children"
+    },
+    {
+     "id": "region-specific",
+     "label": "13. Region-specific information"
+    },
+    {
+     "id": "third-party-sites",
+     "label": "14. Third-party sites and services"
+    },
+    {
+     "id": "contact-grievance",
+     "label": "15. Contact us and Grievance Officer"
+    },
+    {
+     "id": "changes",
+     "label": "16. Changes to this notice"
+    }
+   ],
+   "c": [
+    {
+     "t": "Heading",
+     "id": "introduction",
+     "level": 2,
+     "c": [
+      "1. Introduction"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "PramIQ Technologies Private Limited",
+      " (",
+      {
+       "t": "strong",
+       "c": [
+        "\"PramIQ\""
+       ]
+      },
+      ", ",
+      {
+       "t": "strong",
+       "c": [
+        "\"we\""
+       ]
+      },
+      ", ",
+      {
+       "t": "strong",
+       "c": [
+        "\"us\""
+       ]
+      },
+      ",",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "\"our\""
+       ]
+      },
+      ") builds software platforms and AI-powered solutions for businesses. We respect your privacy and are committed to handling personal data fairly, lawfully and transparently."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "This Privacy Notice explains what personal data we collect when you visit",
+      " ",
+      {
+       "t": "a",
+       "href": "https://www.pramiq.in",
+       "c": [
+        "https://www.pramiq.in"
+       ]
+      },
+      " (the ",
+      {
+       "t": "strong",
+       "c": [
+        "\"Website\""
+       ]
+      },
+      ") or otherwise interact with us, why we collect it, how we use and protect it, and the rights and choices you have."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Please read this notice together with our ",
+      {
+       "t": "Link",
+       "to": "/legal/cookie-policy",
+       "c": [
+        "Cookie Policy"
+       ]
+      },
+      " and",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/terms-and-disclaimer",
+       "c": [
+        "Terms of Use & Disclaimer"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "who-is-responsible",
+     "level": 2,
+     "c": [
+      "2. Who is responsible for your data"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "For personal data collected through the Website and our business interactions described in this notice, the data controller (called ",
+      {
+       "t": "strong",
+       "c": [
+        "\"Data Fiduciary\""
+       ]
+      },
+      " under India's Digital Personal Data Protection Act, 2023) is:"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "PramIQ Technologies Private Limited"
+       ]
+      },
+      {
+       "t": "br"
+      },
+      "",
+      "CIN: ",
+      "U62099UW2026PTC260421",
+      {
+       "t": "br"
+      },
+      "Email: ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "scope",
+     "level": 2,
+     "c": [
+      "3. Scope of this notice"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "This notice applies to personal data of:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "visitors to our Website;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "people who contact us, request a demo or trial, or subscribe to our communications;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "job applicants who apply through the Website or contact us about careers;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "representatives of our customers, partners, suppliers and prospective business contacts; and"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "attendees of events, webinars or meetings we host."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "What this notice does not cover:"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Customer data processed through our products and services."
+         ]
+        },
+        " When a business customer uses a PramIQ platform or solution, that customer decides what data is processed and why. In that case we act on the customer's instructions as a ",
+        {
+         "t": "strong",
+         "c": [
+          "data processor / service provider"
+         ]
+        },
+        ", and our customer agreement and data processing terms apply. If you are an individual whose data is processed by one of our customers, please contact that customer first."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Employees and contractors."
+         ]
+        },
+        " They receive a separate notice."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "data-we-collect",
+     "level": 2,
+     "c": [
+      "4. Personal data we collect"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We collect only what we need for the purposes described below."
+     ]
+    },
+    {
+     "t": "Table",
+     "caption": "Categories of personal data we collect",
+     "headers": [
+      "Category",
+      "Examples",
+      "How we get it"
+     ],
+     "rows": [
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Website usage and device data"
+        ]
+       },
+       "IP address, browser type and version, operating system, device type, language, pages viewed, referring page, date and time of visit, approximate location derived from IP",
+       "Automatically, through servers, cookies and similar technologies (see Cookie Policy)"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Enquiry and contact data"
+        ]
+       },
+       "Name, business email, phone number, company, job title, country, the content of your message",
+       "You provide it via forms, email, phone or meetings"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Demo, trial and sales data"
+        ]
+       },
+       "The above plus your use case, requirements and preferences",
+       "You provide it"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Marketing data"
+        ]
+       },
+       "Email address, subscription preferences, interactions with our emails and content",
+       "You provide it; automatically when you open or click our emails (where permitted)"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Recruitment data"
+        ]
+       },
+       "CV/resume, contact details, work history, education, skills, links you share",
+       "You provide it; sometimes from referrers or professional networks"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Business relationship data"
+        ]
+       },
+       "Business contact details, role, organisation, correspondence",
+       "You, your employer, or publicly available business sources"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Event and webinar data"
+        ]
+       },
+       "Name, company, role, email, dietary or accessibility needs you choose to share, photos or recordings where announced",
+       "You provide it"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Social media interactions"
+        ]
+       },
+       "Public profile name and content when you interact with our pages or mention us",
+       "Social platforms, based on your privacy settings"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Sensitive data."
+       ]
+      },
+      " We do not intentionally collect sensitive personal data (such as health information, financial account details, government identifiers, biometric data or information about children) through the Website. Please do not include such data in forms or messages. If you must share it for a specific reason, we will tell you how it will be used before we ask."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "how-and-why",
+     "level": 2,
+     "c": [
+      "5. How and why we use personal data"
+     ]
+    },
+    {
+     "t": "Table",
+     "caption": "Purposes and legal bases for processing personal data",
+     "headers": [
+      "Purpose",
+      "What we do",
+      "Legal basis (where GDPR/UK GDPR applies)"
+     ],
+     "rows": [
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Provide and secure the Website"
+        ]
+       },
+       "Operate, maintain, troubleshoot and protect the Website; detect fraud, abuse and attacks",
+       "Legitimate interests (running a secure site); consent for non-essential cookies"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Improve our Website and offerings"
+        ]
+       },
+       "Understand usage in aggregate, test content and fix issues",
+       "Consent (analytics cookies) or legitimate interests where permitted"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Respond to your requests"
+        ]
+       },
+       "Answer questions, provide demos, quotes and support",
+       "Steps before entering a contract; legitimate interests"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Provide products and services"
+        ]
+       },
+       "Enter into and perform contracts with customers and suppliers",
+       "Performance of a contract"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Marketing and relationship management"
+        ]
+       },
+       "Send updates, invitations and content about PramIQ; manage business relationships",
+       "Consent, or legitimate interests for relevant business-to-business communication where the law allows"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Recruitment"
+        ]
+       },
+       "Assess applications and contact you about roles",
+       "Steps before entering a contract; legitimate interests; consent where required"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Events and webinars"
+        ]
+       },
+       "Register attendees, run events, follow up",
+       "Contract or legitimate interests; consent for recordings where required"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Legal, accounting and compliance"
+        ]
+       },
+       "Keep records, handle disputes, respond to lawful requests, meet regulatory duties",
+       "Legal obligation; legitimate interests"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "India (DPDP Act):"
+       ]
+      },
+      " We process personal data on the basis of your ",
+      {
+       "t": "strong",
+       "c": [
+        "consent"
+       ]
+      },
+      ", which you can withdraw at any time, or for the \"certain legitimate uses\" that the Act recognises, such as responding to a request you voluntarily made to us and complying with the law. We will give you a clear notice describing the data and purpose at the point we ask for consent."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "We do not make decisions about you based solely on automated processing that produce legal or similarly significant effects."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We use personal data only for the purposes above, or for compatible purposes. If we need to use it for a new, unrelated purpose, we will tell you and, where required, ask for your consent."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "cookies",
+     "level": 2,
+     "c": [
+      "6. Cookies and similar technologies"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We use cookies and similar technologies (such as pixels and local storage). Non-essential cookies are used only with your consent. You can accept, reject or customise cookies through the banner on your first visit and change your choice at any time via ",
+      {
+       "t": "strong",
+       "c": [
+        "Cookie Settings"
+       ]
+      },
+      " in the footer. Details are in our",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/cookie-policy",
+       "c": [
+        "Cookie Policy"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "who-we-share-with",
+     "level": 2,
+     "c": [
+      "7. Who we share personal data with"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "We do not sell your personal data."
+       ]
+      },
+      " We also do not \"share\" it for cross-context behavioural advertising, other than as controlled by your cookie choices (see section 13 for US state law details)."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We share personal data only as follows:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Service providers (processors)"
+         ]
+        },
+        " that help us run our business under written contracts and our instructions: website hosting and infrastructure, email and communication tools, analytics, customer relationship management, security services, recruitment tools, and professional advisers (lawyers, auditors, accountants)."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Group and business transfers."
+         ]
+        },
+        " If PramIQ is involved in a merger, acquisition, financing or sale of assets, personal data may be disclosed to the parties involved, subject to confidentiality and applicable law."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Authorities and legal reasons."
+         ]
+        },
+        " Where required by law, court order or a lawful request, or to protect rights, property or safety."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "With your direction or consent"
+         ]
+        },
+        ", for example if you ask us to introduce you to a partner."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "All service providers must protect personal data, may use it only for the services they provide to us, and may not use it for their own purposes."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "international-transfers",
+     "level": 2,
+     "c": [
+      "8. International transfers"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "PramIQ is based in India, and personal data may be processed in India and in other countries where we or our service providers operate. When we transfer personal data internationally, we use appropriate safeguards required by the law that applies to you, such as contractual protections (for example, standard contractual clauses where relevant), and we limit transfers to what is necessary. Under the DPDP Act, transfers outside India are permitted except to countries the Government of India may restrict by notification. You can contact us for more information about the safeguards we use."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "retention",
+     "level": 2,
+     "c": [
+      "9. How long we keep personal data"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We keep personal data only as long as needed for the purposes in this notice, including to meet legal, tax, accounting or reporting requirements, and to resolve disputes. Typical periods are shown below."
+     ]
+    },
+    {
+     "t": "Table",
+     "caption": "Typical data retention periods",
+     "headers": [
+      "Data",
+      "Typical retention"
+     ],
+     "rows": [
+      [
+       "Website server and security logs",
+       "Up to 12 months"
+      ],
+      [
+       "Analytics data (aggregated or pseudonymised)",
+       "Up to 14 months"
+      ],
+      [
+       "Enquiries and sales conversations",
+       "24 months after last contact, unless a contract begins"
+      ],
+      [
+       "Marketing subscriptions",
+       "Until you unsubscribe or withdraw consent, then a suppression record is kept to honour your choice"
+      ],
+      [
+       "Job applications",
+       "Up to 12 months after the role closes, or longer if you agree"
+      ],
+      [
+       "Contract and invoicing records",
+       "As required by Indian law, generally at least 8 years"
+      ],
+      [
+       "Cookie consent records",
+       "Up to 3 years"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "When data is no longer needed, we delete or irreversibly anonymise it."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "protection",
+     "level": 2,
+     "c": [
+      "10. How we protect personal data"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We use reasonable technical and organisational safeguards appropriate to the risk, including encryption in transit (HTTPS/TLS), access controls based on need-to-know, secure development practices, monitoring and regular reviews. Staff and contractors with access to personal data are bound by confidentiality. See our",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/security-policy",
+       "c": [
+        "Security Policy"
+       ]
+      },
+      " for more."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "No method of transmission or storage is completely secure. If a personal data breach occurs, we will investigate promptly and notify affected individuals and the relevant authorities where the law requires."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "rights",
+     "level": 2,
+     "c": [
+      "11. Your rights and choices"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Depending on where you live, you may have some or all of these rights:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Access"
+         ]
+        },
+        " — to know what personal data we hold about you and get a summary or copy."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Correction and completion"
+         ]
+        },
+        " — to fix inaccurate or incomplete data."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Erasure"
+         ]
+        },
+        " — to ask us to delete your personal data when it is no longer needed or you withdraw consent, unless we must keep it by law."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Withdraw consent"
+         ]
+        },
+        " — at any time, as easily as you gave it (for example, via Cookie Settings or the unsubscribe link in our emails). Withdrawal does not affect processing done before."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Object or restrict"
+         ]
+        },
+        " — to object to processing based on legitimate interests or direct marketing, or to ask us to restrict processing."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Portability"
+         ]
+        },
+        " — to receive your data in a common, machine-readable format where applicable."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Grievance redressal"
+         ]
+        },
+        " — to raise a complaint with us (see section 15) and, if unsatisfied, with the supervisory authority: in India, the ",
+        {
+         "t": "strong",
+         "c": [
+          "Data Protection Board of India"
+         ]
+        },
+        " once it is operational for your matter; in the EU/UK, your local data protection authority."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Nominate a representative"
+         ]
+        },
+        " (India) — to nominate someone to exercise your rights in the event of your death or incapacity."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Non-discrimination"
+         ]
+        },
+        " — we will not treat you less favourably for exercising your rights."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "How to exercise your rights:"
+       ]
+      },
+      " use our",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/data-request",
+       "c": [
+        "Data Rights Request form"
+       ]
+      },
+      " or email",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      ". We may need to verify your identity. We aim to respond ",
+      {
+       "t": "strong",
+       "c": [
+        "within 30 days"
+       ]
+      },
+      " (or the period required by the law that applies to you) and will explain if we cannot fully comply."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "children",
+     "level": 2,
+     "c": [
+      "12. Children"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Our Website and services are intended for businesses and adults. We do not knowingly collect personal data from anyone under 18 years of age. If you believe a child has provided us with personal data, contact",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      " and we will delete it."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "region-specific",
+     "level": 2,
+     "c": [
+      "13. Region-specific information"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "India."
+       ]
+      },
+      " We process personal data in accordance with the Digital Personal Data Protection Act, 2023, the Digital Personal Data Protection Rules, 2025 (as they come into force in phases), the Information Technology Act, 2000 and applicable rules. Our Grievance Officer's details are in section 15."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "European Economic Area, United Kingdom and Switzerland."
+       ]
+      },
+      " Where GDPR or UK GDPR applies, the legal bases are as listed in section 5, and you have the rights described in section 11, including the right to lodge a complaint with your supervisory authority."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "United States (state privacy laws such as California's CCPA/CPRA)."
+       ]
+      },
+      " In the past 12 months we have not sold personal information. We do not knowingly \"share\" personal information for cross-context behavioural advertising except through targeting cookies you have allowed. If you have not allowed them, no such sharing occurs. We honour the ",
+      {
+       "t": "strong",
+       "c": [
+        "Global Privacy Control"
+       ]
+      },
+      " signal as an opt-out request for targeting cookies. You may request to know, access, correct or delete personal information, and appeal our decision, using the contact methods in section 11."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "third-party-sites",
+     "level": 2,
+     "c": [
+      "14. Third-party sites and services"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "The Website may link to or embed third-party sites, social networks and tools (for example, video players). We do not control them and are not responsible for their privacy practices. Please read their policies before sharing personal data."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "contact-grievance",
+     "level": 2,
+     "c": [
+      "15. Contact us and Grievance Officer"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "For questions, requests or complaints about this notice or how we handle personal data, contact:"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Avinash Kumar Srivastava"
+       ]
+      },
+      ", ",
+      "Founder & CEO",
+      " (Grievance Officer / Data Protection Contact)",
+      {
+       "t": "br"
+      },
+      "PramIQ Technologies Private Limited",
+      {
+       "t": "br"
+      },
+      "",
+      "Email: ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      " · Privacy:",
+      " ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We acknowledge complaints within ",
+      {
+       "t": "strong",
+       "c": [
+        "3 business days"
+       ]
+      },
+      " and aim to resolve them within",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "30 days"
+       ]
+      },
+      ", and in any case within timelines set by applicable law. See",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/grievance-redressal",
+       "c": [
+        "Grievance Redressal"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "changes",
+     "level": 2,
+     "c": [
+      "16. Changes to this notice"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We may update this notice from time to time to reflect changes in our practices, technology or the law. We will post the updated version on this page with a new \"Last updated\" date and version number. For material changes, we will provide a more prominent notice and, where the law requires, ask for your consent again."
+     ]
+    },
+    {
+     "t": "ChangeLog",
+     "entries": [
+      {
+       "date": "10 November 2026",
+       "version": "1.0",
+       "summary": "Initial publication of Privacy Notice."
+      }
+     ]
+    }
+   ]
+  },
+  "CookiePolicy": {
+   "t": "Layout",
+   "slug": "cookie-policy",
+   "pageTitle": "Cookie Policy",
+   "metaDescription": "Understand which cookies and similar technologies PramIQ uses on its website, why we use them, and how you can manage your choices.",
+   "summaryLine": "What cookies we use, why, and how you control them.",
+   "toc": [
+    {
+     "id": "introduction",
+     "label": "1. Introduction"
+    },
+    {
+     "id": "what-are-cookies",
+     "label": "2. What are cookies?"
+    },
+    {
+     "id": "how-we-use",
+     "label": "3. How we use cookies"
+    },
+    {
+     "id": "categories",
+     "label": "4. Categories of cookies"
+    },
+    {
+     "id": "cookies-we-use",
+     "label": "5. Cookies we use"
+    },
+    {
+     "id": "analytics-providers",
+     "label": "6. Analytics and third-party providers"
+    },
+    {
+     "id": "managing-choices",
+     "label": "7. Managing your cookie choices"
+    },
+    {
+     "id": "changes",
+     "label": "8. Changes to this Cookie Policy"
+    },
+    {
+     "id": "contact",
+     "label": "9. Contact"
+    }
+   ],
+   "c": [
+    {
+     "t": "Heading",
+     "id": "introduction",
+     "level": 2,
+     "c": [
+      "1. Introduction"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "This Cookie Policy explains how ",
+      "PramIQ Technologies Private Limited",
+      " (",
+      {
+       "t": "strong",
+       "c": [
+        "\"PramIQ\""
+       ]
+      },
+      ", ",
+      {
+       "t": "strong",
+       "c": [
+        "\"we\""
+       ]
+      },
+      ",",
+      " ",
+      {
+       "t": "strong",
+       "c": [
+        "\"us\""
+       ]
+      },
+      ") uses cookies and similar technologies on ",
+      {
+       "t": "a",
+       "href": "https://www.pramiq.in",
+       "c": [
+        "https://www.pramiq.in"
+       ]
+      },
+      ". It should be read together with our ",
+      {
+       "t": "Link",
+       "to": "/legal/privacy-notice",
+       "c": [
+        "Privacy Notice"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "what-are-cookies",
+     "level": 2,
+     "c": [
+      "2. What are cookies?"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Cookies are small text files that a website stores on your device (computer, tablet or phone) when you visit. They are widely used to make websites work, remember your preferences and provide information to site owners. Cookies we set ourselves are ",
+      {
+       "t": "strong",
+       "c": [
+        "first-party cookies"
+       ]
+      },
+      ". Cookies set by another organisation, for example an analytics provider or a video platform, are ",
+      {
+       "t": "strong",
+       "c": [
+        "third-party cookies"
+       ]
+      },
+      ". Cookies can last for your browsing session (",
+      {
+       "t": "strong",
+       "c": [
+        "session cookies"
+       ]
+      },
+      ") or for a set period (",
+      {
+       "t": "strong",
+       "c": [
+        "persistent cookies"
+       ]
+      },
+      ")."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We also use ",
+      {
+       "t": "strong",
+       "c": [
+        "similar technologies"
+       ]
+      },
+      " such as local storage, session storage, pixels and tags, which work in comparable ways. In this policy, \"cookies\" includes these technologies."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "how-we-use",
+     "level": 2,
+     "c": [
+      "3. How we use cookies"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We use cookies to:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "make the Website work and keep it secure;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "remember your choices and preferences, including your cookie choices;"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "understand how visitors use the Website so we can improve it; and"
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "measure the effectiveness of our content and campaigns, and, where you allow it, show relevant information."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "categories",
+     "level": 2,
+     "c": [
+      "4. Categories of cookies"
+     ]
+    },
+    {
+     "t": "Table",
+     "caption": "Cookie categories used on this website",
+     "headers": [
+      "Category",
+      "Purpose",
+      "Consent needed?"
+     ],
+     "rows": [
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Strictly necessary"
+        ]
+       },
+       "Required for the Website to function, for security, and to store your cookie choices. They cannot be switched off in our systems.",
+       "No"
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Performance & analytics"
+        ]
+       },
+       "Collect information about how visitors use the Website (pages visited, time on site, errors) to help us improve it.",
+       {
+        "t": "strong",
+        "c": [
+         "Yes"
+        ]
+       }
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Functional"
+        ]
+       },
+       "Remember choices (such as language or display settings) and enable features like embedded media.",
+       {
+        "t": "strong",
+        "c": [
+         "Yes"
+        ]
+       }
+      ],
+      [
+       {
+        "t": "strong",
+        "c": [
+         "Targeting & marketing"
+        ]
+       },
+       "Measure campaign effectiveness and, with your consent, deliver relevant content; may track you across sites.",
+       {
+        "t": "strong",
+        "c": [
+         "Yes"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "cookies-we-use",
+     "level": 2,
+     "c": [
+      "5. Cookies we use"
+     ]
+    },
+    {
+     "t": "Table",
+     "caption": "Cookies currently configured on this website",
+     "headers": [
+      "Name",
+      "Provider",
+      "Category",
+      "Purpose",
+      "Duration",
+      "Party"
+     ],
+     "rows": [
+      [
+       {
+        "t": "code",
+        "c": [
+         "pramiq_consent"
+        ]
+       },
+       "PramIQ",
+       "Strictly necessary",
+       "Stores your cookie choices and the version of the policy you consented to",
+       "12 months",
+       "First"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Cookie names and durations are set by the providers and may change. We review this list regularly."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "analytics-providers",
+     "level": 2,
+     "c": [
+      "6. Analytics and third-party providers"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We do not currently run any third-party analytics, advertising pixels or embedded tracking scripts on the Website. If we introduce an analytics or third-party provider in the future, it will remain blocked until you opt in through our cookie banner or preference centre, and this policy and cookie table will be updated accordingly."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "managing-choices",
+     "level": 2,
+     "c": [
+      "7. Managing your cookie choices"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Our cookie banner and preference centre."
+       ]
+      },
+      " When you first visit, you can accept all cookies, reject non-essential cookies, or choose categories. To change your choice at any time, select",
+      " ",
+      {
+       "t": "button",
+       "c": [
+        "Cookie Settings"
+       ]
+      },
+      " ",
+      "here or in the footer of any page. Your choice is stored for 12 months, after which we will ask again, and sooner if we materially change the cookies we use."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Global Privacy Control."
+       ]
+      },
+      " If your browser sends a Global Privacy Control signal, we treat it as a request to opt out of targeting and marketing cookies."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Browser settings."
+       ]
+      },
+      " You can also block or delete cookies in your browser. Instructions for common browsers:"
+     ]
+    },
+    {
+     "t": "ul",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "a",
+         "href": "https://support.google.com/chrome/answer/95647",
+         "c": [
+          "Google Chrome"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "a",
+         "href": "https://support.microsoft.com/microsoft-edge",
+         "c": [
+          "Microsoft Edge"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "a",
+         "href": "https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop",
+         "c": [
+          "Mozilla Firefox"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        {
+         "t": "a",
+         "href": "https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac",
+         "c": [
+          "Apple Safari"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Blocking all cookies, including strictly necessary ones, may stop parts of the Website from working."
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      {
+       "t": "strong",
+       "c": [
+        "Opt-out tools."
+       ]
+      },
+      " You can also use industry opt-out tools such as the",
+      " ",
+      {
+       "t": "a",
+       "href": "https://tools.google.com/dlpage/gaoptout",
+       "c": [
+        "Google Analytics opt-out browser add-on"
+       ]
+      },
+      ",",
+      " ",
+      {
+       "t": "a",
+       "href": "https://www.youronlinechoices.com",
+       "c": [
+        "YourOnlineChoices"
+       ]
+      },
+      " ",
+      "(Europe) and",
+      " ",
+      {
+       "t": "a",
+       "href": "https://optout.networkadvertising.org",
+       "c": [
+        "Network Advertising Initiative"
+       ]
+      },
+      " ",
+      "(US)."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "changes",
+     "level": 2,
+     "c": [
+      "8. Changes to this Cookie Policy"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "We may update this policy when we change the cookies we use or for legal or operational reasons. The \"Last updated\" date and version at the top of this page show when it was last changed. If the changes are material, we will ask for your cookie preferences again."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "contact",
+     "level": 2,
+     "c": [
+      "9. Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Questions about cookies? Write to ",
+      {
+       "t": "a",
+       "href": "mailto:admin@pramiq.in",
+       "c": [
+        "admin@pramiq.in"
+       ]
+      },
+      "."
+     ]
+    },
+    {
+     "t": "ChangeLog",
+     "entries": [
+      {
+       "date": "10 November 2026",
+       "version": "1.0",
+       "summary": "Initial publication of Cookie Policy."
+      }
+     ]
+    }
+   ]
+  },
+  "GrievanceRedressal": {
+   "t": "Layout",
+   "slug": "grievance-redressal",
+   "pageTitle": "Grievance Redressal",
+   "metaDescription": "How to raise a complaint or concern with PramIQ about privacy, personal data or the use of our website, and how we respond.",
+   "summaryLine": "How to raise a complaint or concern about privacy, personal data, or website content.",
+   "toc": [
+    {
+     "id": "grievance-officer",
+     "label": "Grievance Officer"
+    },
+    {
+     "id": "what-to-include",
+     "label": "What to include"
+    },
+    {
+     "id": "what-happens-next",
+     "label": "What happens next"
+    }
+   ],
+   "c": [
+    {
+     "t": "p",
+     "c": [
+      "We take concerns seriously. If you have a complaint about how we handle personal data, a question about your rights, or an issue with content on our Website, please contact our Grievance Officer."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "grievance-officer",
+     "level": 2,
+     "c": [
+      "Grievance Officer"
+     ]
+    },
+    {
+     "t": "div",
+     "c": [
+      {
+       "t": "p",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Grievance Officer:"
+         ]
+        },
+        " ",
+        "Avinash Kumar Srivastava",
+        ", ",
+        "Founder & CEO"
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Company:"
+         ]
+        },
+        " ",
+        "PramIQ Technologies Private Limited",
+        ""
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Email:"
+         ]
+        },
+        " ",
+        {
+         "t": "a",
+         "href": "mailto:admin@pramiq.in",
+         "c": [
+          "admin@pramiq.in"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        {
+         "t": "strong",
+         "c": [
+          "Hours:"
+         ]
+        },
+        " Monday to Friday, 10:00 to 18:00 IST (excluding public holidays)"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "what-to-include",
+     "level": 2,
+     "c": [
+      "What to include"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Your name and contact details; a description of the concern; any relevant links or reference numbers; and the outcome you are seeking."
+     ]
+    },
+    {
+     "t": "Heading",
+     "id": "what-happens-next",
+     "level": 2,
+     "c": [
+      "What happens next"
+     ]
+    },
+    {
+     "t": "ol",
+     "c": [
+      {
+       "t": "li",
+       "c": [
+        "We acknowledge your complaint within ",
+        {
+         "t": "strong",
+         "c": [
+          "3 business days"
+         ]
+        },
+        " and give you a reference number."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "We may ask for more information or to verify your identity."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "We investigate and aim to give you a response within ",
+        {
+         "t": "strong",
+         "c": [
+          "30 days"
+         ]
+        },
+        ", and in any case within the timelines in applicable law."
+       ]
+      },
+      {
+       "t": "li",
+       "c": [
+        "If you are not satisfied, you may escalate to the relevant authority. In India this includes the",
+        " ",
+        {
+         "t": "strong",
+         "c": [
+          "Data Protection Board of India"
+         ]
+        },
+        " (once it is able to hear your matter) or other competent authorities. If you are in the EU or UK, you can contact your local data protection authority."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "For routine requests such as accessing, correcting or deleting your data, you can also use our",
+      " ",
+      {
+       "t": "Link",
+       "to": "/legal/data-request",
+       "c": [
+        "Data Rights Request form"
+       ]
+      },
+      "."
+     ]
+    }
+   ]
+  }
+ }
+}
