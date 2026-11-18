@@ -21,11 +21,24 @@ const Card = ({ m, onOpen, i }) => (
   </Reveal>
 );
 
-const List = ({ title, items }) => items.length > 0 && (
-  <div className="mt-10">
+const List = ({ title, items = [], testId }) => items.length > 0 && (
+  <div className="mt-10" data-testid={testId}>
     <p className="overline-tag">{title}</p>
     <ul className="mt-4">{items.map((x) => <li key={x} className="border-b border-black/[0.08] py-3 text-[16px] text-[#1D1D1F]">{x}</li>)}</ul>
   </div>
+);
+
+const Chips = ({ title, items = [] }) => items.length > 0 && (
+  <div className="mt-10" data-testid="team-drawer-expertise">
+    <p className="overline-tag">{title}</p>
+    <div className="mt-4 flex flex-wrap gap-2">{items.map((x) => <span key={x} className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-[14px] text-[#1D1D1F]">{x}</span>)}</div>
+  </div>
+);
+
+const LinkedInLink = ({ url }) => (
+  <a href={url || "#"} target="_blank" rel="noreferrer" hidden={!url} aria-hidden={!url} className={`pill-btn mt-10 ${url ? "" : "!hidden"}`} data-testid="team-drawer-linkedin">
+    <Linkedin className="h-4 w-4" /> LinkedIn
+  </a>
 );
 
 const Profile = ({ m, onClose }) => (
@@ -37,10 +50,19 @@ const Profile = ({ m, onClose }) => (
           <p className="overline-tag mt-8">{m.tag}</p>
           <SheetTitle className="h2 mt-3 !text-[32px]">{m.name}</SheetTitle>
           <SheetDescription className="mt-1 !text-[16px] text-[#6E6E73]">{m.role}</SheetDescription>
-          <div className="mt-8 space-y-4">{m.bio.map((p) => <p key={p} className="body !text-[17px]">{p}</p>)}</div>
-          <List title="Career milestones" items={m.milestones} />
-          <List title="Technical domain expertise" items={m.expertise} />
-          {m.linkedin && <a href={m.linkedin} target="_blank" rel="noreferrer" className="pill-btn mt-10" data-testid="team-drawer-linkedin"><Linkedin className="h-4 w-4" /> LinkedIn</a>}
+          {m.headline && <p className="mt-6 text-[19px] font-medium leading-[1.45] tracking-[-0.01em] text-[#1D1D1F]" data-testid="team-drawer-headline">{m.headline}</p>}
+          {m.credentials?.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-2" data-testid="team-drawer-credentials">
+              {m.credentials.map((c) => <p key={c} className="rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[14px] font-medium text-[#1C3FA0]">{c}</p>)}
+            </div>
+          )}
+          <p className="overline-tag mt-10">About</p>
+          <div className="mt-4 space-y-4" data-testid="team-drawer-bio">{m.bio.map((p) => <p key={p} className="body !text-[17px]">{p}</p>)}</div>
+          <List title="Career highlights" items={m.milestones} testId="team-drawer-highlights" />
+          <Chips title="Technical domain expertise" items={m.expertise} />
+          <List title="Education" items={m.education} testId="team-drawer-education" />
+          <List title="Certifications" items={m.certifications} testId="team-drawer-certifications" />
+          <LinkedInLink url={m.linkedin} />
         </div>
       )}
     </SheetContent>
