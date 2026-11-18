@@ -5,7 +5,7 @@
   var STORAGE_KEY = "pramiq_consent_fallback";
   var CONFIG_URL = "/assets/legal/legal.config.json";
   var COOKIES_URL = "/assets/consent/cookies.json";
-  var LOGO_URL = "/assets/consent/pramiq-logo-light.svg";
+  var LOGO_URL = "/brand/pramiq-logo-live.webp";
 
   var state = {
     config: {
