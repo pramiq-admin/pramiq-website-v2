@@ -1,0 +1,27 @@
+# PramIQ Website Revamp — PRD
+
+## Original problem statement
+Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq.in) using WRD v3.0 — Emergent Edition. Work on a new Git branch `revamp/pramiq-website` (never main/master/development). "Apple-level" grand minimalism: #FFFFFF canvas, #F5F5F7 Soft Pearl surfaces, #1C3FA0 Royal Blue CTAs, #3D3D3D charcoal, #1D1D1F ink, #6E6E73 slate; Inter, tight tracking; 120px+ section padding. 5+1 navigation (Frameworks▾, Sectors▾, Impact, Partners & JVs, About▾ + Request Technical Brief pill). Isometric 3D Digital Twin hero. Hybrid 3-in-1 Framework Showcase (pill tabs, Before/After slider, 5-card summary strip). Migrate live content, case studies and Leadership & Team photos. Every CTA opens a validated form inserting into the existing Supabase inquiries table (`sales_enquiries`), preserving schema & RLS.
+
+## Architecture
+- React (CRA + craco) + Tailwind + framer-motion + lenis; @supabase/supabase-js direct insert from browser.
+- Env: REACT_APP_SUPABASE_URL, REACT_APP_SUPABASE_ANON_KEY (publishable), REACT_APP_SUPABASE_INQUIRIES_TABLE=sales_enquiries.
+- Content: `src/data/content.js` (migrated from live pramiq.in bundles). Team photos `/public/team`, sector images `/public/industry` (from live site), slider imagery `/public/media` (Unsplash).
+- Insert row: name, organization, designation, email, phone, inquiry_type, message (+ `[source_page | cta | utm]` appended to message; no schema change).
+
+## Implemented (2026-11-18)
+- Branch `revamp/pramiq-website`; design tokens, pill buttons, SVG logo mark + favicon.
+- Nav 5+1 with hover dropdowns, mobile full-screen menu; 5-column footer w/ utility links.
+- Home: masked line hero + SVG isometric digital twin (LiDAR point cloud, scanning drone, telemetry nodes, exploded twin layer, scroll parallax, mouse tilt), authority stats + slow marquee, scroll-rising Intelligence Stage (tabs, draggable/keyboard compare slider, KPI card), summary strip, PramIQ Edge line art, sectors list w/ crossfading image, impact bento, prime contractor banner, closing CTA.
+- Pages: /frameworks (+ Core Architecture), /frameworks/:slug (hero slider, 2x2 bento, arch tabs + accordion, reference), /sectors, /sectors/:slug (Challenge→Module→Outcome), /impact (filter pills), /partners, /about, /about/team (portrait cards + profile drawer), /contact, /insights /careers /privacy placeholders.
+- Brief drawer + contact form: validation, honeypot + time-trap bot protection, loading/success/error states, context pre-selection. Verified real insert into Supabase.
+
+## Known issues / notes
+- SECURITY: anon key can currently SELECT and DELETE rows in `sales_enquiries` (RLS not insert-only). Owner must fix in Supabase.
+- Team bios for Shobhraj Parihar & Sahil Chandel, LinkedIn URLs: placeholders (live site had none).
+- Insights/Careers/Privacy pages are placeholders.
+
+## Backlog
+- P0: Lock RLS to insert-only (owner action).
+- P1: Full team bios/LinkedIn; migrate legal pages (privacy, cookies, grievance) from live site; SEO meta per route.
+- P2: Insights/news CMS, careers listings, real field imagery for slider.

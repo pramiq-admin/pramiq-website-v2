@@ -1,56 +1,49 @@
-import { useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "@/components/ui/sonner";
+import { BriefProvider } from "@/context/BriefContext";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { BriefDrawer } from "@/components/site/BriefDrawer";
+import Home from "@/pages/Home";
+import Frameworks from "@/pages/Frameworks";
+import FrameworkDetail from "@/pages/FrameworkDetail";
+import Sectors from "@/pages/Sectors";
+import SectorDetail from "@/pages/SectorDetail";
+import Impact from "@/pages/Impact";
+import Partners from "@/pages/Partners";
+import Company from "@/pages/Company";
+import Team from "@/pages/Team";
+import Contact from "@/pages/Contact";
+import Utility from "@/pages/Utility";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <BriefProvider>
+        <SmoothScroll />
+        <Nav />
+        <main className="min-h-screen bg-white">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/frameworks" element={<Frameworks />} />
+            <Route path="/frameworks/:slug" element={<FrameworkDetail />} />
+            <Route path="/sectors" element={<Sectors />} />
+            <Route path="/sectors/:slug" element={<SectorDetail />} />
+            <Route path="/impact" element={<Impact />} />
+            <Route path="/partners" element={<Partners />} />
+            <Route path="/about" element={<Company />} />
+            <Route path="/about/team" element={<Team />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Utility />} />
+          </Routes>
+        </main>
+        <Footer />
+        <BriefDrawer />
+        <Toaster position="bottom-center" />
+      </BriefProvider>
+    </BrowserRouter>
   );
 }
 

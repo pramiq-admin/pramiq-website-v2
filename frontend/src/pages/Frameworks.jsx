@@ -1,0 +1,61 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { FRAMEWORKS, TECH_STACK } from "@/data/content";
+import { Reveal } from "@/components/site/Motion";
+import { BriefButton } from "@/components/site/Pill";
+import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
+
+const Row = ({ f, i }) => (
+  <Reveal delay={i * 0.05}>
+    <Link to={`/frameworks/${f.slug}`} data-testid={`frameworks-row-${f.slug}`}
+      className="group grid grid-cols-1 items-center gap-6 border-b border-black/[0.08] py-10 md:grid-cols-12 lg:py-12">
+      <div className="md:col-span-5">
+        <p className="caption">0{i + 1}</p>
+        <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] text-[#1D1D1F] transition-colors duration-300 group-hover:text-[#1C3FA0] lg:text-[52px]">{f.name}</h2>
+      </div>
+      <div className="md:col-span-5">
+        <p className="text-[17px] leading-relaxed text-[#424245]">{f.coreCapability}</p>
+        <p className="mt-2 text-[14px] text-[#6E6E73]">{f.techStack.join(" · ")}</p>
+      </div>
+      <div className="flex md:col-span-2 md:justify-end">
+        <div className="relative h-20 w-28 overflow-hidden rounded-2xl">
+          <img src={f.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          <span className="absolute inset-0 flex items-center justify-center bg-[#1C3FA0]/0 transition-colors duration-300 group-hover:bg-[#1C3FA0]/70">
+            <ArrowUpRight className="h-6 w-6 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  </Reveal>
+);
+
+export default function Frameworks() {
+  return (
+    <div data-testid="frameworks-page">
+      <PageHero testId="frameworks-hero" overline="Frameworks" title="Five modular intelligence engines. Engineered to be tailored."
+        body="Not rigid, off-the-shelf SaaS. Each PramIQ framework is a customizable AI-geospatial engine built for rapid integration into your programs, data and workflows.">
+        <BriefButton label="Request a Technical Brief" testId="frameworks-hero-cta" cta="frameworks-hero" />
+      </PageHero>
+      <section className="bg-white pb-[88px] lg:pb-[140px]">
+        <div className="wrap border-t border-black/[0.08]">{FRAMEWORKS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>
+      </section>
+      <section id="architecture" className="section bg-[#F5F5F7]" data-testid="core-architecture-section">
+        <div className="wrap">
+          <SectionHead overline="Core Architecture & Tech Stack" title="Designed for CTOs and Government Technical Evaluation Committees." />
+          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-20">
+            {TECH_STACK.map((t, i) => (
+              <Reveal key={t.t} delay={i * 0.06} className="h-full">
+                <div className="flex h-full flex-col rounded-[24px] bg-white p-8 lg:p-10" data-testid={`tech-card-${i}`}>
+                  <p className="text-[13px] font-semibold text-[#1C3FA0]">0{i + 1}</p>
+                  <h3 className="h3 mt-6">{t.t}</h3>
+                  <p className="mt-3 text-[16px] leading-relaxed text-[#424245]">{t.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <ClosingCTA testId="frameworks-closing-cta" />
+    </div>
+  );
+}

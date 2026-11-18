@@ -1,0 +1,116 @@
+{
+  "company_name": "PramIQ Technologies Private Limited",
+  "domain": "www.pramiq.in",
+  "tagline": "Intelligence, Quantified.",
+  "app_type": "marketing_site",
+  "design_philosophy": {
+    "archetype": "Apple-Level Grand Minimalism",
+    "theme": "Light Theme (Pure White Canvas 70%+)",
+    "vertical_padding": "120px+ (py-28 to py-36)",
+    "surfaces": "Borderless Soft Pearl (#F5F5F7) containers with 20-24px rounded corners",
+    "cta_style": "Pill buttons (rounded-full, 9999px radius, 14px 28px padding) in Royal Blue (#1C3FA0) with subtle upward hover displacement and soft blue drop shadow",
+    "key_principles": [
+      "No tinted blue containers, no harsh borders, no left-border accent stripes",
+      "Massive negative space and clean visual hierarchy",
+      "Interactive 3D isometric Digital Twin vector hero floating on white",
+      "Draggable Before/After intelligence layer slider",
+      "All interactive elements must feature precise data-testid attributes"
+    ]
+  },
+  "typography": {
+    "font_family": "Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif",
+    "heading_h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.08] text-[#1D1D1F]",
+    "heading_h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-[#1D1D1F]",
+    "card_title": "text-xl sm:text-2xl font-semibold tracking-[-0.01em] text-[#1D1D1F]",
+    "body": "text-base sm:text-lg font-normal leading-[1.6] text-[#424245]",
+    "caption": "text-sm text-[#6E6E73]",
+    "overline": "text-xs uppercase font-semibold tracking-[0.08em] text-[#1C3FA0]"
+  },
+  "colors": {
+    "canvas_bg": "#FFFFFF",
+    "soft_pearl_bg": "#F5F5F7",
+    "royal_blue_primary": "#1C3FA0",
+    "royal_blue_hover": "#153285",
+    "charcoal_diagrams": "#3D3D3D",
+    "jet_black_ink": "#1D1D1F",
+    "graphite_body": "#424245",
+    "cool_slate_caption": "#6E6E73",
+    "subtle_divider": "#E5E5EA"
+  },
+  "layout_and_sections": {
+    "navigation": {
+      "links": [
+        "Frameworks",
+        "Sectors",
+        "Impact",
+        "Partners & JVs",
+        "About"
+      ],
+      "primary_cta": "Request Technical Brief",
+      "style": "Fixed header with bg-white/80 backdrop-blur-md z-50 border-b border-black/5"
+    },
+    "home_page": {
+      "hero": "3D isometric Digital Twin floating on white canvas (Highway Corridor + Solar Array + River Channel with Royal Blue LiDAR telemetry vectors and data nodes)",
+      "authority_bar": "Monochrome institutional badges (NHAI, MoRTH, SECI, Jal Shakti, MoD) with slow editorial marquee motion",
+      "intelligence_stage": "Scroll-rising section with pill tabs (RoadIQ, InspectionIQ, EcoWatch, SecureIQ, UrbanWatch), draggable Before/After slider (Raw Field Input vs PramIQ Intelligence Layer), and real-time KPI card",
+      "summary_cards": "5 soft-pearl micro-cards summarizing telemetry outputs",
+      "pramiq_edge": "3-step interactive flow: Data Ingestion -> Spatial Vector AI -> Actionable Telemetry",
+      "prime_contractor_banner": "Full-width institutional banner with high-impact key performance stats",
+      "closing_cta": "Minimalist centered high-converting section with Royal Blue pill CTA"
+    },
+    "frameworks_page": {
+      "tabs": ["RoadIQ", "InspectionIQ", "EcoWatch", "SecureIQ", "UrbanWatch"],
+      "components": "2x2 bento grid, architecture accordion, reference deployment card, plus Core Architecture & Tech Stack diagram"
+    },
+    "sectors_page": {
+      "sectors": ["Road Infrastructure", "Renewable Energy", "Water Resources", "Defence & Border", "Urban Planning"],
+      "layout": "Challenge -> Framework -> Outcome 3-column strip design"
+    },
+    "impact_page": {
+      "filter_pills": ["All", "Highway Telemetry", "Solar Yield", "River Basins", "Border Recon", "Urban Twin"],
+      "grid": "Interactive case study cards with metrics and government outcome tags"
+    },
+    "partners_and_jvs_page": {
+      "models": ["System Integrators", "Government Concessionaires", "AI Research Institutes", "Defense Contractors"],
+      "card_style": "Soft pearl borderless bento cards with feature list and engagement trigger"
+    },
+    "about_page": {
+      "company_mission": "PramIQ mission and technology ethos",
+      "leadership": "Interactive portrait cards that open a slide-over drawer with detailed executive bio"
+    },
+    "contact_and_modal": {
+      "global_technical_brief_modal": "Slide-over or centered modal form for requesting technical brief with Supabase lead submission and toast confirmation via Sonner",
+      "contact_page": "Dedicated contact layout with interactive form and HQ location data"
+    },
+    "footer": "4-column grand minimalist layout with newsletter subscribe, site map, regulatory disclosures, and trademark notice"
+  },
+  "motion": {
+    "header_reveal": "Masked line-by-line hero text reveal animation",
+    "stage_scroll": "Scroll-driven rise and subtle scale effect for Intelligence Stage",
+    "marquee": "Slow editorial marquee for institutional authority badges",
+    "slider": "Smooth touch and pointer drag handle for Raw vs PramIQ slider"
+  },
+  "image_urls": {
+    "highway_aerial": "https://images.unsplash.com/photo-1508916319692-80a99da75692?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxoaWdod2F5JTIwaW5mcmFzdHJ1Y3R1cmUlMjBkcm9uZSUyMHZpZXclMjBhZXJpYWx8ZW58MHx8fHwxNzk0OTk5NzU1fDA&ixlib=rb-4.1.0&q=85",
+    "solar_farm_aerial": "https://images.unsplash.com/photo-1723133371535-1412bc2e412e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHxzb2xhciUyMHBhbmVsJTIwZmFybSUyMGFlcmlhbCUyMHNhdGVsbGl0ZSUyMHZpZXd8ZW58MHx8fHwxNzk0OTk5NzU4fDA&ixlib=rb-4.1.0&q=85",
+    "river_channel_aerial": "https://images.unsplash.com/photo-1586366461834-d2d65d725a2e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxzb2xhciUyMHBhbmVsJTIwZmFybSUyMGFlcmlhbCUyMHNhdGVsbGl0ZSUyMHZpZXd8ZW58MHx8fHwxNzk0OTk5NzU4fDA&ixlib=rb-4.1.0&q=85",
+    "executive_leader_1": "https://images.unsplash.com/photo-1686434538659-bb72333a1054?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxleGVjdXRpdmUlMjBwb3J0cmFpdCUyMGxlYWRlciUyMGNvcnBvcmF0ZSUyMHN0dWRpb3xlbnwwfHx8fDE3OTQ5OTk3NjJ8MA&ixlib=rb-4.1.0&q=85",
+    "executive_leader_2": "https://images.unsplash.com/photo-1614786269829-d24616faf56d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxleGVjdXRpdmUlMjBwb3J0cmFpdCUyMGxlYWRlciUyMGNvcnBvcmF0ZSUyMHN0dWRpb3xlbnwwfHx8fDE3OTQ5OTk3NjJ8MA&ixlib=rb-4.1.0&q=85",
+    "executive_leader_3": "https://images.pexels.com/photos/17049791/pexels-photo-17049791.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "instructions_to_main_agent": [
+    "Use JavaScript (.js and .jsx files) as configured in the React repository.",
+    "Do NOT use TypeScript types or .tsx extensions unless configured.",
+    "Implement Sonner toast notifications for forms and actions.",
+    "Ensure every interactive element (button, link, input, tab, card slider, modal trigger) has a descriptive data-testid attribute in kebab-case.",
+    "Maintain pure #FFFFFF background canvas with borderless #F5F5F7 cards and 120px+ vertical section padding.",
+    "Use exact hex colors specified: Royal Blue #1C3FA0, Jet Black #1D1D1F, Graphite #424245, Cool Slate #6E6E73, Soft Pearl #F5F5F7.",
+    "Ensure the hero isometric Digital Twin visual features vector telemetry nodes and crisp LiDAR line overlay effects.",
+    "Provide a simulated Supabase client with local storage / memory fallback for lead capture forms so submission works seamlessly in all environments."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Never create dark theme or gradient heavy cards; adhere strictly to Apple-level grand minimalism.",
+    "All text over graphics must meet minimum APCA contrast ratios.",
+    "Ensure smooth mobile responsiveness and full accessibility attributes across all pages and modals."
+  ]
+}
