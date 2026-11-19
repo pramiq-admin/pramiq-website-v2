@@ -7,10 +7,10 @@ export default function Partners() {
   return (
     <div data-testid="partners-page">
       <PageHero testId="partners-hero" overline="Partners & JVs · Prime Contractor Gateway" title="Technical IP for Global System Integrators and Prime Contractors."
-        body="Specialized Technical IP, plug-and-play AI models, and modular geospatial frameworks enabling Prime Contractors to meet complex technical mandates with zero R&D risk.">
+        body="InspectionIQ, our flagship AI-enabled product, plus modular AI-enabled DSS accelerators and strategic architecture consulting — helping Prime Contractors meet complex technical mandates with reduced R&D risk.">
         <div className="flex flex-wrap gap-3">
-          <BriefButton label="Request a Partner Capability Brief" inquiryType="Prime Contractor / JV Partnership" testId="partners-hero-cta" cta="partners-hero" />
-          <BriefButton variant="ghost" label="Schedule a Capabilities Walkthrough" inquiryType="Prime Contractor / JV Partnership" testId="partners-walkthrough-cta" cta="partners-walkthrough" />
+          <BriefButton label="Request a Partner Capability Brief" inquiryType="Prime Contractor / System Integrator Partnership" testId="partners-hero-cta" cta="partners-hero" />
+          <BriefButton variant="ghost" label="Schedule a Capabilities Walkthrough" inquiryType="Prime Contractor / System Integrator Partnership" testId="partners-walkthrough-cta" cta="partners-walkthrough" />
         </div>
       </PageHero>
       <section className="section bg-[#F5F5F7]" data-testid="engagement-models">
@@ -40,7 +40,7 @@ export default function Partners() {
           </div>
         </div>
       </section>
-      <ClosingCTA title="Co-bid with an architecture-first partner." label="Request a Partner Capability Brief" inquiryType="Prime Contractor / JV Partnership" testId="partners-closing-cta" />
+      <ClosingCTA title="Co-bid with an architecture-first partner." label="Request a Partner Capability Brief" inquiryType="Prime Contractor / System Integrator Partnership" testId="partners-closing-cta" />
     </div>
   );
 }

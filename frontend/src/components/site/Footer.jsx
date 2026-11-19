@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
-import { CONTACT, FRAMEWORKS, SECTORS } from "@/data/content";
+import { CONTACT, FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
 import { LEGAL_DOCS } from "./legalRoutes";
 import legal from "@/data/legal.json";
 
@@ -33,9 +33,9 @@ export const Footer = () => (
             <a href={`tel:${CONTACT.phoneHref}`} data-testid="footer-phone" className="block text-[#1D1D1F] hover:text-[#1C3FA0]">{CONTACT.phone}</a>
           </div>
         </div>
-        <Col title="Frameworks" links={[...FRAMEWORKS.map((f) => ({ label: f.name, to: `/frameworks/${f.slug}` })), { label: "Core Architecture", to: "/frameworks#architecture" }]} />
+        <Col title="Products & Frameworks" links={[...FRAMEWORKS.map((f) => ({ label: f.name, to: fwPath(f) })), { label: "Core Architecture", to: "/frameworks#architecture" }]} />
         <Col title="Sectors" links={SECTORS.map((s) => ({ label: s.name, to: `/sectors/${s.slug}` }))} />
-        <Col title="Company" links={[{ label: "Company & Mission", to: "/about" }, { label: "Leadership & Team", to: "/about/team" }, { label: "Impact", to: "/impact" }, { label: "Partners & JVs", to: "/partners" }, { label: "Contact Us", to: "/contact" }]} />
+        <Col title="Company" links={[{ label: "Company & Vision", to: "/about" }, { label: "Leadership & Team", to: "/about/team" }, { label: "Founder Pedigree", to: "/pedigree" }, { label: "Partners & JVs", to: "/partners" }, { label: "Contact Us", to: "/contact" }]} />
         <Col title="Resources" links={[{ label: "Insights / News", to: "/insights" }, { label: "Careers", to: "/careers" }, { label: "Privacy Notice", to: "/legal/privacy-notice" }]} />
       </div>
       <nav aria-label="Legal" className="mt-16 flex flex-wrap gap-x-6 gap-y-2" data-testid="footer-legal-nav">

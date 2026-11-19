@@ -25,6 +25,15 @@ Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq
 - /legal/terms-and-disclaimer, /legal/security-policy, /legal/accessibility (verbatim from live) and /legal/data-request (native form: validation, honeypot, consent, PRQ-DSR reference, pre-filled mailto to admin@pramiq.in — same behaviour as live; no DB write).
 - All in-policy cross-links now resolve; footer legal row lists all 7 documents.
 
+## Implemented (2026-11-19) — WRD v3.3 + share previews
+- Naming: "PramIQ Technologies Private Limited" / "PramIQ" only; startup positioning (founder has 20+ yrs, not the company).
+- Removed all historic project/system names; pedigree shown only as 5 pairs (NHAI • Roads & Highways, NTPC • Power & Renewables, IOCL • Oil & Gas, NMCG • Water & Environment, DILRMP • Urban & Land Governance).
+- Nav: Products (InspectionIQ) · Frameworks & Consulting · Sectors · Founder Pedigree · About (Company & Vision, Leadership & Team) · Request Technical Brief.
+- InspectionIQ = flagship product at /products/inspectioniq (old /frameworks/inspectioniq redirects); RoadIQ/EcoWatch/SecureIQ/UrbanWatch = modular AI-enabled DSS accelerators. Home product spotlight added.
+- /impact → /pedigree (Founder's Prior Delivery Pedigree page, disclaimer that these are not PramIQ clients).
+- Share previews: scripts/gen-seo.mjs → src/data/seo.json + sitemap.xml + llms.txt; scripts/gen-og.py → public/og/*.jpg (28 cards); `yarn build` runs frontend/scripts/route-meta.js to write per-route HTML with own title/description/image.
+- Supabase insert re-tested with new inquiry types (201) and test rows deleted.
+
 ## Known issues / notes
 - SECURITY: anon key can currently SELECT and DELETE rows in `sales_enquiries` (RLS not insert-only). Owner must fix in Supabase.
 - Team bios: all three profiles complete (2026-11-18) from owner-supplied text. Avinash: no certifications supplied (section hidden). Brand: site now uses PramIQ's own logo (`/brand/pramiq-logo-live.webp`) and favicon (`/favicon.ico`) from the live site; consent banner uses the same logo. — headline, credentials, about, career highlights, expertise, education, certifications. LinkedIn button present but hidden until URLs are provided (set `linkedin` in TEAM data).
@@ -32,5 +41,5 @@ Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq
 
 ## Backlog
 - P0: Lock RLS to insert-only (owner action).
-- P1: Full team bios/LinkedIn; migrate legal pages (privacy, cookies, grievance) from live site; SEO meta per route.
+- P1: Validate previews on live domain after publish (LinkedIn Post Inspector / WhatsApp); add LinkedIn URLs for team.
 - P2: Insights/news CMS, careers listings, real field imagery for slider.

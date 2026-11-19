@@ -8,7 +8,7 @@ export default function Sectors() {
   return (
     <div data-testid="sectors-page">
       <PageHero testId="sectors-hero" overline="Sectors" title="Intelligence for every asset class that keeps a nation moving."
-        body="Each sector follows one clear path: the field challenge, the PramIQ framework architecture, and the quantified outcome." />
+        body="Each sector follows one clear path: the field challenge, the PramIQ product or DSS framework, and the outcome." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           {SECTORS.map((s, i) => (

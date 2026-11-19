@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FRAMEWORKS, CASES } from "@/data/content";
+import { FRAMEWORKS, CASES, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { CompareSlider } from "@/components/site/CompareSlider";
@@ -62,6 +62,7 @@ export default function FrameworkDetail() {
   const { slug } = useParams();
   const f = FRAMEWORKS.find((x) => x.slug === slug);
   if (!f) return <Navigate to="/frameworks" replace />;
+  const isProduct = !!f.product;
   const c = CASES.find((x) => x.slug === f.caseSlug);
   const others = FRAMEWORKS.filter((x) => x.slug !== slug);
 
@@ -69,18 +70,19 @@ export default function FrameworkDetail() {
     <div data-testid={`framework-page-${f.slug}`}>
       <section className="bg-white pb-16 pt-36 lg:pb-24 lg:pt-44">
         <div className="wrap">
-          <Reveal><Link to="/frameworks" className="caption hover:text-[#1C3FA0]">Frameworks /</Link></Reveal>
+          <Reveal><Link to={isProduct ? "/products/inspectioniq" : "/frameworks"} className="caption hover:text-[#1C3FA0]" data-testid="framework-breadcrumb">{isProduct ? "Products / Flagship AI-Enabled Product" : "Frameworks & Consulting / Modular AI-Enabled DSS"}</Link></Reveal>
           <Reveal delay={0.05}><h1 className="mt-4 text-[56px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[80px] lg:text-[112px]" data-testid="framework-title">{f.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal delay={0.1}><p className="body max-w-[620px]">{f.tagline} {f.coreCapability}</p></Reveal>
-            <Reveal delay={0.15}><BriefButton label="Request Framework Brief" inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
+            <Reveal delay={0.15}><BriefButton label={isProduct ? "Request a Product Demo" : "Request Consulting Brief"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
           </div>
           <Reveal delay={0.2} className="mt-14"><CompareSlider framework={f} className="lg:aspect-[21/9]" /></Reveal>
         </div>
       </section>
       <section className="section bg-[#F5F5F7]" data-testid="framework-capabilities">
         <div className="wrap">
-          <SectionHead overline="Core Capabilities & Technical Modules" title="Four modules. One configurable engine." />
+          <SectionHead overline="Core Capabilities & Technical Modules" title={isProduct ? "Ready to launch. Four integrated modules." : "Four modules. Configured per engagement."}
+            body={isProduct ? "InspectionIQ is PramIQ's flagship AI-enabled product — one platform for every inspection sensor." : `${f.name} is a modular AI-enabled Decision Support System accelerator, tailored to each program through PramIQ's consulting engagements — not an off-the-shelf product.`} />
           <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-20">
             {f.modules.map((m, i) => (
               <Reveal key={m.t} delay={i * 0.06} className="h-full">
@@ -100,10 +102,10 @@ export default function FrameworkDetail() {
             <Reveal className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-[#F5F5F7] lg:grid-cols-2">
               <img src={c.image} alt={c.client} className="h-64 w-full object-cover lg:h-full" loading="lazy" />
               <div className="p-8 sm:p-12 lg:p-14">
-                <Overline>Proven Reference Deployment</Overline>
-                <h2 className="h2 mt-4">{c.client}</h2>
-                <p className="body mt-4">{c.impact}</p>
-                <TextLink to={`/impact#${c.slug}`} testId="framework-reference-link" className="mt-6">Read the case study</TextLink>
+                <Overline>Founder's Prior Delivery Pedigree</Overline>
+                <h2 className="h2 mt-4">{c.client} • {c.title}</h2>
+                <p className="body mt-4">Delivered by our founder before founding PramIQ. {c.impact}</p>
+                <TextLink to={`/pedigree#${c.slug}`} testId="framework-reference-link" className="mt-6">View Founder Pedigree</TextLink>
               </div>
             </Reveal>
           </div>
@@ -111,11 +113,11 @@ export default function FrameworkDetail() {
       )}
       <section className="bg-white pb-8">
         <div className="wrap flex flex-wrap gap-2">
-          <span className="caption mr-2 self-center">Other frameworks</span>
-          {others.map((o) => <Link key={o.slug} to={`/frameworks/${o.slug}`} className="pill-btn-ghost !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`other-framework-${o.slug}`}>{o.name}</Link>)}
+          <span className="caption mr-2 self-center">{isProduct ? "DSS frameworks" : "Explore more"}</span>
+          {others.map((o) => <Link key={o.slug} to={fwPath(o)} className="pill-btn-ghost !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`other-framework-${o.slug}`}>{o.name}</Link>)}
         </div>
       </section>
-      <ClosingCTA label="Request Framework Brief" inquiryType={f.name} testId="framework-closing-cta" />
+      <ClosingCTA label={isProduct ? "Request a Product Demo" : "Request Consulting Brief"} inquiryType={f.name} testId="framework-closing-cta" />
     </div>
   );
 }

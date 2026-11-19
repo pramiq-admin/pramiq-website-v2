@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import Lenis from "lenis";
 
@@ -14,10 +14,14 @@ export const SmoothScroll = () => {
     return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
   }, []);
 
+  const prev = useRef(pathname);
   useEffect(() => {
     const lenis = window.__lenis;
     const el = hash ? document.querySelector(hash) : null;
+    const withinTeam = prev.current.startsWith("/about/team") && pathname.startsWith("/about/team");
+    prev.current = pathname;
     if (el && lenis) { setTimeout(() => lenis.scrollTo(el, { offset: -90 }), 120); return; }
+    if (withinTeam) return;
     if (lenis) lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
   }, [pathname, hash]);

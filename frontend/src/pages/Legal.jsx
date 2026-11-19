@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import legal from "@/data/legal.json";
 import { Reveal, Overline } from "@/components/site/Motion";
@@ -22,11 +21,6 @@ export default function Legal() {
   const { slug } = useParams();
   const meta = LEGAL_DOCS.find((d) => d.slug === slug);
   const doc = meta && legal.docs[meta.key];
-
-  useEffect(() => {
-    if (doc) document.title = `${doc.pageTitle} | PramIQ Technologies`;
-    return () => { document.title = "PramIQ Technologies | Intelligence, Quantified."; };
-  }, [doc]);
 
   if (!doc) return <Navigate to="/legal/privacy-notice" replace />;
   const page = legal.pages[slug];

@@ -5,6 +5,8 @@ import { Reveal } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 
+const DSS = FRAMEWORKS.filter((f) => !f.product);
+
 const Row = ({ f, i }) => (
   <Reveal delay={i * 0.05}>
     <Link to={`/frameworks/${f.slug}`} data-testid={`frameworks-row-${f.slug}`}
@@ -32,12 +34,18 @@ const Row = ({ f, i }) => (
 export default function Frameworks() {
   return (
     <div data-testid="frameworks-page">
-      <PageHero testId="frameworks-hero" overline="Frameworks" title="Five modular intelligence engines. Engineered to be tailored."
-        body="Not rigid, off-the-shelf SaaS. Each PramIQ framework is a customizable AI-geospatial engine built for rapid integration into your programs, data and workflows.">
-        <BriefButton label="Request a Technical Brief" testId="frameworks-hero-cta" cta="frameworks-hero" />
+      <PageHero testId="frameworks-hero" overline="Frameworks & Consulting" title="Modular AI-enabled DSS. Configured through consulting."
+        body="RoadIQ, EcoWatch, SecureIQ and UrbanWatch are modular AI-enabled Decision Support System accelerators — not finished, off-the-shelf products. We configure them to your programs, data and workflows through strategic technical consulting.">
+        <BriefButton label="Request Consulting Brief" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-hero-cta" cta="frameworks-hero" />
       </PageHero>
       <section className="bg-white pb-[88px] lg:pb-[140px]">
-        <div className="wrap border-t border-black/[0.08]">{FRAMEWORKS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>
+        <div className="wrap border-t border-black/[0.08]">{DSS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>
+        <div className="wrap mt-12">
+          <Link to="/products/inspectioniq" data-testid="frameworks-product-link" className="group flex flex-col gap-2 rounded-[24px] bg-[#F5F5F7] p-8 sm:flex-row sm:items-center sm:justify-between lg:p-10">
+            <span><span className="caption">Looking for a ready-to-launch product?</span><span className="mt-1 block text-[22px] font-semibold tracking-[-0.02em] text-[#1D1D1F] group-hover:text-[#1C3FA0]">InspectionIQ — our flagship AI-enabled inspection platform</span></span>
+            <ArrowUpRight className="h-6 w-6 shrink-0 text-[#1C3FA0]" />
+          </Link>
+        </div>
       </section>
       <section id="architecture" className="section bg-[#F5F5F7]" data-testid="core-architecture-section">
         <div className="wrap">

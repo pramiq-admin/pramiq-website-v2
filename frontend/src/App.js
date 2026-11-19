@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { BriefProvider } from "@/context/BriefContext";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { RouteMeta } from "@/components/site/RouteMeta";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { BriefDrawer } from "@/components/site/BriefDrawer";
@@ -24,18 +25,24 @@ function App() {
     <BrowserRouter>
       <BriefProvider>
         <SmoothScroll />
+        <RouteMeta />
         <Nav />
         <main className="min-h-screen bg-white">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/frameworks" element={<Frameworks />} />
+            <Route path="/frameworks/inspectioniq" element={<Navigate to="/products/inspectioniq" replace />} />
+            <Route path="/products/:slug" element={<FrameworkDetail />} />
+            <Route path="/products" element={<Navigate to="/products/inspectioniq" replace />} />
             <Route path="/frameworks/:slug" element={<FrameworkDetail />} />
             <Route path="/sectors" element={<Sectors />} />
             <Route path="/sectors/:slug" element={<SectorDetail />} />
-            <Route path="/impact" element={<Impact />} />
+            <Route path="/pedigree" element={<Impact />} />
+            <Route path="/impact" element={<Navigate to="/pedigree" replace />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/about" element={<Company />} />
             <Route path="/about/team" element={<Team />} />
+            <Route path="/about/team/:member" element={<Team />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/legal/:slug" element={<Legal />} />
             <Route path="/legal" element={<Navigate to="/legal/privacy-notice" replace />} />

@@ -5,7 +5,7 @@ import { TextLink } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 
 const VALUES = [
-  { t: "Who we are", d: "PramIQ Technologies Private Limited operates at the intersection of Strategic Technical Consultancy and Intelligent Software Frameworks to bridge fragmented physical assets and centralized decision-making." },
+  { t: "Who we are", d: "PramIQ Technologies Private Limited is an agile, founder-led deep-tech startup building AI-enabled products and AI-enabled Decision Support Systems powered by computer vision, GeoAI and predictive spatial analytics." },
   { t: "Our mission", d: "To engineer quantified, predictive intelligence for critical physical infrastructure." },
   { t: "Our vision", d: "To bridge the gap between fragmented physical assets and centralized, data-driven decision-making." },
 ];
@@ -13,8 +13,8 @@ const VALUES = [
 export default function Company() {
   return (
     <div data-testid="company-page">
-      <PageHero testId="company-hero" overline="About · Company & Mission" title="Strategic technical consultancy meets intelligent software."
-        body="PramIQ was founded to resolve the critical gap between massive, fragmented physical infrastructure and actionable, high-level governance. Headquartered in Noida, India." />
+      <PageHero testId="company-hero" overline="About · Company & Vision" title="AI-enabled products. AI-enabled decisions."
+        body="An agile, founder-led deep-tech startup headquartered in Noida, India. We pair a flagship AI-enabled product, InspectionIQ, with modular AI-enabled Decision Support System frameworks and strategic technical consulting — closing the gap between fragmented physical infrastructure and actionable governance." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-3">
           {VALUES.map((v, i) => (
@@ -42,7 +42,7 @@ export default function Company() {
       <section className="section bg-white" data-testid="company-leadership">
         <div className="wrap">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHead overline="Leadership — 20+ Years of Architectural Excellence" title="Architects of national-scale digital governance." body="Led by a technical visionary with over 20 years of experience in application design, architecture, and high-stakes digital transformation." />
+            <SectionHead overline="Founder's Prior Delivery Pedigree" title="A founder with 20+ years of national-scale delivery." body="Before founding PramIQ, our founder spent over 20 years in application design, architecture and high-stakes digital transformation. The programs below are his prior delivery pedigree, not PramIQ client engagements." />
             <Reveal><TextLink to="/about/team" testId="company-team-link">Meet the team</TextLink></Reveal>
           </div>
           <div className="mt-14 lg:mt-20">

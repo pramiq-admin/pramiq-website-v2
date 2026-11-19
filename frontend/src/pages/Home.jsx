@@ -33,11 +33,11 @@ const Hero = () => {
           <MaskLines testId="hero-headline" delay={0.15} lines={["Engineering", <>Intelligence<br className="sm:hidden" /> for the</>, "Physical World."]}
             className="mt-6 text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-[56px] lg:text-[60px] xl:text-[68px]" />
           <motion.p className="mt-7 max-w-[620px] text-[17px] leading-[1.6] text-[#424245] sm:text-[18px]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease }} data-testid="hero-subheadline">
-            Modular AI-geospatial frameworks by PramIQ Technologies that transform fragmented infrastructure data into predictive, sovereign governance.
+            PramIQ is a founder-led deep-tech company building AI-enabled products, AI-enabled Decision Support Systems and predictive spatial analytics that turn fragmented infrastructure data into decisions.
           </motion.p>
           <motion.div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }}>
             <BriefButton label="Request a Technical Brief" testId="hero-cta-request-brief" cta="hero" />
-            <TextLink to="/frameworks" testId="hero-explore-framework">Explore Framework</TextLink>
+            <TextLink to="/products/inspectioniq" testId="hero-explore-product">Explore InspectionIQ</TextLink>
           </motion.div>
         </div>
         <motion.div className="relative lg:col-span-5" style={{ perspective: 1400 }}
@@ -52,9 +52,9 @@ const Hero = () => {
 };
 
 const STATS = [
-  { v: "20+", l: "Years architectural excellence" },
-  { v: "50,000+ km", l: "Highways monitored" },
-  { v: "5+", l: "National ministries served" },
+  { v: "20+", l: "Years of founder delivery experience" },
+  { v: "50,000+ km", l: "Highways covered in founder's prior work" },
+  { v: "5", l: "National programs in founder's pedigree" },
 ];
 
 const AuthorityBar = () => (
@@ -68,7 +68,7 @@ const AuthorityBar = () => (
       ))}
     </div>
     <div className="mt-16 lg:mt-24">
-      <p className="wrap caption mb-6 uppercase tracking-[0.08em]">Deployment pedigree</p>
+      <p className="wrap caption mb-6 uppercase tracking-[0.08em]">Founder's prior delivery pedigree</p>
       <Marquee items={PEDIGREE} testId="pedigree-marquee" />
     </div>
   </section>
@@ -76,7 +76,7 @@ const AuthorityBar = () => (
 
 const StageIntro = () => (
   <section className="bg-white pb-16 pt-[88px] lg:pb-24 lg:pt-[140px]">
-    <div className="wrap"><SectionHead center overline="Hybrid 3-in-1 Framework Showcase" title="Raw field input in. Quantified intelligence out." body="Select a framework, then drag across the frame to see how PramIQ turns unprocessed drone, thermal, sensor and CCTV feeds into decisions." /></div>
+    <div className="wrap"><SectionHead center overline="AI-Enabled Product & DSS Showcase" title="Raw field input in. Quantified intelligence out." body="Select InspectionIQ or a DSS framework, then drag across the frame to see how PramIQ turns unprocessed drone, thermal, sensor and CCTV feeds into decisions." /></div>
   </section>
 );
 
@@ -156,32 +156,51 @@ const Sectors = () => {
 };
 
 const CaseCard = ({ c, big }) => (
-  <Link to={`/impact#${c.slug}`} data-testid={`home-case-${c.slug}`}
+  <Link to={`/pedigree#${c.slug}`} data-testid={`home-pedigree-${c.slug}`}
     className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] bg-[#F5F5F7] p-8 transition-transform duration-500 hover:-translate-y-1 lg:p-10 ${big ? "min-h-[360px]" : "min-h-[300px]"}`}>
     <div>
       <p className="caption">{c.tag}</p>
-      <p className="mt-2 text-[18px] font-semibold text-[#1D1D1F]">{c.client}</p>
+      <p className="mt-2 text-[18px] font-semibold text-[#1D1D1F]">{c.client} • {c.title}</p>
     </div>
     <div>
       <p className={`font-bold leading-none tracking-[-0.03em] text-[#1C3FA0] ${big ? "text-[56px] lg:text-[72px]" : "text-[40px] lg:text-[48px]"}`}>{c.metric}</p>
       <p className="mt-3 text-[15px] text-[#424245]">{c.metricLabel}</p>
-      <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1C3FA0]">Read case study <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
+      <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1C3FA0]">View pedigree <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
     </div>
   </Link>
 );
 
 const ImpactBento = () => (
-  <section className="section bg-white" data-testid="home-impact-section">
+  <section className="section bg-white" data-testid="home-pedigree-section">
     <div className="wrap">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHead overline="Impact" title="Delivered at national scale. Quantified in outcomes." />
-        <Reveal><TextLink to="/impact" testId="home-impact-all">All case studies</TextLink></Reveal>
+        <SectionHead overline="Founder's Prior Delivery Pedigree" title="Experience earned at national scale." body="Programs our founder architected and delivered before founding PramIQ. They inform how we build — they are not presented as PramIQ client engagements." />
+        <Reveal><TextLink to="/pedigree" testId="home-pedigree-all">Founder Pedigree</TextLink></Reveal>
       </div>
       <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-6">
         {CASES.map((c, i) => (
           <Reveal key={c.slug} delay={i * 0.06} className={i < 2 ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}><CaseCard c={c} big={i < 2} /></Reveal>
         ))}
       </div>
+    </div>
+  </section>
+);
+
+const ProductSpotlight = () => (
+  <section className="bg-white pb-[88px] lg:pb-[140px]" data-testid="home-product-spotlight">
+    <div className="wrap">
+      <Reveal className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-[#1D1D1F] lg:grid-cols-2">
+        <div className="p-8 sm:p-12 lg:p-16">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#8FA8FF]">Flagship AI-Enabled Product</p>
+          <h2 className="mt-4 text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px]">InspectionIQ</h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-zinc-300">A ready-to-launch, generalized inspection platform for physical infrastructure — fusing LiDAR, Aerial, Drone, Thermal and 3D imagery into AI-detected defects and prioritized maintenance decisions.</p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/products/inspectioniq" data-testid="home-product-cta" className="pill-btn">Explore InspectionIQ</Link>
+            <BriefButton label="Request a Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!bg-white !text-[#1D1D1F]" />
+          </div>
+        </div>
+        <img src="/media/solar.jpg" alt="InspectionIQ drone inspection of a solar array" loading="lazy" className="h-64 w-full object-cover sm:h-80 lg:h-full" />
+      </Reveal>
     </div>
   </section>
 );
@@ -193,7 +212,7 @@ const PrimeBanner = () => (
         <div className="lg:col-span-7">
           <Overline>Partners & JVs</Overline>
           <h2 className="h2 mt-4">Building for National-Scale Tenders? Partner with PramIQ.</h2>
-          <p className="body mt-5">Plug-and-play AI models and proven geospatial frameworks enabling Global System Integrators and Prime Contractors to win and deliver complex mandates with zero R&D risk.</p>
+          <p className="body mt-5">InspectionIQ and modular AI-enabled DSS accelerators that help System Integrators and Prime Contractors scope, win and deliver complex mandates with reduced R&D risk.</p>
           <Link to="/partners" data-testid="prime-banner-cta" className="pill-btn mt-10">Explore Partner & JV Models</Link>
         </div>
         <ul className="space-y-0 self-end lg:col-span-5">
@@ -214,6 +233,7 @@ export default function Home() {
     <div data-testid="home-page">
       <Hero />
       <AuthorityBar />
+      <ProductSpotlight />
       <StageIntro />
       <IntelligenceStage />
       <Edge />

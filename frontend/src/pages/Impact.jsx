@@ -1,24 +1,23 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { CASES, CASE_FILTERS, FRAMEWORKS } from "@/data/content";
+import { CASES, CASE_FILTERS, FRAMEWORKS, fwPath } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { ClosingCTA, PageHero } from "@/components/site/Sections";
 
 const Case = ({ c, i }) => {
   const fw = FRAMEWORKS.find((f) => f.slug === c.framework);
-  const blocks = [["Context", c.context], ["Architecture", c.architecture], ["Quantified Impact", c.impact]];
+  const blocks = [["Context", c.context], ["Founder's Architecture", c.architecture], ["Outcome", c.impact]];
   return (
     <motion.article id={c.slug} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, delay: i * 0.04 }}
-      className="scroll-mt-28 border-t border-black/[0.08] py-14 lg:py-20" data-testid={`case-${c.slug}`}>
+      className="scroll-mt-28 border-t border-black/[0.08] py-14 lg:py-20" data-testid={`pedigree-${c.slug}`}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="caption">{c.tag}</p>
-          <h2 className="h2 mt-3">{c.client}</h2>
-          <p className="mt-2 text-[16px] text-[#424245]">{c.title}</p>
-          <div className="mt-8 overflow-hidden rounded-[20px]"><img src={c.image} alt={c.client} loading="lazy" className="aspect-[16/10] w-full object-cover" /></div>
+          <p className="caption">Pre-PramIQ · {c.tag}</p>
+          <h2 className="h2 mt-3">{c.client} • {c.title}</h2>
+          <div className="mt-8 overflow-hidden rounded-[20px]"><img src={c.image} alt={`${c.client} • ${c.title}`} loading="lazy" className="aspect-[16/10] w-full object-cover" /></div>
           <div className="mt-8 inline-flex flex-col rounded-[20px] bg-[#F5F5F7] px-7 py-6">
-            <span className="text-[44px] font-bold leading-none tracking-[-0.03em] text-[#1C3FA0]" data-testid={`case-metric-${c.slug}`}>{c.metric}</span>
+            <span className="text-[44px] font-bold leading-none tracking-[-0.03em] text-[#1C3FA0]" data-testid={`pedigree-metric-${c.slug}`}>{c.metric}</span>
             <span className="mt-2 text-[14px] text-[#424245]">{c.metricLabel}</span>
           </div>
         </div>
@@ -31,7 +30,7 @@ const Case = ({ c, i }) => {
           ))}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <span className="rounded-full bg-[#F5F5F7] px-4 py-2 text-[13px] text-[#424245]">{c.stack}</span>
-            {fw && <Link to={`/frameworks/${fw.slug}`} className="text-link" data-testid={`case-framework-${c.slug}`}>Powered by {fw.name} →</Link>}
+            {fw && <Link to={fwPath(fw)} className="text-link" data-testid={`pedigree-framework-${c.slug}`}>Informs {fw.name} →</Link>}
           </div>
         </div>
       </div>
@@ -43,16 +42,16 @@ export default function Impact() {
   const [filter, setFilter] = useState("All");
   const list = filter === "All" ? CASES : CASES.filter((c) => c.category === filter);
   return (
-    <div data-testid="impact-page">
-      <PageHero testId="impact-hero" overline="Impact" title="National-scale programs. Quantified outcomes."
-        body="Delivered projects validating PramIQ's national-scale infrastructure intelligence capabilities." />
+    <div data-testid="pedigree-page">
+      <PageHero testId="pedigree-hero" overline="Founder Pedigree" title="Founder's prior delivery pedigree."
+        body="National-scale programs our founder architected and delivered before founding PramIQ. They shape how we build InspectionIQ and our AI-enabled DSS frameworks — and are not presented as PramIQ corporate clients." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap">
           <Reveal className="mb-10 flex flex-wrap gap-2" >
             {CASE_FILTERS.map((f) => (
-              <button key={f} onClick={() => setFilter(f)} data-testid={`impact-filter-${f.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+              <button key={f} onClick={() => setFilter(f)} data-testid={`pedigree-filter-${f.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                 className={`relative min-h-[44px] rounded-full px-5 text-[14px] font-medium transition-colors ${filter === f ? "text-white" : "bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F]"}`}>
-                {filter === f && <motion.span layoutId="impact-pill" className="absolute inset-0 rounded-full bg-[#1C3FA0]" />}
+                {filter === f && <motion.span layoutId="pedigree-pill" className="absolute inset-0 rounded-full bg-[#1C3FA0]" />}
                 <span className="relative">{f}</span>
               </button>
             ))}
@@ -60,7 +59,7 @@ export default function Impact() {
           <AnimatePresence mode="popLayout">{list.map((c, i) => <Case key={c.slug} c={c} i={i} />)}</AnimatePresence>
         </div>
       </section>
-      <ClosingCTA testId="impact-closing-cta" />
+      <ClosingCTA testId="pedigree-closing-cta" />
     </div>
   );
 }

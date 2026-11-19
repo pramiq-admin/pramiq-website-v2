@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { TEAM } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -70,11 +70,14 @@ const Profile = ({ m, onClose }) => (
 );
 
 export default function Team() {
-  const [active, setActive] = useState(null);
+  const { member } = useParams();
+  const navigate = useNavigate();
+  const active = TEAM.find((t) => t.slug === member) || null;
+  const setActive = (m) => navigate(m ? `/about/team/${m.slug}` : "/about/team", { replace: !m });
   return (
     <div data-testid="team-page">
       <PageHero testId="team-hero" overline="About · Leadership & Team" title="The minds behind PramIQ."
-        body="A multidisciplinary team of engineers, architects, and domain experts — with 20+ years of leadership architecting national-scale digital governance and AI-geospatial systems for NHAI, NMCG, IOCL, NTPC and Meghalaya." />
+        body="An agile, founder-led team of engineers, architects and domain experts building AI-enabled products and decision support systems — led by a founder with 20+ years of national-scale delivery experience." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM.map((m, i) => <Card key={m.slug} m={m} i={i} onOpen={() => setActive(m)} />)}

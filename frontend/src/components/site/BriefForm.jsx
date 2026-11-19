@@ -8,6 +8,15 @@ import { insertInquiry } from "@/lib/supabase";
 const EMPTY = { name: "", organization: "", designation: "", email: "", phone: "", inquiry_type: "General Inquiry", message: "", website: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[0-9\s\-()]{7,18}$/;
+const FRAMEWORK_NAMES = ["RoadIQ", "EcoWatch", "SecureIQ", "UrbanWatch"];
+const normalizeType = (t = "") => {
+  if (INQUIRY_TYPES.includes(t)) return t;
+  if (t.startsWith("InspectionIQ")) return INQUIRY_TYPES[0];
+  if (FRAMEWORK_NAMES.includes(t)) return INQUIRY_TYPES[2];
+  if (/prime|partner|jv/i.test(t)) return INQUIRY_TYPES[3];
+  if (/dss|consult/i.test(t)) return INQUIRY_TYPES[1];
+  return "General Inquiry";
+};
 
 const validate = (v) => {
   const e = {};
@@ -44,13 +53,13 @@ const Success = () => (
 
 export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief" }) => {
   const { pathname } = useLocation();
-  const [v, setV] = useState({ ...EMPTY, inquiry_type: initialType });
+  const [v, setV] = useState({ ...EMPTY, inquiry_type: normalizeType(initialType) });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [failMsg, setFailMsg] = useState("");
   const startedAt = useRef(Date.now());
 
-  useEffect(() => { setV((s) => ({ ...s, inquiry_type: initialType })); }, [initialType]);
+  useEffect(() => { setV((s) => ({ ...s, inquiry_type: normalizeType(initialType) })); }, [initialType]);
 
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }));
 

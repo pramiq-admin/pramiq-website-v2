@@ -7,11 +7,11 @@ import { BriefButton } from "./Pill";
 import { FRAMEWORKS, SECTORS } from "@/data/content";
 
 const MENU = [
-  { label: "Frameworks", to: "/frameworks", items: [...FRAMEWORKS.map((f) => ({ label: f.name, sub: f.short, to: `/frameworks/${f.slug}` })), { label: "Core Architecture & Tech Stack", sub: "For CTOs & evaluation committees", to: "/frameworks#architecture" }] },
+  { label: "Products", to: "/products/inspectioniq", items: [{ label: "InspectionIQ", sub: "AI-enabled multi-sensor inspection platform", to: "/products/inspectioniq" }] },
+  { label: "Frameworks & Consulting", to: "/frameworks", items: [{ label: "Overview", sub: "AI decision support & consulting", to: "/frameworks" }, ...FRAMEWORKS.filter((f) => !f.product).map((f) => ({ label: f.name, sub: f.short, to: `/frameworks/${f.slug}` })), { label: "Core AI & Geospatial Architecture", sub: "For CTOs & evaluation committees", to: "/frameworks#architecture" }] },
   { label: "Sectors", to: "/sectors", items: SECTORS.map((s) => ({ label: s.name, sub: s.frameworks.join(" + "), to: `/sectors/${s.slug}` })) },
-  { label: "Impact", to: "/impact" },
-  { label: "Partners & JVs", to: "/partners" },
-  { label: "About", to: "/about", items: [{ label: "Company & Mission", sub: "The PramIQ Edge, vision, values", to: "/about" }, { label: "Leadership & Team", sub: "The people behind PramIQ", to: "/about/team" }] },
+  { label: "Founder Pedigree", to: "/pedigree" },
+  { label: "About", to: "/about", items: [{ label: "Company & Vision", sub: "AI products + decision support DNA", to: "/about" }, { label: "Leadership & Team", sub: "The people behind PramIQ", to: "/about/team" }] },
 ];
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");

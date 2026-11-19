@@ -1,0 +1,292 @@
+{
+ "site": "https://www.pramiq.in",
+ "routes": [
+  {
+   "path": "/",
+   "title": "AI-Enabled Products & Decision Support Systems | PramIQ",
+   "description": "A deep-tech startup building AI-enabled products, predictive spatial analytics and decision support systems that turn complex physical data into executive…",
+   "og": "/og/home.jpg",
+   "src": "/industry/highway.webp",
+   "overline": "AI-Enabled Products & Decision Support",
+   "heading": "Engineering AI-Driven Intelligence for the Physical World"
+  },
+  {
+   "path": "/frameworks",
+   "title": "AI-Enabled DSS Frameworks & Consulting | PramIQ",
+   "description": "Modular AI-enabled Decision Support System accelerators — RoadIQ, EcoWatch, SecureIQ and UrbanWatch — configured to your programs through strategic technical…",
+   "og": "/og/frameworks.jpg",
+   "src": "/media/road.jpg",
+   "overline": "Frameworks & Consulting",
+   "heading": "Modular AI-Enabled DSS & Consulting"
+  },
+  {
+   "path": "/frameworks/roadiq",
+   "title": "RoadIQ: AI-Enabled DSS for Automated Pavement QC & 3D Asset Twin | PramIQ",
+   "description": "Modular AI-enabled DSS framework for highway monitoring and digital asset management. Automated QC, 3D reconstruction, and pavement distress detection.",
+   "og": "/og/frameworks-roadiq.jpg",
+   "src": "/media/road.jpg",
+   "overline": "Modular AI-Enabled DSS Framework",
+   "heading": "RoadIQ",
+   "sub": "Automated QC, 3D reconstruction, and pavement distress detection."
+  },
+  {
+   "path": "/products/inspectioniq",
+   "title": "InspectionIQ: AI-Enabled Infrastructure Inspection Platform | PramIQ",
+   "description": "Generalized AI intelligence for physical assets — unify LiDAR, Aerial, Drone and Thermal data inside a single AI-enabled inspection and decision-support…",
+   "og": "/og/products-inspectioniq.jpg",
+   "src": "/media/solar.jpg",
+   "overline": "Flagship AI-Enabled Product",
+   "heading": "InspectionIQ",
+   "sub": "Ready-to-launch AI inspection platform fusing LiDAR, Aerial, Drone, Thermal and 3D imagery for defect detection and risk prioritization."
+  },
+  {
+   "path": "/frameworks/ecowatch",
+   "title": "EcoWatch: AI-Enabled DSS for Environmental & Hydrological Intelligence | PramIQ",
+   "description": "Modular AI-enabled DSS framework for environmental monitoring across smart cities, industries and waterways. Real-time Air, Dust, Odor, Noise monitoring +…",
+   "og": "/og/frameworks-ecowatch.jpg",
+   "src": "/media/river.jpg",
+   "overline": "Modular AI-Enabled DSS Framework",
+   "heading": "EcoWatch",
+   "sub": "Real-time Air, Dust, Odor, Noise monitoring + Hydrological spatial intelligence."
+  },
+  {
+   "path": "/frameworks/secureiq",
+   "title": "SecureIQ: AI-Enabled DSS for PPE Compliance & Zone Surveillance | PramIQ",
+   "description": "Modular AI-enabled DSS framework for worker safety and industrial surveillance. Proactive worker safety violation detection and high-risk zone surveillance.",
+   "og": "/og/frameworks-secureiq.jpg",
+   "src": "/media/secure.jpg",
+   "overline": "Modular AI-Enabled DSS Framework",
+   "heading": "SecureIQ",
+   "sub": "Proactive worker safety violation detection and high-risk zone surveillance."
+  },
+  {
+   "path": "/frameworks/urbanwatch",
+   "title": "UrbanWatch: AI-Enabled DSS for Urban Digital Twin & Land Governance | PramIQ",
+   "description": "Modular AI-enabled DSS framework for urban infrastructure and land governance. ULPIN-based urban infrastructure, land records, waste, and mobility governance.",
+   "og": "/og/frameworks-urbanwatch.jpg",
+   "src": "/media/urban.jpg",
+   "overline": "Modular AI-Enabled DSS Framework",
+   "heading": "UrbanWatch",
+   "sub": "ULPIN-based urban infrastructure, land records, waste, and mobility governance."
+  },
+  {
+   "path": "/sectors",
+   "title": "Infrastructure Sectors | PramIQ Technologies",
+   "description": "AI-enabled inspection, decision support and predictive spatial analytics for roads & highways, power & renewables, oil & gas, mining, and urban development &…",
+   "og": "/og/sectors.jpg",
+   "src": "/industry/power.webp",
+   "overline": "Sectors",
+   "heading": "Intelligence for every asset class"
+  },
+  {
+   "path": "/sectors/roads-highways",
+   "title": "Roads & Highways — AI-Enabled Infrastructure Intelligence | PramIQ",
+   "description": "National-scale asset management and automated inspection for highway infrastructure. With RoadIQ. Founder pedigree: NHAI • Roads & Highways.",
+   "og": "/og/sectors-roads-highways.jpg",
+   "src": "/industry/highway.webp",
+   "overline": "Sector · RoadIQ",
+   "heading": "Roads & Highways",
+   "sub": "National-scale asset management and automated inspection for highway infrastructure."
+  },
+  {
+   "path": "/sectors/power-renewables",
+   "title": "Power, Utilities & Renewables — AI-Enabled Infrastructure Intelligence | PramIQ",
+   "description": "Solar farm, windmill, and ash dyke monitoring with drone-based intelligence. With InspectionIQ. Founder pedigree: NTPC • Power & Renewables.",
+   "og": "/og/sectors-power-renewables.jpg",
+   "src": "/industry/power.webp",
+   "overline": "Sector · InspectionIQ",
+   "heading": "Power, Utilities & Renewables",
+   "sub": "Solar farm, windmill, and ash dyke monitoring with drone-based intelligence."
+  },
+  {
+   "path": "/sectors/oil-gas",
+   "title": "Oil & Gas — AI-Enabled Infrastructure Intelligence | PramIQ",
+   "description": "Refinery safety and critical infrastructure surveillance powered by AI video analytics. With SecureIQ. Founder pedigree: IOCL • Oil & Gas.",
+   "og": "/og/sectors-oil-gas.jpg",
+   "src": "/industry/oilgas.webp",
+   "overline": "Sector · SecureIQ",
+   "heading": "Oil & Gas",
+   "sub": "Refinery safety and critical infrastructure surveillance powered by AI video analytics."
+  },
+  {
+   "path": "/sectors/mining",
+   "title": "Mining — AI-Enabled Infrastructure Intelligence | PramIQ",
+   "description": "Real-time geospatial monitoring and safety governance for mining operations. With SecureIQ + InspectionIQ. Modular DSS accelerators configured per engagement.",
+   "og": "/og/sectors-mining.jpg",
+   "src": "/industry/mining.webp",
+   "overline": "Sector · SecureIQ + InspectionIQ",
+   "heading": "Mining",
+   "sub": "Real-time geospatial monitoring and safety governance for mining operations."
+  },
+  {
+   "path": "/sectors/urban-forestry",
+   "title": "Urban Development & Forestry — AI-Enabled Infrastructure Intelligence | PramIQ",
+   "description": "Environmental intelligence, land records, and smart city infrastructure management. With UrbanWatch + EcoWatch. Founder pedigree: DILRMP • Urban & Land…",
+   "og": "/og/sectors-urban-forestry.jpg",
+   "src": "/industry/urban.webp",
+   "overline": "Sector · UrbanWatch + EcoWatch",
+   "heading": "Urban Development & Forestry",
+   "sub": "Environmental intelligence, land records, and smart city infrastructure management."
+  },
+  {
+   "path": "/pedigree",
+   "title": "Founder's Prior Delivery Pedigree | PramIQ",
+   "description": "Before founding PramIQ, our founder architected and delivered national-scale AI, GIS and decision-support programs: NHAI • Roads & Highways, NTPC • Power &…",
+   "og": "/og/pedigree.jpg",
+   "src": "/industry/oilgas.webp",
+   "overline": "Founder's Prior Delivery Pedigree",
+   "heading": "Founder Pedigree: 20+ Years of National-Scale Delivery"
+  },
+  {
+   "path": "/partners",
+   "title": "Partners & JVs for System Integrators | PramIQ",
+   "description": "InspectionIQ plus modular AI-enabled DSS accelerators and architecture consulting that help Prime Contractors meet complex technical mandates with reduced R&D…",
+   "og": "/og/partners.jpg",
+   "src": "/industry/mining.webp",
+   "overline": "Partners & JVs",
+   "heading": "Technical IP for System Integrators & Prime Contractors"
+  },
+  {
+   "path": "/about",
+   "title": "About PramIQ Technologies — Company & Vision",
+   "description": "An agile, founder-led deep-tech startup in Noida, India, building AI-enabled products and AI-enabled Decision Support Systems with computer vision, GeoAI and…",
+   "og": "/og/about.jpg",
+   "src": "/industry/urban.webp",
+   "overline": "About · Company & Vision",
+   "heading": "AI-enabled products. AI-enabled decisions."
+  },
+  {
+   "path": "/about/team",
+   "title": "Leadership & Team | PramIQ Technologies",
+   "description": "Meet the founder-led PramIQ team building AI-enabled products and decision support systems — led by a founder with 20+ years of national-scale delivery…",
+   "og": "/og/about-team.jpg",
+   "src": "/team/avinash-srivastava.jpeg",
+   "overline": "Leadership & Team",
+   "heading": "The minds behind PramIQ",
+   "team": [
+    "/team/avinash-srivastava.jpeg",
+    "/team/shobhraj-parihar.jpeg",
+    "/team/sahil-chandel.jpeg"
+   ]
+  },
+  {
+   "path": "/about/team/avinash-srivastava",
+   "title": "Avinash Kumar Srivastava, Founder & CEO | PramIQ Technologies",
+   "description": "Technology executive and enterprise architect with 20+ years building cloud-native, AI-driven platforms for drone data, geospatial intelligence and airspace…",
+   "og": "/og/about-team-avinash-srivastava.jpg",
+   "src": "/team/avinash-srivastava.jpeg",
+   "overline": "Founder & CEO",
+   "heading": "Avinash Kumar Srivastava",
+   "sub": "Enterprise & GeoAI Architecture",
+   "portrait": true
+  },
+  {
+   "path": "/about/team/shobhraj-parihar",
+   "title": "Shobhraj Parihar, Advisor | PramIQ Technologies",
+   "description": "Enterprise security risk leader and standards contributor with 20+ years protecting critical infrastructure across India, the Middle East, North Africa and…",
+   "og": "/og/about-team-shobhraj-parihar.jpg",
+   "src": "/team/shobhraj-parihar.jpeg",
+   "overline": "Advisor",
+   "heading": "Shobhraj Parihar",
+   "sub": "Enterprise Security & Risk",
+   "portrait": true
+  },
+  {
+   "path": "/about/team/sahil-chandel",
+   "title": "Sahil Chandel, AI Product Manager | PramIQ Technologies",
+   "description": "AI Product Manager and Generative AI Specialist designing, developing, and deploying enterprise-grade AI platforms, Agentic AI systems, intelligent automation…",
+   "og": "/og/about-team-sahil-chandel.jpg",
+   "src": "/team/sahil-chandel.jpeg",
+   "overline": "AI Product Manager",
+   "heading": "Sahil Chandel",
+   "sub": "Generative & Agentic AI",
+   "portrait": true
+  },
+  {
+   "path": "/contact",
+   "title": "Contact PramIQ — Request a Technical Brief",
+   "description": "Tell us about your program. PramIQ's architecture team responds within 24 business hours. sales@pramiq.in · +91-9958107788 · Noida, India.",
+   "og": "/og/contact.jpg",
+   "src": "/media/road.jpg",
+   "overline": "Contact",
+   "heading": "Let's build something intelligent together"
+  },
+  {
+   "path": "/legal/privacy-notice",
+   "title": "Privacy Notice | PramIQ Technologies",
+   "description": "Learn how PramIQ Technologies Private Limited collects, uses, shares and protects personal data, and the rights and choices available to you.",
+   "og": "/og/legal-privacy-notice.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Privacy Notice",
+   "sub": "How we collect, use and protect your personal data.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/cookie-policy",
+   "title": "Cookie Policy | PramIQ Technologies",
+   "description": "Understand which cookies and similar technologies PramIQ uses on its website, why we use them, and how you can manage your choices.",
+   "og": "/og/legal-cookie-policy.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Cookie Policy",
+   "sub": "What cookies we use, why, and how you control them.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/grievance-redressal",
+   "title": "Grievance Redressal | PramIQ Technologies",
+   "description": "How to raise a complaint or concern with PramIQ about privacy, personal data or the use of our website, and how we respond.",
+   "og": "/og/legal-grievance-redressal.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Grievance Redressal",
+   "sub": "How to raise a complaint or concern about privacy, personal data, or website content.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/terms-and-disclaimer",
+   "title": "Terms of Use & Legal Disclaimer | PramIQ Technologies",
+   "description": "The terms that govern your use of the PramIQ website, including disclaimers, intellectual property, acceptable use and limitation of liability.",
+   "og": "/og/legal-terms-and-disclaimer.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Terms of Use & Legal Disclaimer",
+   "sub": "The rules for using our website and the limits of what it offers.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/security-policy",
+   "title": "Security Policy | PramIQ Technologies",
+   "description": "How PramIQ protects information through governance, technical safeguards and incident response, and how to report a security vulnerability responsibly.",
+   "og": "/og/legal-security-policy.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Security Policy",
+   "sub": "Our approach to protecting information, and how to report a vulnerability.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/accessibility",
+   "title": "Accessibility Statement | PramIQ Technologies",
+   "description": "PramIQ Technologies Private Limited is committed to making its website accessible to everyone under WCAG 2.1 Level AA.",
+   "og": "/og/legal-accessibility.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Accessibility Statement",
+   "sub": "Our commitment to making www.pramiq.in accessible to everyone.",
+   "noindex": false
+  },
+  {
+   "path": "/legal/data-request",
+   "title": "Data Rights Request | PramIQ Technologies",
+   "description": "Submit a request to access, correct, delete, or restrict the use of your personal data held by PramIQ Technologies Private Limited.",
+   "og": "/og/legal-data-request.jpg",
+   "src": null,
+   "overline": "Legal",
+   "heading": "Data Rights Request",
+   "sub": "Exercise your privacy rights under applicable data protection laws.",
+   "noindex": true
+  }
+ ]
+}

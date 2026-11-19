@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { FRAMEWORKS, SECTORS } from "@/data/content";
+import { FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
@@ -9,8 +9,8 @@ import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 const Strip = ({ s, fws }) => {
   const cols = [
     { k: "Field Challenge", v: s.challenge },
-    { k: "PramIQ Module", v: fws.map((f) => `${f.name} — ${f.coreCapability}`).join(" ") },
-    { k: "Quantified Outcome", v: s.outcome },
+    { k: "PramIQ Product / DSS Module", v: fws.map((f) => `${f.name} — ${f.coreCapability}`).join(" ") },
+    { k: s.reference.startsWith("Founder") ? "Founder Pedigree Outcome" : "Target Outcome", v: s.outcome },
   ];
   return (
     <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-20">
@@ -62,10 +62,10 @@ export default function SectorDetail() {
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Overline>Use cases</Overline>
-            <h2 className="h2 mt-4">Where PramIQ is deployed.</h2>
-            <p className="body mt-5">Reference: {s.reference}</p>
+            <h2 className="h2 mt-4">Where PramIQ applies.</h2>
+            <p className="body mt-5">{s.reference}</p>
             <div className="mt-8 flex flex-wrap gap-2">
-              {fws.map((f) => <Link key={f.slug} to={`/frameworks/${f.slug}`} className="pill-btn !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`sector-framework-${f.slug}`}>{f.name}</Link>)}
+              {fws.map((f) => <Link key={f.slug} to={fwPath(f)} className="pill-btn !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`sector-framework-${f.slug}`}>{f.name}</Link>)}
             </div>
           </div>
           <ul className="lg:col-span-7">

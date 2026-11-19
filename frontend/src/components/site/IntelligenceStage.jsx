@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { FRAMEWORKS } from "@/data/content";
+import { FRAMEWORKS, fwPath } from "@/data/content";
 import { CompareSlider } from "./CompareSlider";
 import { TextLink } from "./Pill";
 
@@ -23,7 +23,7 @@ const Tabs = ({ active, setActive }) => (
 const KpiCard = ({ f }) => (
   <motion.div key={f.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     className="flex h-full flex-col rounded-[20px] bg-[#F5F5F7] p-7 lg:p-8" data-testid="stage-kpi-card">
-    <p className="overline-tag">{f.name}</p>
+    <p className="overline-tag">{f.name} · {f.product ? "AI Product" : "DSS Framework"}</p>
     <h3 className="h3 mt-3">{f.kpiTitle}</h3>
     <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">{f.coreCapability}</p>
     <div className="mt-6">
@@ -33,17 +33,17 @@ const KpiCard = ({ f }) => (
       </div>
     </div>
     <div className="mt-6 border-t border-black/[0.06] pt-5">
-      <p className="caption">Reference deployment</p>
-      <p className="mt-1 text-[15px] font-medium text-[#1D1D1F]">{f.reference}</p>
+      <p className="caption">Founder's prior delivery pedigree</p>
+      <p className="mt-1 text-[15px] font-medium text-[#1D1D1F]">{f.reference.replace("Founder's prior delivery pedigree: ", "")}</p>
     </div>
-    <div className="mt-auto pt-6"><TextLink to={`/frameworks/${f.slug}`} testId={`stage-explore-${f.slug}`}>Explore Framework</TextLink></div>
+    <div className="mt-auto pt-6"><TextLink to={fwPath(f)} testId={`stage-explore-${f.slug}`}>{f.product ? "Explore Product" : "Explore DSS Framework"}</TextLink></div>
   </motion.div>
 );
 
 const SummaryStrip = ({ setActive }) => (
   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
     {FRAMEWORKS.map((f, i) => (
-      <Link key={f.slug} to={`/frameworks/${f.slug}`} onMouseEnter={() => setActive(i)} data-testid={`summary-card-${f.slug}`}
+      <Link key={f.slug} to={fwPath(f)} onMouseEnter={() => setActive(i)} data-testid={`summary-card-${f.slug}`}
         className="group rounded-[20px] bg-[#F5F5F7] p-6 transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-[#EEEEF2]">
         <div className="flex items-center justify-between">
           <span className="text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">{f.name}</span>
