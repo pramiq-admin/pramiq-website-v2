@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { INQUIRY_TYPES } from "@/data/content";
 import { insertInquiry } from "@/lib/supabase";
+import { sendConfirmation } from "@/lib/confirm";
 
 const EMPTY = { name: "", organization: "", designation: "", email: "", phone: "", inquiry_type: "General Inquiry", message: "", website: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -99,6 +100,10 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
         phone: v.phone.trim() || null,
         inquiry_type: v.inquiry_type,
         message: `${picked}${picked ? "\n" : ""}${buildMessage(v, pathname, cta)}`,
+      });
+      sendConfirmation({
+        name: v.name.trim(), email: v.email.trim(), organization: v.organization.trim(), inquiry_type: v.inquiry_type,
+        picks: Object.fromEntries(groups.map((g) => [g.label, picks[g.key] || []])), message: v.message.trim(),
       });
       setStatus("done");
     } catch (err) {
