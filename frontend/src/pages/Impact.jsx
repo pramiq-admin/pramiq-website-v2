@@ -38,6 +38,30 @@ const Case = ({ c, i }) => {
   );
 };
 
+const Timeline = () => (
+  <section className="bg-white pb-16 lg:pb-24" data-testid="pedigree-timeline">
+    <div className="wrap">
+      <p className="caption mb-8 uppercase tracking-[0.08em]">Five national programmes · one founder</p>
+      <ol className="relative grid grid-cols-1 gap-0 md:grid-cols-5 md:gap-4">
+        <motion.span aria-hidden className="absolute left-[11px] top-3 h-[calc(100%-24px)] w-px origin-top bg-[#1C3FA0]/25 md:left-0 md:right-0 md:top-[11px] md:h-px md:w-full md:origin-left"
+          initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }} />
+        {CASES.map((c, i) => (
+          <Reveal as="li" key={c.slug} delay={0.15 + i * 0.1} className="relative pb-8 pl-10 md:pb-0 md:pl-0 md:pt-10">
+            <span className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-white ring-2 ring-[#1C3FA0]"><span className="h-2 w-2 rounded-full bg-[#1C3FA0]" /></span>
+            <Link to={`#${c.slug}`} className="group block" data-testid={`pedigree-timeline-${c.slug}`}>
+              <span className="text-[13px] font-semibold text-[#1C3FA0]">0{i + 1}</span>
+              <span className="mt-1 block text-[19px] font-semibold tracking-[-0.01em] text-[#1D1D1F] transition-colors group-hover:text-[#1C3FA0]">{c.client}</span>
+              <span className="block text-[14px] text-[#424245]">{c.title}</span>
+              <span className="mt-3 block text-[24px] font-bold leading-none tracking-[-0.02em] text-[#1C3FA0]">{c.metric}</span>
+              <span className="mt-1 block text-[13px] text-[#6E6E73]">{c.metricLabel}</span>
+            </Link>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
+
 export default function Impact() {
   const [filter, setFilter] = useState("All");
   const list = filter === "All" ? CASES : CASES.filter((c) => c.category === filter);
@@ -45,6 +69,7 @@ export default function Impact() {
     <div data-testid="pedigree-page">
       <PageHero testId="pedigree-hero" overline="Founder Pedigree" title="Founder's prior delivery pedigree."
         body="National-scale programs our founder architected and delivered before founding PramIQ. They shape how we build InspectionIQ and our AI-enabled DSS frameworks — and are not presented as PramIQ corporate clients." />
+      <Timeline />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap">
           <Reveal className="mb-10 flex flex-wrap gap-2" >

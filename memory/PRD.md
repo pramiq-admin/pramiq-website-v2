@@ -35,6 +35,7 @@ Revamp the corporate website for PramIQ Technologies Private Limited (www.pramiq
 - Supabase insert re-tested with new inquiry types (201) and test rows deleted.
 
 ## Known issues / notes
+- 2026-11-19: InspectionIQ demo booking section (/products/inspectioniq#demo) with sensor (required) & sector chips → saved to `sales_enquiries` (inquiry type "InspectionIQ — AI Product Demo / Evaluation", picks in message). Founder Pedigree timeline (5 programmes, no dates, links to each entry). LinkedIn buttons still hidden (no URLs supplied). Live preview check pending publish.
 - SECURITY: anon key can currently SELECT and DELETE rows in `sales_enquiries` (RLS not insert-only). Owner must fix in Supabase.
 - Team bios: all three profiles complete (2026-11-18) from owner-supplied text. Avinash: no certifications supplied (section hidden). Brand: site now uses PramIQ's own logo (`/brand/pramiq-logo-live.webp`) and favicon (`/favicon.ico`) from the live site; consent banner uses the same logo. — headline, credentials, about, career highlights, expertise, education, certifications. LinkedIn button present but hidden until URLs are provided (set `linkedin` in TEAM data).
 - Insights/Careers pages are placeholders. Terms page keeps the live site's "[CONFIRM: add registered / pending registration status once trademarks are filed.]" note (owner to resolve).

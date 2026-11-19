@@ -43,17 +43,34 @@ const Field = ({ id, label, error, children, optional }) => (
   </label>
 );
 
-const Success = () => (
+const Success = ({ title = "Technical Brief Request Received" }) => (
   <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="py-10" data-testid="brief-success">
     <CheckCircle2 className="h-12 w-12 text-[#1C3FA0]" strokeWidth={1.5} />
-    <h3 className="h3 mt-6">Technical Brief Request Received</h3>
+    <h3 className="h3 mt-6">{title}</h3>
     <p className="body mt-3">Our architecture team will respond within 24 business hours.</p>
   </motion.div>
 );
 
-export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief" }) => {
+const Chips = ({ group, picked, toggle, error, idPrefix }) => (
+  <fieldset data-testid={`${idPrefix}-group-${group.key}`}>
+    <legend className="mb-3 flex w-full justify-between text-[13px] font-medium text-[#1D1D1F]">{group.label}{!group.required && <span className="font-normal text-[#6E6E73]">Optional</span>}</legend>
+    <div className="flex flex-wrap gap-2">
+      {group.options.map((o) => {
+        const on = picked.includes(o);
+        return (
+          <button key={o} type="button" aria-pressed={on} onClick={() => toggle(o)} data-testid={`${idPrefix}-chip-${o.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            className={`min-h-[40px] rounded-full px-4 text-[14px] transition-colors duration-200 ${on ? "bg-[#1C3FA0] text-white" : "bg-white text-[#424245] ring-1 ring-black/10 hover:text-[#1D1D1F]"}`}>{o}</button>
+        );
+      })}
+    </div>
+    {error && <span className="mt-1.5 block text-[13px] text-[#C4271D]" data-testid={`${idPrefix}-error-${group.key}`}>{error}</span>}
+  </fieldset>
+);
+
+export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief", groups = [], hideType = false, submitLabel = "Submit Request", successTitle }) => {
   const { pathname } = useLocation();
   const [v, setV] = useState({ ...EMPTY, inquiry_type: normalizeType(initialType) });
+  const [picks, setPicks] = useState({});
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [failMsg, setFailMsg] = useState("");
@@ -62,14 +79,17 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
   useEffect(() => { setV((s) => ({ ...s, inquiry_type: normalizeType(initialType) })); }, [initialType]);
 
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }));
+  const toggle = (key) => (o) => setPicks((p) => { const cur = p[key] || []; return { ...p, [key]: cur.includes(o) ? cur.filter((x) => x !== o) : [...cur, o] }; });
 
   const submit = async (e) => {
     e.preventDefault();
     const errs = validate(v);
+    groups.forEach((g) => { if (g.required && !(picks[g.key] || []).length) errs[g.key] = `Please choose at least one option.`; });
     setErrors(errs);
     if (Object.keys(errs).length) return;
     if (v.website || Date.now() - startedAt.current < 2500) { setStatus("done"); return; }
     setStatus("loading");
+    const picked = groups.map((g) => (picks[g.key] || []).length && `${g.label}: ${picks[g.key].join(", ")}`).filter(Boolean).join("\n");
     try {
       await insertInquiry({
         name: v.name.trim(),
@@ -78,7 +98,7 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
         email: v.email.trim(),
         phone: v.phone.trim() || null,
         inquiry_type: v.inquiry_type,
-        message: buildMessage(v, pathname, cta),
+        message: `${picked}${picked ? "\n" : ""}${buildMessage(v, pathname, cta)}`,
       });
       setStatus("done");
     } catch (err) {
@@ -89,7 +109,7 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
 
   return (
     <AnimatePresence initial={false}>
-      {status === "done" ? <Success key="ok" /> : (
+      {status === "done" ? <Success key="ok" title={successTitle} /> : (
         <form key="form" onSubmit={submit} noValidate className="space-y-5" data-testid={`${idPrefix}-form`}>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field id="name" label="Full name" error={errors.name}><input id={`${idPrefix}-name`} data-testid={`${idPrefix}-input-name`} className="field" value={v.name} onChange={set("name")} autoComplete="name" /></Field>
@@ -97,12 +117,13 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
             <Field id="organization" label="Organization" error={errors.organization}><input id={`${idPrefix}-organization`} data-testid={`${idPrefix}-input-organization`} className="field" placeholder="Ministry, enterprise or system integrator" value={v.organization} onChange={set("organization")} /></Field>
             <Field id="designation" label="Designation" optional><input id={`${idPrefix}-designation`} data-testid={`${idPrefix}-input-designation`} className="field" value={v.designation} onChange={set("designation")} /></Field>
             <Field id="phone" label="Phone" optional error={errors.phone}><input id={`${idPrefix}-phone`} type="tel" data-testid={`${idPrefix}-input-phone`} className="field" value={v.phone} onChange={set("phone")} autoComplete="tel" /></Field>
-            <Field id="inquiry_type" label="Inquiry type" error={errors.inquiry_type}>
+            {!hideType && <Field id="inquiry_type" label="Inquiry type" error={errors.inquiry_type}>
               <select id={`${idPrefix}-type`} data-testid={`${idPrefix}-select-type`} className="field appearance-none" value={v.inquiry_type} onChange={set("inquiry_type")}>
                 {INQUIRY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
-            </Field>
+            </Field>}
           </div>
+          {groups.map((g) => <Chips key={g.key} group={g} picked={picks[g.key] || []} toggle={toggle(g.key)} error={errors[g.key]} idPrefix={idPrefix} />)}
           <Field id="message" label="Message" optional>
             <textarea id={`${idPrefix}-message`} data-testid={`${idPrefix}-input-message`} rows={4} className="field h-auto py-3" placeholder="Tell us about the program, assets or tender you're working on." value={v.message} onChange={set("message")} />
           </Field>
@@ -111,7 +132,7 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
           <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[300px] text-[12px] leading-relaxed text-[#6E6E73]">Your details are processed in line with India's DPDP Act and used only to respond to this request.</p>
             <button type="submit" disabled={status === "loading"} data-testid={`${idPrefix}-submit`} className="pill-btn min-w-[200px] disabled:opacity-70">
-              {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : "Submit Request"}
+              {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : submitLabel}
             </button>
           </div>
         </form>

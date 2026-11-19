@@ -5,6 +5,7 @@ import { FRAMEWORKS, CASES, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { CompareSlider } from "@/components/site/CompareSlider";
+import { DemoBooking } from "@/components/site/DemoBooking";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -96,6 +97,7 @@ export default function FrameworkDetail() {
         </div>
       </section>
       <Architecture f={f} />
+      {isProduct && <DemoBooking />}
       {c && (
         <section className="bg-white pb-[88px] lg:pb-[140px]" data-testid="framework-reference">
           <div className="wrap">
