@@ -1,9 +1,6 @@
 import asyncio
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query, Request, HTTPException
-from pydantic import EmailStr
-from datetime import timedelta
-from mailer import build_email, send_confirmation
+from fastapi import FastAPI, APIRouter, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -30,11 +27,6 @@ INDEXES: dict[str, list[IndexModel]] = {
     "status_checks": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
         IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
-    ],
-    "email_log": [
-        IndexModel([("created_at", ASCENDING)], name="created_at_ttl", expireAfterSeconds=86400),
-        IndexModel([("ip", ASCENDING), ("created_at", DESCENDING)], name="ip_created"),
-        IndexModel([("email", ASCENDING), ("created_at", DESCENDING)], name="email_created"),
     ],
 }
 
@@ -93,34 +85,6 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
-
-class ConfirmationRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-    name: str = Field(min_length=2, max_length=100)
-    email: EmailStr
-    organization: str = Field(min_length=2, max_length=150)
-    inquiry_type: str = Field(min_length=2, max_length=120)
-    picks: dict[str, List[str]] = Field(default_factory=dict, max_length=4)
-    message: str = Field(default="", max_length=3000)
-
-
-@api_router.post("/confirmation", status_code=202)
-async def send_form_confirmation(body: ConfirmationRequest, request: Request):
-    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
-    now = datetime.now(timezone.utc)
-    email = str(body.email).lower()
-    if await db.email_log.count_documents({"ip": ip, "created_at": {"$gte": now - timedelta(hours=1)}}) >= 5 or \
-            await db.email_log.count_documents({"email": email, "created_at": {"$gte": now - timedelta(days=1)}}) >= 3:
-        raise HTTPException(status_code=429, detail="Too many requests")
-    picks = {k[:60]: [v[:80] for v in vals[:10]] for k, vals in body.picks.items()}
-    content = build_email(body.name, body.inquiry_type, body.organization, picks, body.message)
-    try:
-        email_id = await send_confirmation(email, content)
-    except Exception as exc:
-        logging.getLogger(__name__).error("confirmation email failed: %s", exc)
-        raise HTTPException(status_code=503, detail="Unable to send confirmation email")
-    await db.email_log.insert_one({"ip": ip, "email": email, "created_at": now, "resend_id": email_id})
-    return {"ok": True}
 
 # Include the router in the main app
 app.include_router(api_router)
