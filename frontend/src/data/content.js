@@ -1,9 +1,9 @@
 export const CONTACT = {
   email: "sales@pramiq.in",
-  phone: "+91-9958107788",
-  phoneHref: "+919958107788",
+  phone: "+91-9971015575",
+  phoneHref: "+919971015575",
   website: "www.pramiq.in",
-  office: "PramIQ Technologies Private Limited, Noida, Uttar Pradesh — 201301, India",
+  office: "NetEdge Tower, C - 56/39, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309",
 };
 
 export const INQUIRY_TYPES = [

@@ -65,9 +65,9 @@ function buildEmail(b: Body) {
     `<p style="margin:8px 0 0;font-size:15px;line-height:1.6">${lead} Our team will respond within 24 business hours.</p>` +
     `<table style="margin-top:24px;width:100%;border-top:1px solid #E5E5EA;border-collapse:collapse">${table}</table>` +
     '<p style="margin:28px 0 0;font-size:13px;color:#6E6E73;line-height:1.6">PramIQ Technologies Private Limited · Noida, Uttar Pradesh, India<br>' +
-    "sales@pramiq.in · +91-9958107788 · www.pramiq.in</p></div></div></div>";
+    "sales@pramiq.in · +91-9971015575 · www.pramiq.in</p></div></div></div>";
   const text = [`Hi ${b.name},`, "", `${lead} Our team will respond within 24 business hours.`, "",
-    ...rows.map(([k, v]) => `${k}: ${v}`), "", "PramIQ Technologies Private Limited · sales@pramiq.in · +91-9958107788"].join("\n");
+    ...rows.map(([k, v]) => `${k}: ${v}`), "", "PramIQ Technologies Private Limited · sales@pramiq.in · +91-9971015575"].join("\n");
   return { subject: `${title} — PramIQ`, html, text };
 }
 

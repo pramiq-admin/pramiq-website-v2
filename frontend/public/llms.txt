@@ -8,7 +8,7 @@
 - [Technical IP for System Integrators & Prime Contractors](https://www.pramiq.in/partners): InspectionIQ plus modular AI-enabled DSS accelerators and architecture consulting that help Prime Contractors meet complex technical mandates with reduced R&D…
 - [AI-enabled products. AI-enabled decisions.](https://www.pramiq.in/about): An agile, founder-led deep-tech startup in Noida, India, building AI-enabled products and AI-enabled Decision Support Systems with computer vision, GeoAI and…
 - [The minds behind PramIQ](https://www.pramiq.in/about/team): Meet the founder-led PramIQ team building AI-enabled products and decision support systems — led by a founder with 20+ years of national-scale delivery…
-- [Let's build something intelligent together](https://www.pramiq.in/contact): Tell us about your program. PramIQ's architecture team responds within 24 business hours. sales@pramiq.in · +91-9958107788 · Noida, India.
+- [Let's build something intelligent together](https://www.pramiq.in/contact): Tell us about your program. PramIQ's architecture team responds within 24 business hours. sales@pramiq.in · +91-9971015575 · Noida, India.
 
 ## Products & Frameworks
 - [RoadIQ](https://www.pramiq.in/frameworks/roadiq): Modular AI-enabled DSS framework for highway monitoring and digital asset management. Automated QC, 3D reconstruction, and pavement distress detection.
@@ -26,5 +26,5 @@
 
 ## Contact
 - Email: sales@pramiq.in
-- Phone: +91-9958107788
-- Office: Noida, Uttar Pradesh — 201301, India
+- Phone: +91-9971015575
+- Office: NetEdge Tower, C - 56/39, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309
