@@ -67,9 +67,9 @@ export const GovernanceGrid = ({ testId = "governance-section" }) => (
 
 const ClientCard = ({ c, testPrefix }) => (
   <article className="group flex flex-col gap-8 rounded-[24px] bg-[#F5F5F7] p-8 sm:p-10 lg:flex-row lg:items-start lg:gap-12 lg:p-14" data-testid={`${testPrefix}-${c.slug}`}>
-    <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-[18px] bg-white px-8 sm:w-56">
+    <div className="flex h-20 w-full shrink-0 items-center sm:w-56">
       <LogoImg src={c.logo} alt={`${c.name} logo`} testId={`${testPrefix}-${c.slug}-logo`}
-        className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+        className="max-h-14 w-auto max-w-full object-contain opacity-70 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
         fallback={<span className="text-[24px] font-bold tracking-[-0.02em] text-[#1D1D1F]" data-testid={`${testPrefix}-${c.slug}-logo`}>{c.name}</span>} />
     </div>
     <div>
