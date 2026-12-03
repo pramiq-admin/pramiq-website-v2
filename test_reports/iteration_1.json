@@ -1,0 +1,19 @@
+{
+  "summary": "Frontend-only verification of new Governance, Security & Quality Standards block on /about (company-governance) and /products/inspectioniq (product-governance), plus regression on home trust strip, footer DPIIT and clientele blocks. All assertions passed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Verified via Playwright on live preview: company-governance & product-governance sections render; governance-title='Governance, Security & Quality Standards'; governance-card-dpiit shows startup-india-dpiit.png (naturalWidth=323), status STARTUP INDIA • ACTIVE, no 'DIPP295596' leak; governance-seal-iso27001 and governance-seal-iso9001 SVG seals present with 'Certification In Progress' status; page has no 'ISO Certified' phrase. Footer shows 'DPIIT Recognized Startup (DIPP295596)'; home-trust-strip shows DIPP295596. No horizontal scroll at 1440/768/390 widths on either page. Regression: home-clientele + home-client-latrics (Latrics logo nw=720, pill 'Verified POC Completion • InspectionIQ') and product-clientele all render. Cookie banner handled.",
+  "rca of the issue": "N/A — feature works as specified."
+}
