@@ -34,33 +34,54 @@ export const FooterDpiit = () => (
   </div>
 );
 
-const StatusPill = ({ g }) => (
-  <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12px] font-medium ${g.active ? "bg-[#1C3FA0]/[0.08] text-[#1C3FA0]" : "bg-[#B45309]/[0.08] text-[#92400E]"}`}
-    data-testid={`governance-status-${g.key}`}>
-    <span className={`h-1.5 w-1.5 rounded-full ${g.active ? "bg-[#1C3FA0]" : "bg-[#D97706]"}`} />{g.status}
-  </span>
+const StatusLine = ({ g }) => (
+  <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.08em]" data-testid={`governance-status-${g.key}`}>
+    <span className="text-[#1D1D1F]">{g.area}</span>
+    <span className={g.active ? "text-[#1C3FA0]" : "text-[#B45309]"}> • {g.status}</span>
+  </p>
+);
+
+// PramIQ-drawn roadmap seal (not the official ISO emblem): ring text states the certification is in progress.
+const IsoSeal = ({ std, testId }) => (
+  <svg viewBox="0 0 100 100" className="h-[84px] w-[84px] shrink-0" role="img" aria-label={`ISO ${std} — certification in progress`} data-testid={testId}>
+    <defs><path id={`ring-${std}`} d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
+    <circle cx="50" cy="50" r="48" fill="#1D1D1F" />
+    <circle cx="50" cy="50" r="30" fill="#FFFFFF" />
+    <text fill="#FFFFFF" fontSize="8.2" fontWeight="700" letterSpacing="1.3" fontFamily="Inter, sans-serif">
+      <textPath href={`#ring-${std}`} startOffset="0" textLength="226" lengthAdjust="spacingAndGlyphs">CERTIFICATION IN PROGRESS • IN PROGRESS •</textPath>
+    </text>
+    <text x="50" y="50" textAnchor="middle" fill="#1D1D1F" fontSize="17" fontWeight="800" fontFamily="Inter, sans-serif" letterSpacing="-0.5">ISO</text>
+    <rect x="30" y="55" width="40" height="12" rx="2" fill="#1D1D1F" />
+    <text x="50" y="64.2" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="700" fontFamily="Inter, sans-serif">{std}</text>
+  </svg>
+);
+
+const Badge = ({ g }) => (
+  <div className="flex h-[84px] w-[100px] shrink-0 items-center justify-start md:w-[84px] lg:w-[100px]">
+    {g.seal ? <IsoSeal std={g.seal} testId={`governance-seal-${g.key}`} /> : <DpiitMark h="h-10 md:h-8 lg:h-10" testId="governance-dpiit-logo" />}
+  </div>
 );
 
 export const GovernanceGrid = ({ testId = "governance-section" }) => (
-  <section className="section bg-[#F5F5F7]" data-testid={testId}>
+  <section className="bg-[#F5F5F7] py-[88px] lg:py-[110px]" data-testid={testId}>
     <div className="wrap">
-      <Reveal><Overline>Governance & Recognition</Overline></Reveal>
-      <Reveal delay={0.05}><h2 className="h2 mt-4 max-w-[640px]">Governance, Security & Quality Standards</h2></Reveal>
-      <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <Reveal>
+        <h2 className="text-[13px] font-semibold uppercase leading-[1.7] tracking-[0.18em] text-[#1C3FA0]" data-testid="governance-title">Governance, Security & Quality Standards</h2>
+      </Reveal>
+      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
         {GOVERNANCE.map((g, i) => (
-          <Reveal key={g.key} delay={0.08 + i * 0.06} className={`flex flex-col rounded-[24px] bg-white p-8 lg:p-10 ${g.active ? "ring-1 ring-[#1C3FA0]/20" : ""}`}>
-            <div data-testid={`governance-card-${g.key}`} className="flex h-full flex-col">
-              <div className="flex items-center justify-between gap-3">
-                <StatusPill g={g} />
-                {g.active && <DpiitMark testId="governance-dpiit-logo" />}
+          <Reveal key={g.key} delay={0.08 + i * 0.06}>
+            <div data-testid={`governance-card-${g.key}`} className="flex items-start gap-5 md:flex-col md:gap-5 lg:flex-row">
+              <Badge g={g} />
+              <div className="min-w-0 pt-1">
+                <h3 className="text-[19px] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F]">{g.title}</h3>
+                <StatusLine g={g} />
+                <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73]">{g.details}</p>
               </div>
-              <h3 className="mt-8 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F]">{g.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">{g.details}</p>
             </div>
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-[13px] text-[#6E6E73]" data-testid="governance-note">ISO 9001 and ISO/IEC 27001 are on our compliance roadmap; certification is in progress.</p>
     </div>
   </section>
 );
