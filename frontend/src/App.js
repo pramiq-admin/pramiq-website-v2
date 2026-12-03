@@ -39,6 +39,7 @@ function App() {
             <Route path="/sectors/:slug" element={<SectorDetail />} />
             <Route path="/pedigree" element={<Impact />} />
             <Route path="/impact" element={<Navigate to="/pedigree" replace />} />
+            <Route path="/founder-pedigree" element={<Navigate to="/pedigree" replace />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/about" element={<Company />} />
             <Route path="/about/team" element={<Team />} />

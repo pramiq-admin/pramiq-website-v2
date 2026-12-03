@@ -3,6 +3,7 @@ import { LEADERSHIP_PROGRAMS, EDGE_STEPS } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { TextLink } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
+import { GovernanceGrid } from "@/components/site/Trust";
 
 const VALUES = [
   { t: "Who we are", d: "PramIQ Technologies Private Limited is an agile, founder-led deep-tech startup building AI-enabled products and AI-enabled Decision Support Systems powered by computer vision, GeoAI and predictive spatial analytics." },
@@ -56,6 +57,7 @@ export default function Company() {
           <Reveal className="mt-10"><Link to="/about/team" className="pill-btn" data-testid="company-team-cta">Leadership & Team</Link></Reveal>
         </div>
       </section>
+      <GovernanceGrid testId="company-governance" />
       <ClosingCTA testId="company-closing-cta" />
     </div>
   );

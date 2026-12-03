@@ -7,6 +7,7 @@ import { IntelligenceStage } from "@/components/site/IntelligenceStage";
 import { MaskLines, Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { ClosingCTA, Marquee, SectionHead } from "@/components/site/Sections";
+import { ClienteleBlock, TrustStrip } from "@/components/site/Trust";
 import { CASES, EDGE_STEPS, ENGAGEMENT_MODELS, PEDIGREE, SECTORS } from "@/data/content";
 
 const ease = [0.16, 1, 0.3, 1];
@@ -232,8 +233,10 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       <Hero />
+      <TrustStrip />
       <AuthorityBar />
       <ProductSpotlight />
+      <ClienteleBlock testId="home-clientele" testPrefix="home-client" />
       <StageIntro />
       <IntelligenceStage />
       <Edge />

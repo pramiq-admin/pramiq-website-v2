@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
+import { FooterDpiit } from "./Trust";
 import { CONTACT, FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
 import { LEGAL_DOCS } from "./legalRoutes";
 import legal from "@/data/legal.json";
@@ -32,6 +33,7 @@ export const Footer = () => (
             <a href={`mailto:${CONTACT.email}`} data-testid="footer-email" className="block text-[#1D1D1F] hover:text-[#1C3FA0]">{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phoneHref}`} data-testid="footer-phone" className="block text-[#1D1D1F] hover:text-[#1C3FA0]">{CONTACT.phone}</a>
           </div>
+          <FooterDpiit />
         </div>
         <Col title="Products & Frameworks" links={[...FRAMEWORKS.map((f) => ({ label: f.name, to: fwPath(f) })), { label: "Core Architecture", to: "/frameworks#architecture" }]} />
         <Col title="Sectors" links={SECTORS.map((s) => ({ label: s.name, to: `/sectors/${s.slug}` }))} />
