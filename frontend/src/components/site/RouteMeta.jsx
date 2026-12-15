@@ -1,11 +1,13 @@
+"use client";
+
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import seo from "@/data/seo.json";
 
 const set = (sel, attr, val) => document.head.querySelector(sel)?.setAttribute(attr, val);
 
 export const RouteMeta = () => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   useEffect(() => {
     const clean = pathname.length > 1 ? pathname.replace(/\/$/, "") : "/";
     const r = seo.routes.find((x) => x.path === clean) || seo.routes[0];

@@ -1,8 +1,15 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import legal from "@/data/legal.json";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { LegalBody } from "@/components/site/LegalRender";
 import { LEGAL_DOCS } from "@/components/site/legalRoutes";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LEGAL_DOCS.map((d) => ({ slug: d.slug }));
+}
 
 const fmt = (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -17,12 +24,11 @@ const Toc = ({ toc, prefix = "legal-toc" }) => (
   </nav>
 );
 
-export default function Legal() {
-  const { slug } = useParams();
+export default async function LegalPage({ params }) {
+  const { slug } = await params;
   const meta = LEGAL_DOCS.find((d) => d.slug === slug);
   const doc = meta && legal.docs[meta.key];
-
-  if (!doc) return <Navigate to="/legal/privacy-notice" replace />;
+  if (!doc) notFound();
   const page = legal.pages[slug];
 
   return (
@@ -35,7 +41,7 @@ export default function Legal() {
           <Reveal delay={0.12}><p className="caption mt-4" data-testid="legal-version">Version {page.version} · Last updated {fmt(page.lastUpdated)} · Effective {legal.company.effectiveDate}</p></Reveal>
           <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-2">
             {LEGAL_DOCS.map((d) => (
-              <Link key={d.slug} to={d.path} data-testid={`legal-tab-${d.slug}`}
+              <Link key={d.slug} href={d.path} data-testid={`legal-tab-${d.slug}`}
                 className={`inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium transition-colors ${d.slug === slug ? "bg-[#1C3FA0] text-white" : "bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F]"}`}>{d.label}</Link>
             ))}
           </Reveal>

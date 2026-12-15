@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FRAMEWORKS, TECH_STACK } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -9,7 +9,7 @@ const DSS = FRAMEWORKS.filter((f) => !f.product);
 
 const Row = ({ f, i }) => (
   <Reveal delay={i * 0.05}>
-    <Link to={`/frameworks/${f.slug}`} data-testid={`frameworks-row-${f.slug}`}
+    <Link href={`/frameworks/${f.slug}`} data-testid={`frameworks-row-${f.slug}`}
       className="group grid grid-cols-1 items-center gap-6 border-b border-black/[0.08] py-10 md:grid-cols-12 lg:py-12">
       <div className="md:col-span-5">
         <p className="caption">0{i + 1}</p>
@@ -31,7 +31,7 @@ const Row = ({ f, i }) => (
   </Reveal>
 );
 
-export default function Frameworks() {
+export default function FrameworksPage() {
   return (
     <div data-testid="frameworks-page">
       <PageHero testId="frameworks-hero" overline="Frameworks & Consulting" title="Modular AI-enabled DSS. Configured through consulting."
@@ -41,7 +41,7 @@ export default function Frameworks() {
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap border-t border-black/[0.08]">{DSS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>
         <div className="wrap mt-12">
-          <Link to="/products/inspectioniq" data-testid="frameworks-product-link" className="group flex flex-col gap-2 rounded-[24px] bg-[#F5F5F7] p-8 sm:flex-row sm:items-center sm:justify-between lg:p-10">
+          <Link href="/products/inspectioniq" data-testid="frameworks-product-link" className="group flex flex-col gap-2 rounded-[24px] bg-[#F5F5F7] p-8 sm:flex-row sm:items-center sm:justify-between lg:p-10">
             <span><span className="caption">Looking for a ready-to-launch product?</span><span className="mt-1 block text-[22px] font-semibold tracking-[-0.02em] text-[#1D1D1F] group-hover:text-[#1C3FA0]">InspectionIQ — our flagship AI-enabled inspection platform</span></span>
             <ArrowUpRight className="h-6 w-6 shrink-0 text-[#1C3FA0]" />
           </Link>

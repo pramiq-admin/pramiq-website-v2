@@ -1,4 +1,6 @@
-import { useNavigate, useParams } from "react-router-dom";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { TEAM } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -69,11 +71,11 @@ const Profile = ({ m, onClose }) => (
   </Sheet>
 );
 
-export default function Team() {
-  const { member } = useParams();
-  const navigate = useNavigate();
+export const TeamView = ({ member = null }) => {
+  const router = useRouter();
   const active = TEAM.find((t) => t.slug === member) || null;
-  const setActive = (m) => navigate(m ? `/about/team/${m.slug}` : "/about/team", { replace: !m });
+  const setActive = (m) => (m ? router.push(`/about/team/${m.slug}`, { scroll: false }) : router.replace("/about/team", { scroll: false }));
+
   return (
     <div data-testid="team-page">
       <PageHero testId="team-hero" overline="About · Leadership & Team" title="The minds behind PramIQ."
@@ -87,4 +89,4 @@ export default function Team() {
       <ClosingCTA testId="team-closing-cta" />
     </div>
   );
-}
+};

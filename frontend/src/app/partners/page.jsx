@@ -3,7 +3,7 @@ import { Reveal } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 
-export default function Partners() {
+export default function PartnersPage() {
   return (
     <div data-testid="partners-page">
       <PageHero testId="partners-hero" overline="Partners & JVs · Prime Contractor Gateway" title="Technical IP for Global System Integrators and Prime Contractors."

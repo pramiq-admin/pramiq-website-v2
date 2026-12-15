@@ -1,3 +1,5 @@
+"use client";
+
 import { useId } from "react";
 
 export const Logo = ({ className = "h-[52px] w-auto shrink-0 sm:h-[56px] lg:h-[56px] xl:h-[64px]" }) => {

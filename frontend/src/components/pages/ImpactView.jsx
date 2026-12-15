@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CASES, CASE_FILTERS, FRAMEWORKS, fwPath } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -30,7 +32,7 @@ const Case = ({ c, i }) => {
           ))}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <span className="rounded-full bg-[#F5F5F7] px-4 py-2 text-[13px] text-[#424245]">{c.stack}</span>
-            {fw && <Link to={fwPath(fw)} className="text-link" data-testid={`pedigree-framework-${c.slug}`}>Informs {fw.name} →</Link>}
+            {fw && <Link href={fwPath(fw)} className="text-link" data-testid={`pedigree-framework-${c.slug}`}>Informs {fw.name} →</Link>}
           </div>
         </div>
       </div>
@@ -48,7 +50,7 @@ const Timeline = () => (
         {CASES.map((c, i) => (
           <Reveal as="li" key={c.slug} delay={0.15 + i * 0.1} className="relative pb-8 pl-10 md:pb-0 md:pl-0 md:pt-10">
             <span className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-white ring-2 ring-[#1C3FA0]"><span className="h-2 w-2 rounded-full bg-[#1C3FA0]" /></span>
-            <Link to={`#${c.slug}`} className="group block" data-testid={`pedigree-timeline-${c.slug}`}>
+            <Link href={`#${c.slug}`} className="group block" data-testid={`pedigree-timeline-${c.slug}`}>
               <span className="text-[13px] font-semibold text-[#1C3FA0]">0{i + 1}</span>
               <span className="mt-1 block text-[19px] font-semibold tracking-[-0.01em] text-[#1D1D1F] transition-colors group-hover:text-[#1C3FA0]">{c.client}</span>
               <span className="block text-[14px] text-[#424245]">{c.title}</span>
@@ -62,7 +64,7 @@ const Timeline = () => (
   </section>
 );
 
-export default function Impact() {
+export const ImpactView = () => {
   const [filter, setFilter] = useState("All");
   const list = filter === "All" ? CASES : CASES.filter((c) => c.category === filter);
   return (
@@ -72,7 +74,7 @@ export default function Impact() {
       <Timeline />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap">
-          <Reveal className="mb-10 flex flex-wrap gap-2" >
+          <Reveal className="mb-10 flex flex-wrap gap-2">
             {CASE_FILTERS.map((f) => (
               <button key={f} onClick={() => setFilter(f)} data-testid={`pedigree-filter-${f.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                 className={`relative min-h-[44px] rounded-full px-5 text-[14px] font-medium transition-colors ${filter === f ? "text-white" : "bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F]"}`}>
@@ -87,4 +89,4 @@ export default function Impact() {
       <ClosingCTA testId="pedigree-closing-cta" />
     </div>
   );
-}
+};

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Logo } from "./Logo";
 import { FooterDpiit } from "./Trust";
 import { CONTACT, FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
@@ -14,7 +14,7 @@ const Col = ({ title, links }) => (
           {l.href ? (
             <a href={l.href} className="text-[14px] text-[#6E6E73] transition-colors hover:text-[#1C3FA0]">{l.label}</a>
           ) : (
-            <Link to={l.to} data-testid={`footer-link-${l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-[14px] text-[#6E6E73] transition-colors hover:text-[#1C3FA0]">{l.label}</Link>
+            <Link href={l.to} data-testid={`footer-link-${l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-[14px] text-[#6E6E73] transition-colors hover:text-[#1C3FA0]">{l.label}</Link>
           )}
         </li>
       ))}
@@ -42,7 +42,7 @@ export const Footer = () => (
       </div>
       <nav aria-label="Legal" className="mt-16 flex flex-wrap gap-x-6 gap-y-2" data-testid="footer-legal-nav">
         {LEGAL_DOCS.map((d) => (
-          <Link key={d.slug} to={d.path} data-testid={`footer-legal-${d.slug}`} className="text-[13px] text-[#424245] transition-colors hover:text-[#1C3FA0]">{d.label}</Link>
+          <Link key={d.slug} href={d.path} data-testid={`footer-legal-${d.slug}`} className="text-[13px] text-[#424245] transition-colors hover:text-[#1C3FA0]">{d.label}</Link>
         ))}
       </nav>
       <div className="mt-8 flex flex-col gap-3 border-t border-black/[0.06] pt-8 text-[13px] text-[#6E6E73] sm:flex-row sm:items-center sm:justify-between">

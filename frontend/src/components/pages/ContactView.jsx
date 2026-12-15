@@ -1,11 +1,13 @@
-import { useSearchParams } from "react-router-dom";
+"use client";
+
+import { useSearchParams } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT, INQUIRY_TYPES } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefForm } from "@/components/site/BriefForm";
 
-export default function Contact() {
-  const [params] = useSearchParams();
+export const ContactView = () => {
+  const params = useSearchParams();
   const t = params.get("type");
   const initial = INQUIRY_TYPES.includes(t) ? t : "General Inquiry";
   const rows = [
@@ -13,6 +15,7 @@ export default function Contact() {
     { i: Phone, k: "Phone", v: CONTACT.phone, href: `tel:${CONTACT.phoneHref}` },
     { i: MapPin, k: "Office", v: CONTACT.office },
   ];
+
   return (
     <section className="bg-white pb-[88px] pt-36 lg:pb-[140px] lg:pt-44" data-testid="contact-page">
       <div className="wrap grid grid-cols-1 gap-16 lg:grid-cols-12">
@@ -37,4 +40,4 @@ export default function Contact() {
       </div>
     </section>
   );
-}
+};

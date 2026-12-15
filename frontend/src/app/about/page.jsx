@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { LEADERSHIP_PROGRAMS, EDGE_STEPS } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { TextLink } from "@/components/site/Pill";
@@ -11,7 +11,7 @@ const VALUES = [
   { t: "Our vision", d: "To bridge the gap between fragmented physical assets and centralized, data-driven decision-making." },
 ];
 
-export default function Company() {
+export default function AboutPage() {
   return (
     <div data-testid="company-page">
       <PageHero testId="company-hero" overline="About · Company & Vision" title="AI-enabled products. AI-enabled decisions."
@@ -54,7 +54,7 @@ export default function Company() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10"><Link to="/about/team" className="pill-btn" data-testid="company-team-cta">Leadership & Team</Link></Reveal>
+          <Reveal className="mt-10"><Link href="/about/team" className="pill-btn" data-testid="company-team-cta">Leadership & Team</Link></Reveal>
         </div>
       </section>
       <GovernanceGrid testId="company-governance" />

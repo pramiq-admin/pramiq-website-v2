@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SECTORS } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { ClosingCTA, PageHero } from "@/components/site/Sections";
 
-export default function Sectors() {
+export default function SectorsPage() {
   return (
     <div data-testid="sectors-page">
       <PageHero testId="sectors-hero" overline="Sectors" title="Intelligence for every asset class that keeps a nation moving."
@@ -13,7 +13,7 @@ export default function Sectors() {
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           {SECTORS.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
-              <Link to={`/sectors/${s.slug}`} data-testid={`sector-card-${s.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F] sm:aspect-[4/3] lg:aspect-auto lg:h-[460px]">
+              <Link href={`/sectors/${s.slug}`} data-testid={`sector-card-${s.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F] sm:aspect-[4/3] lg:aspect-auto lg:h-[460px]">
                 <img src={s.image} alt={s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9">

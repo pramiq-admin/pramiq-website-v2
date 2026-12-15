@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { BadgeCheck } from "lucide-react";
 import { DPIIT, GOVERNANCE, CLIENTS, SHOW_CLIENTELE } from "@/data/trust";

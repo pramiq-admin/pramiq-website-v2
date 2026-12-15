@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { LEGAL_ROUTES } from "./legalRoutes";
 import { DataRequestForm } from "./DataRequestForm";
 
@@ -41,7 +41,7 @@ const Node = ({ n }) => {
     case "a": return <a href={n.href} className="text-[#1C3FA0] underline decoration-[#1C3FA0]/30 underline-offset-4 hover:decoration-[#1C3FA0]">{kids}</a>;
     case "Link":
       return LEGAL_ROUTES.includes(n.to)
-        ? <Link to={n.to} className="text-[#1C3FA0] underline decoration-[#1C3FA0]/30 underline-offset-4 hover:decoration-[#1C3FA0]">{kids}</Link>
+        ? <Link href={n.to} className="text-[#1C3FA0] underline decoration-[#1C3FA0]/30 underline-offset-4 hover:decoration-[#1C3FA0]">{kids}</Link>
         : <span className="font-medium text-[#1D1D1F]">{kids}</span>;
     case "button": return <button type="button" data-open-prefs data-testid="legal-cookie-settings" className="font-medium text-[#1C3FA0] underline decoration-[#1C3FA0]/30 underline-offset-4">{kids}</button>;
     case "Table": return <LegalTable n={n} />;

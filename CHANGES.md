@@ -1,0 +1,38 @@
+# Migration Changes (CRA -> Next.js App Router)
+
+## Phase 1: Scaffold and Port
+
+### Summary of Changes
+- Created branch `seo-nextjs-migration`.
+- Installed `next` (`^16.5.1`) and uninstalled `react-router-dom` in `frontend/package.json`.
+- Updated `frontend/package.json` scripts to `dev`, `build`, `build:export` (`output: "export"` to `frontend/out/`), `start`, and `lint`.
+- Configured `frontend/next.config.js` with `trailingSlash: false`, `images: { unoptimized: true }`, and static-export compatibility (`NEXT_STATIC_EXPORT=true` uses `output: "export"` and isolated `distDir: ".next-export"`).
+- Renamed `REACT_APP_*` environment variables to `NEXT_PUBLIC_*` in `frontend/src/lib/supabase.js` and added `frontend/.env.example` with empty values. Updated `.gitignore` and `frontend/.gitignore` to exclude `.env`, `.env*.local`, `.next/`, `.next-export/`, and `out/`.
+- Ported `src/index.css` to `src/app/globals.css`, keeping Tailwind CSS v3.4.17 and `frontend/tailwind.config.js` unchanged.
+- Created `src/app/layout.jsx` and client wrapper `src/components/site/AppShell.jsx` (`BriefProvider`, `SmoothScroll`, `RouteMeta`, `Nav`, `BriefDrawer`, `Toaster`).
+- Migrated all 12 React Router pages and utility/error routes to Next.js App Router (`src/app/**/page.jsx` + `src/app/not-found.jsx`), using `generateStaticParams` and `notFound()` on dynamic routes (`/frameworks/[slug]`, `/products/[slug]`, `/sectors/[slug]`, `/about/team/[member]`, `/legal/[slug]`).
+- Replaced `react-router-dom` (`Link`, `NavLink`, `useParams`, `useLocation`, `useNavigate`, `useSearchParams`, `Navigate`) with `next/link` and `next/navigation`. Marked interactive components with `"use client"` while keeping page-level files as Server Components where possible.
+
+### Dependencies Added / Removed (Phase 1)
+- **Added:** `next` (`^16.5.1`)
+- **Removed:** `react-router-dom`
+
+### 301 Redirects (Host-Agnostic List)
+Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server runs and mirrored in `frontend/public/.htaccess` for static Apache hosting (GoDaddy cPanel):
+
+| Source | Destination | Status |
+|---|---|---|
+| `/frameworks/inspectioniq` | `/products/inspectioniq` | 301 |
+| `/products` | `/products/inspectioniq` | 301 |
+| `/impact` | `/pedigree` | 301 |
+| `/founder-pedigree` | `/pedigree` | 301 |
+| `/legal` | `/legal/privacy-notice` | 301 |
+| `/privacy` | `/legal/privacy-notice` | 301 |
+
+### GoDaddy cPanel Static Hosting Notes
+- Because `next.config.js` `redirects()` do not apply under `output: "export"`, `frontend/public/.htaccess` is included in the static export (`frontend/out/.htaccess`) with:
+  - `DirectorySlash Off` + extensionless `.html` rewrite (`/$1.html`) so routes like `/about` serve `about.html` even when an `about/` subdirectory exists.
+  - `http -> https` and non-`www` -> `www` canonical redirects to `https://www.pramiq.in`.
+  - Trailing-slash stripping to match `trailingSlash: false` canonicals.
+  - The 6 permanent (301) redirects listed above and `ErrorDocument 404 /404.html`.
+- Keep `.well-known/` and `.ftpquota` untouched on GoDaddy `public_html/`.

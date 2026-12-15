@@ -1,10 +1,16 @@
-import { Link, Navigate, useParams } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
+import { SectorParallax } from "@/components/site/SectorParallax";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return SECTORS.map((s) => ({ slug: s.slug }));
+}
 
 const Strip = ({ s, fws }) => {
   const cols = [
@@ -26,20 +32,17 @@ const Strip = ({ s, fws }) => {
   );
 };
 
-export default function SectorDetail() {
-  const { slug } = useParams();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+export default async function SectorDetailPage({ params }) {
+  const { slug } = await params;
   const s = SECTORS.find((x) => x.slug === slug);
-  if (!s) return <Navigate to="/sectors" replace />;
+  if (!s) notFound();
   const fws = FRAMEWORKS.filter((f) => s.frameworks.includes(f.name));
 
   return (
     <div data-testid={`sector-page-${s.slug}`}>
       <section className="bg-white pb-12 pt-36 lg:pt-44">
         <div className="wrap">
-          <Reveal><Link to="/sectors" className="caption hover:text-[#1C3FA0]">Sectors /</Link></Reveal>
+          <Reveal><Link href="/sectors" className="caption hover:text-[#1C3FA0]">Sectors /</Link></Reveal>
           <Reveal delay={0.05}><h1 className="h1 mt-4 max-w-[900px]" data-testid="sector-title">{s.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal delay={0.1}><p className="body max-w-[600px]">{s.summary}</p></Reveal>
@@ -47,11 +50,7 @@ export default function SectorDetail() {
           </div>
         </div>
       </section>
-      <section ref={ref} className="wrap">
-        <div className="relative h-[52vh] min-h-[320px] overflow-hidden rounded-[28px] lg:h-[70vh]">
-          <motion.img src={s.image} alt={s.name} style={{ y, scale: 1.18 }} className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-      </section>
+      <SectorParallax image={s.image} alt={s.name} />
       <section className="section bg-white">
         <div className="wrap">
           <SectionHead overline="Challenge → Architecture → Outcome" title="From field reality to measurable result." />
@@ -65,7 +64,7 @@ export default function SectorDetail() {
             <h2 className="h2 mt-4">Where PramIQ applies.</h2>
             <p className="body mt-5">{s.reference}</p>
             <div className="mt-8 flex flex-wrap gap-2">
-              {fws.map((f) => <Link key={f.slug} to={fwPath(f)} className="pill-btn !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`sector-framework-${f.slug}`}>{f.name}</Link>)}
+              {fws.map((f) => <Link key={f.slug} href={fwPath(f)} className="pill-btn !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`sector-framework-${f.slug}`}>{f.name}</Link>)}
             </div>
           </div>
           <ul className="lg:col-span-7">

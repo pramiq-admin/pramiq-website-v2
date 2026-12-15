@@ -1,6 +1,8 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FRAMEWORKS, fwPath } from "@/data/content";
 import { CompareSlider } from "./CompareSlider";
@@ -43,7 +45,7 @@ const KpiCard = ({ f }) => (
 const SummaryStrip = ({ setActive }) => (
   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
     {FRAMEWORKS.map((f, i) => (
-      <Link key={f.slug} to={fwPath(f)} onMouseEnter={() => setActive(i)} data-testid={`summary-card-${f.slug}`}
+      <Link key={f.slug} href={fwPath(f)} onMouseEnter={() => setActive(i)} data-testid={`summary-card-${f.slug}`}
         className="group rounded-[20px] bg-[#F5F5F7] p-6 transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-[#EEEEF2]">
         <div className="flex items-center justify-between">
           <span className="text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">{f.name}</span>

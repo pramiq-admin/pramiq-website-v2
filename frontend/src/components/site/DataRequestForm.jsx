@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { CheckCircle2, Mail } from "lucide-react";
 import legal from "@/data/legal.json";
 
@@ -80,7 +82,7 @@ export const DataRequestForm = () => {
       </div>
       <label className="flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed text-[#424245]">
         <input type="checkbox" checked={v.consent} onChange={set("consent")} className="mt-1 h-4 w-4 shrink-0 accent-[#1C3FA0]" data-testid="dsr-consent" />
-        <span>I agree that PramIQ may use the details above to handle my request, as described in the <Link to="/legal/privacy-notice" className="text-[#1C3FA0] underline underline-offset-4">Privacy Notice</Link>.</span>
+        <span>I agree that PramIQ may use the details above to handle my request, as described in the <Link href="/legal/privacy-notice" className="text-[#1C3FA0] underline underline-offset-4">Privacy Notice</Link>.</span>
       </label>
       <button type="submit" className="pill-btn" data-testid="dsr-submit">Submit request</button>
     </form>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 

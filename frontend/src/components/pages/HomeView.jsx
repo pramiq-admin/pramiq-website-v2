@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DigitalTwin } from "@/components/site/DigitalTwin";
@@ -73,7 +75,7 @@ const AuthorityBar = () => (
         {PEDIGREE.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.05} className="h-full">
             <Link
-              to={p.to}
+              href={p.to}
               data-testid={`pedigree-tile-${p.slug}`}
               aria-label={`${p.org} — ${p.sector}`}
               className="group flex h-full flex-col items-center justify-between rounded-[20px] bg-white px-3 pb-4 pt-3.5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-16px_rgba(29,29,31,0.16)]"
@@ -156,7 +158,7 @@ const Sectors = () => {
         <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {SECTORS.map((s, i) => (
-              <Link key={s.slug} to={`/sectors/${s.slug}`} onMouseEnter={() => setHover(i)} data-testid={`home-sector-${s.slug}`}
+              <Link key={s.slug} href={`/sectors/${s.slug}`} onMouseEnter={() => setHover(i)} data-testid={`home-sector-${s.slug}`}
                 className="group flex items-center gap-5 border-b border-black/[0.08] py-6 first:border-t lg:py-7">
                 <img src={s.image} alt="" className="h-16 w-20 shrink-0 rounded-xl object-cover lg:hidden" loading="lazy" />
                 <span className="hidden w-10 text-[13px] font-semibold text-[#6E6E73] lg:block">0{i + 1}</span>
@@ -187,7 +189,7 @@ const Sectors = () => {
 };
 
 const CaseCard = ({ c, big }) => (
-  <Link to={`/pedigree#${c.slug}`} data-testid={`home-pedigree-${c.slug}`}
+  <Link href={`/pedigree#${c.slug}`} data-testid={`home-pedigree-${c.slug}`}
     className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] bg-[#F5F5F7] p-8 transition-transform duration-500 hover:-translate-y-1 lg:p-10 ${big ? "min-h-[360px]" : "min-h-[300px]"}`}>
     <div>
       <p className="caption">{c.tag}</p>
@@ -243,7 +245,7 @@ const PrimeBanner = () => (
           <Overline>Partners & JVs</Overline>
           <h2 className="h2 mt-4">Building for National-Scale Tenders? Partner with PramIQ.</h2>
           <p className="body mt-5">InspectionIQ and modular AI-enabled DSS accelerators that help System Integrators and Prime Contractors scope, win and deliver complex mandates with reduced R&D risk.</p>
-          <Link to="/partners" data-testid="prime-banner-cta" className="pill-btn mt-10">Explore Partner & JV Models</Link>
+          <Link href="/partners" data-testid="prime-banner-cta" className="pill-btn mt-10">Explore Partner & JV Models</Link>
         </div>
         <ul className="space-y-0 self-end lg:col-span-5">
           {ENGAGEMENT_MODELS.map((m, i) => (
@@ -258,21 +260,19 @@ const PrimeBanner = () => (
   </section>
 );
 
-export default function Home() {
-  return (
-    <div data-testid="home-page">
-      <Hero />
-      <TrustStrip />
-      <AuthorityBar />
-      <ProductSpotlight />
-      <ClienteleBlock testId="home-clientele" testPrefix="home-client" />
-      <StageIntro />
-      <IntelligenceStage />
-      <Edge />
-      <Sectors />
-      <ImpactBento />
-      <PrimeBanner />
-      <ClosingCTA subtitle="Whether deploying InspectionIQ or scoping a custom AI Decision Support System, connect with our sales team to get started." testId="home-closing-cta" />
-    </div>
-  );
-}
+export const HomeView = () => (
+  <div data-testid="home-page">
+    <Hero />
+    <TrustStrip />
+    <AuthorityBar />
+    <ProductSpotlight />
+    <ClienteleBlock testId="home-clientele" testPrefix="home-client" />
+    <StageIntro />
+    <IntelligenceStage />
+    <Edge />
+    <Sectors />
+    <ImpactBento />
+    <PrimeBanner />
+    <ClosingCTA subtitle="Whether deploying InspectionIQ or scoping a custom AI Decision Support System, connect with our sales team to get started." testId="home-closing-cta" />
+  </div>
+);

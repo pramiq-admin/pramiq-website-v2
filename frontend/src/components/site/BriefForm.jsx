@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { INQUIRY_TYPES } from "@/data/content";
@@ -94,7 +96,7 @@ const Chips = ({ group, picked, toggle, error, idPrefix }) => (
 );
 
 export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief", groups = [], hideType = false, submitLabel = "Send Inquiry", successTitle }) => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [v, setV] = useState({ ...EMPTY, inquiry_type: normalizeType(initialType) });
   const [picks, setPicks] = useState({});
   const [errors, setErrors] = useState({});

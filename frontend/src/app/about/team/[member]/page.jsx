@@ -1,0 +1,16 @@
+import { notFound } from "next/navigation";
+import { TEAM } from "@/data/content";
+import { TeamView } from "@/components/pages/TeamView";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return TEAM.map((t) => ({ member: t.slug }));
+}
+
+export default async function TeamMemberPage({ params }) {
+  const { member } = await params;
+  const exists = TEAM.some((t) => t.slug === member);
+  if (!exists) notFound();
+  return <TeamView member={member} />;
+}

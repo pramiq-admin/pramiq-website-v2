@@ -27,6 +27,12 @@ next-env.d.ts
 
 # Production builds
 /build
+/frontend/build
+/frontend/.next
+/frontend/.next-export
+/frontend/out
+.next/
+out/
 dist/
 dist
 
@@ -87,7 +93,9 @@ android-sdk/
 /.live
 .env
 .env.*
+.env*.local
 *.env
+!.env.example
 credentials.json
 *.key
 .credentials
