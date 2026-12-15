@@ -71,5 +71,15 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
 - `frontend/src/lib/schema.js`: Add `Organization.foundingDate` (ISO `YYYY-MM-DD`) once confirmed.
 - `frontend/src/lib/schema.js`: Add official LinkedIn company URL to `Organization.sameAs` once created.
 
+## Phase 5: Sitemap, robots, llms.txt, 404
+
+### Summary of Changes
+- Added `frontend/src/app/sitemap.js` (`force-static`) generating `/sitemap.xml` from `seo.json` + dynamic `FRAMEWORKS`/`SECTORS`/`TEAM` data, excluding all `noindex` routes (all 7 `/legal/*` routes) and computing per-route `lastModified` dates from `git log` (with file `mtime` fallback).
+- Added `frontend/src/app/robots.js` (`force-static`) generating `/robots.txt` with `Allow: /`, `Disallow: /api/`, explicit search and AI crawler groups, and `Sitemap: https://www.pramiq.in/sitemap.xml`.
+- Added `frontend/src/app/llms.txt/route.js` (`force-static`) generating `/llms.txt` directly from `seo.json` and `content.js` at build time so it cannot drift.
+- Removed static `frontend/public/sitemap.xml`, `frontend/public/robots.txt`, and `frontend/public/llms.txt`.
+- Confirmed `frontend/src/app/not-found.jsx` serves HTTP 404 on unknown routes and generates `frontend/out/404.html` for GoDaddy `.htaccess`.
+
+
 
 
