@@ -132,12 +132,11 @@
    "path": "/sectors/railways",
    "title": "AI Railway Track & Asset Inspection | PramIQ",
    "description": "AI-enabled inspection and monitoring of railway tracks, corridors and assets using drone, LiDAR and thermal data with InspectionIQ and SecureIQ.",
-   "og": "/og/sectors.jpg",
-   "src": "/industry/highway.webp",
+   "og": "/og/sectors-railways.jpg",
+   "src": "/industry/railways-inspection.webp",
    "overline": "Sector · InspectionIQ + SecureIQ",
    "heading": "Railways",
-   "sub": "AI-enabled inspection and monitoring of railway tracks, corridors and assets.",
-   "_todo": "TODO(human): supply railway image and /og/sectors-railways.jpg"
+   "sub": "AI-enabled inspection and monitoring of railway tracks, corridors and assets."
   },
   {
    "path": "/pedigree",

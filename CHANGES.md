@@ -138,12 +138,11 @@ Measured against `next start` (`http://localhost:3000`) via headless Edge mobile
 5. `.htaccess` enforces `http -> https`, non-`www -> www` (`https://www.pramiq.in`), trailing-slash removal, all 6 `301` redirects, extensionless `.html` rewrites, security headers, and `ErrorDocument 404 /404.html`.
 
 ### All `TODO(human)` Items
-1. `frontend/src/lib/schema.js`: Add `Organization.foundingDate` (ISO `YYYY-MM-DD`) once confirmed.
-2. `frontend/src/lib/schema.js`: Add official LinkedIn company URL to `Organization.sameAs` once created.
-3. `frontend/src/data/content.js`: Supply a dedicated railway image to replace temporary `/industry/highway.webp`.
-4. `frontend/src/data/seo.json`: Supply a dedicated `/og/sectors-railways.jpg` (`1200×630`) OG image to replace temporary `/og/sectors.jpg`.
-5. `frontend/.env`: Supply `NEXT_PUBLIC_GA_ID` when GA4 is provisioned (and document `_ga` in `frontend/public/assets/consent/cookies.json`).
-6. `frontend/.env`: Supply `NEXT_PUBLIC_GSC_VERIFICATION` for Google Search Console verification if using the HTML meta tag method.
+1. `frontend/src/lib/schema.js`: Add official LinkedIn company URL to `Organization.sameAs` once created.
+2. `frontend/.env`: Supply `NEXT_PUBLIC_GA_ID` when GA4 is provisioned (and document `_ga` in `frontend/public/assets/consent/cookies.json`).
+3. `frontend/.env`: Supply `NEXT_PUBLIC_GSC_VERIFICATION` for Google Search Console verification if using the HTML meta tag method.
+
+*(Resolved: `Organization.foundingDate` set to `2022-10-27`; dedicated railway assets `frontend/public/industry/railways.webp`, `frontend/public/industry/railways-inspection.webp`, and `frontend/public/og/sectors-railways.jpg` added and wired.)*
 
 ### How to Add a New Page
 1. **Data-driven page (new sector, framework, team member, or legal doc):**

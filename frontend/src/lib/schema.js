@@ -30,7 +30,7 @@ export function organizationSchema() {
       "Founder-led deep-tech startup building AI-enabled products (InspectionIQ) and AI-enabled Decision Support Systems, headquartered in Noida, Uttar Pradesh, India.",
     email: CONTACT.email,
     telephone: CONTACT.phone,
-    // TODO(human): add foundingDate (ISO YYYY-MM-DD) once confirmed
+    foundingDate: "2022-10-27",
     address: {
       "@type": "PostalAddress",
       streetAddress:

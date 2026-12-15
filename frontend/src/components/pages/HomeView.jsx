@@ -161,7 +161,7 @@ const Sectors = () => {
                     transform: hover === i ? "scale(1)" : "scale(1.06)",
                   }}
                 >
-                  <Image src={s.image} alt={s.imageAlt || s.name} fill sizes="(max-width: 1024px) 1px, 40vw" className="object-cover" />
+                  <Image src={s.previewImage || s.image} alt={s.previewImageAlt || s.imageAlt || s.name} fill sizes="(max-width: 1024px) 1px, 40vw" className="object-cover" />
                 </div>
               ))}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-7">

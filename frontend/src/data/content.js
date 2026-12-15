@@ -219,9 +219,10 @@ export const SECTORS = [
     frameworks: ["InspectionIQ", "SecureIQ"],
     summary: "AI-enabled inspection and monitoring of railway tracks, corridors and assets using drone, LiDAR and thermal data.",
     reference: "Modular DSS accelerators configured per engagement",
-    // TODO(human): supply railway image (temporary placeholder /industry/highway.webp)
-    image: "/industry/highway.webp",
-    imageAlt: "Aerial view of a rail and transport corridor monitored for track, overhead and safety assets",
+    image: "/industry/railways.webp",
+    previewImage: "/industry/railways-inspection.webp",
+    imageAlt: "Electrified Indian Railways multi-track corridor with locomotives and overhead catenary infrastructure",
+    previewImageAlt: "Railway track and overhead equipment inspection vehicle operating along an electrified rail corridor",
     challenge: "Vast linear rail corridors, track geometry, overhead equipment and yard safety zones are slow and hazardous to inspect manually.",
     outcome: "Targeted multi-sensor defect detection, corridor asset tracking and automated yard safety governance configured per engagement.",
     useCases: [
