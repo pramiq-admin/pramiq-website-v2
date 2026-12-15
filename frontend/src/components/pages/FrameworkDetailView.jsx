@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FRAMEWORKS, CASES, fwPath } from "@/data/content";
+import { FRAMEWORKS, CASES, SECTORS, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { CompareSlider } from "@/components/site/CompareSlider";
@@ -12,6 +12,7 @@ export const FrameworkDetailView = ({ f }) => {
   const isProduct = !!f.product;
   const c = CASES.find((x) => x.slug === f.caseSlug);
   const others = FRAMEWORKS.filter((x) => x.slug !== f.slug);
+  const relatedSectors = SECTORS.filter((s) => s.frameworks.includes(f.name));
 
   return (
     <div data-testid={`framework-page-${f.slug}`}>
@@ -49,7 +50,7 @@ export const FrameworkDetailView = ({ f }) => {
         <section className="bg-white pb-[88px] lg:pb-[140px]" data-testid="framework-reference">
           <div className="wrap">
             <Reveal className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-[#F5F5F7] lg:grid-cols-2">
-              <img src={c.image} alt={c.client} className="h-64 w-full object-cover lg:h-full" loading="lazy" />
+              <img src={c.image} alt={`${c.client} — ${c.title} infrastructure program`} className="h-64 w-full object-cover lg:h-full" loading="lazy" />
               <div className="p-8 sm:p-12 lg:p-14">
                 <Overline>Founder's Prior Delivery Pedigree</Overline>
                 <h2 className="h2 mt-4">{c.client} • {c.title}</h2>
@@ -57,6 +58,14 @@ export const FrameworkDetailView = ({ f }) => {
                 <TextLink to={`/pedigree#${c.slug}`} testId="framework-reference-link" className="mt-6">View Founder Pedigree</TextLink>
               </div>
             </Reveal>
+          </div>
+        </section>
+      )}
+      {relatedSectors.length > 0 && (
+        <section className="bg-white pb-6">
+          <div className="wrap flex flex-wrap gap-2">
+            <span className="caption mr-2 self-center">Applicable sectors</span>
+            {relatedSectors.map((s) => <Link key={s.slug} href={`/sectors/${s.slug}`} className="pill-btn-ghost !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`framework-sector-${s.slug}`}>{s.name}</Link>)}
           </div>
         </section>
       )}

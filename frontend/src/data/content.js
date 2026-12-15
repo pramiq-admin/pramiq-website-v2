@@ -160,6 +160,7 @@ export const SECTORS = [
     summary: "National-scale asset management and automated inspection for highway infrastructure.",
     reference: "Founder pedigree: NHAI • Roads & Highways",
     image: "/industry/highway.webp",
+    imageAlt: "Aerial view of a multi-lane national highway corridor monitored for pavement condition",
     challenge: "India's highway network lacked centralized, real-time monitoring for pavement conditions and asset tracking across 50,000+ km.",
     outcome: "Real-time highway condition monitoring across 50,000+ km, reducing manual inspection costs by over 60%.",
     useCases: ["Pavement condition surveys and automated distress detection", "Progress monitoring with photographic evidence", "Highway safety analytics and predictive maintenance", "3D road asset reconstruction from drone imagery"],
@@ -171,6 +172,7 @@ export const SECTORS = [
     summary: "Solar farm, windmill, and ash dyke monitoring with drone-based intelligence.",
     reference: "Founder pedigree: NTPC • Power & Renewables",
     image: "/industry/power.webp",
+    imageAlt: "Solar photovoltaic array and high-voltage power transmission infrastructure",
     challenge: "Manual inspection of ash dykes and solar farms was expensive, slow, and unable to detect early-stage defects.",
     outcome: "Inspection time reduced by 70% while improving defect detection accuracy for critical power infrastructure.",
     useCases: ["Drone-based autonomous inspection", "Thermal anomaly detection for electrical infrastructure", "Renewable asset health monitoring", "Structural integrity assessment for transmission lines"],
@@ -182,6 +184,7 @@ export const SECTORS = [
     summary: "Refinery safety and critical infrastructure surveillance powered by AI video analytics.",
     reference: "Founder pedigree: IOCL • Oil & Gas",
     image: "/industry/oilgas.webp",
+    imageAlt: "Industrial oil and gas refinery complex monitored for worker safety and compliance",
     challenge: "Critical refinery shutdowns required continuous safety monitoring across multiple zones with limited human capacity.",
     outcome: "Zero-incident record during critical shutdown operations through real-time AI safety monitoring.",
     useCases: ["Safety compliance and PPE monitoring", "Worker behavior analytics for hazardous zones", "High-risk zone surveillance and intrusion detection", "Incident evidence capture and automated reporting"],
@@ -193,6 +196,7 @@ export const SECTORS = [
     summary: "Real-time geospatial monitoring and safety governance for mining operations.",
     reference: "Modular DSS accelerators configured per engagement",
     image: "/industry/mining.webp",
+    imageAlt: "Aerial view of an open-cast mining operation",
     challenge: "Pit slopes, dust and worker movement across vast operational boundaries are hard to monitor continuously.",
     outcome: "Real-time geospatial intelligence for pit slope stability, dust compliance, worker safety and boundary tracking.",
     useCases: ["Pit slope stability monitoring", "Dust monitoring and environmental compliance", "Worker safety and operational boundary tracking", "Real-time geospatial intelligence for operations"],
@@ -204,6 +208,7 @@ export const SECTORS = [
     summary: "Environmental intelligence, land records, and smart city infrastructure management.",
     reference: "Founder pedigree: DILRMP • Urban & Land Governance",
     image: "/industry/urban.webp",
+    imageAlt: "Aerial view of urban infrastructure, green corridors and municipal land parcels",
     challenge: "Fragmented land records across the state with no unified digital management system.",
     outcome: "Statewide land record digitization, reducing disputes and improving governance transparency.",
     useCases: ["ULPIN-based land management and digital governance", "Forest cover change detection via satellite imagery", "Urban sprawl monitoring and planning analytics", "Environmental monitoring dashboards"],
@@ -226,6 +231,7 @@ export const CASES = [
     impact: "Enabled real-time highway condition monitoring across 50,000+ km, reducing manual inspection costs by over 60%.",
     framework: "roadiq",
     image: "/industry/highway.webp",
+    imageAlt: "Aerial view of a multi-lane national highway corridor monitored for pavement condition",
   },
   {
     slug: "nmcg",
@@ -258,6 +264,7 @@ export const CASES = [
     impact: "Achieved a zero-incident record during critical shutdown operations through real-time AI safety monitoring.",
     framework: "secureiq",
     image: "/industry/oilgas.webp",
+    imageAlt: "Industrial oil and gas refinery complex monitored for worker safety and compliance",
   },
   {
     slug: "dilrmp",
@@ -274,6 +281,7 @@ export const CASES = [
     impact: "Enabled statewide land record digitization, reducing disputes and improving governance transparency.",
     framework: "urbanwatch",
     image: "/industry/urban.webp",
+    imageAlt: "Aerial view of urban infrastructure, green corridors and municipal land parcels",
   },
   {
     slug: "ntpc",
@@ -290,6 +298,7 @@ export const CASES = [
     impact: "Reduced inspection time by 70% while improving defect detection accuracy for critical power infrastructure.",
     framework: "inspectioniq",
     image: "/industry/power.webp",
+    imageAlt: "Solar photovoltaic array and high-voltage power transmission infrastructure",
   },
 ];
 

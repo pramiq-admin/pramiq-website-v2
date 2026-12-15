@@ -173,7 +173,7 @@ const Sectors = () => {
           <div className="relative hidden lg:col-span-5 lg:block">
             <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F]">
               {SECTORS.map((s, i) => (
-                <motion.img key={s.slug} src={s.image} alt={s.name} className="absolute inset-0 h-full w-full object-cover"
+                <motion.img key={s.slug} src={s.image} alt={s.imageAlt || s.name} className="absolute inset-0 h-full w-full object-cover"
                   initial={false} animate={{ opacity: hover === i ? 1 : 0, scale: hover === i ? 1 : 1.06 }} transition={{ duration: 0.8, ease }} />
               ))}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-7">

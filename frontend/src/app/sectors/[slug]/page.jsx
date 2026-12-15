@@ -56,7 +56,7 @@ export default async function SectorDetailPage({ params }) {
           </div>
         </div>
       </section>
-      <SectorParallax image={s.image} alt={s.name} />
+      <SectorParallax image={s.image} alt={s.imageAlt || s.name} />
       <section className="section bg-white">
         <div className="wrap">
           <SectionHead overline="Challenge → Architecture → Outcome" title="From field reality to measurable result." />

@@ -17,7 +17,7 @@ export default function SectorsPage() {
           {SECTORS.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
               <Link href={`/sectors/${s.slug}`} data-testid={`sector-card-${s.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F] sm:aspect-[4/3] lg:aspect-auto lg:h-[460px]">
-                <img src={s.image} alt={s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+                <img src={s.image} alt={s.imageAlt || s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80">{s.frameworks.join(" + ")}</p>

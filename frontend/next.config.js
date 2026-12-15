@@ -5,7 +5,7 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
-  ...(isStaticExport ? { output: "export", distDir: ".next-export" } : {}),
+  ...(isStaticExport ? { output: "export", distDir: "out" } : {}),
   trailingSlash: false,
   images: {
     unoptimized: true,

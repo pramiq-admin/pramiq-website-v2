@@ -46,3 +46,14 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
 - Added `frontend/src/app/manifest.js` (`force-static`) generating `/manifest.webmanifest`.
 - Deleted `frontend/src/components/site/RouteMeta.jsx` and `frontend/scripts/route-meta.js`, and removed `<RouteMeta />` from `AppShell.jsx`.
 
+## Phase 3: Content Visible to Crawlers
+
+### Summary of Changes
+- Refactored `frontend/src/app/contact/page.jsx` so the heading (`<h1>Connect with Our Sales Team.</h1>`), subtitle, contact details, and `<BriefForm>` fallback render in server HTML outside the `useSearchParams()` `<Suspense>` boundary (`ContactFormClient.jsx`).
+- Updated `frontend/src/components/pages/TeamView.jsx`: changed team card headings from `<h3>` to `<h2>` for logical `h1 -> h2` hierarchy, and rendered the member profile drawer directly in DOM (instead of a browser-only portal) so `/about/team/[member]` routes ship full profile content in server HTML.
+- Added descriptive `imageAlt` attributes to every sector in `frontend/src/data/content.js` and wired them into `sectors/[slug]/page.jsx`, `sectors/page.jsx`, `HomeView.jsx`, and `FrameworkDetailView.jsx`.
+- Added contextual `Applicable sectors` links on `FrameworkDetailView.jsx` linking back from every product/framework page to its related sector pages (completing bidirectional Sector ↔ Product/Framework linking).
+- Enabled `forceMount` on `AccordionContent` in `FrameworkArchitecture.jsx` (with `data-[state=closed]:hidden`) so architecture specs appear in server HTML.
+- Set `distDir: "out"` for `NEXT_STATIC_EXPORT=true` in `frontend/next.config.js` so `build:export` writes directly to `frontend/out/`.
+
+

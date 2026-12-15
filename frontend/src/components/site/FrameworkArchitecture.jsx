@@ -38,15 +38,15 @@ export const FrameworkArchitecture = ({ f }) => {
           <Accordion type="single" collapsible className="mt-10" data-testid="framework-spec-accordion">
             <AccordionItem value="stack" className="border-black/[0.08]">
               <AccordionTrigger className="text-[17px] font-medium hover:no-underline" data-testid="spec-acc-stack">Technology stack</AccordionTrigger>
-              <AccordionContent className="text-[16px] leading-relaxed text-[#424245]">{f.techStack.join(", ")}.</AccordionContent>
+              <AccordionContent forceMount className="text-[16px] leading-relaxed text-[#424245] data-[state=closed]:hidden">{f.techStack.join(", ")}.</AccordionContent>
             </AccordionItem>
             <AccordionItem value="clients" className="border-black/[0.08]">
               <AccordionTrigger className="text-[17px] font-medium hover:no-underline" data-testid="spec-acc-clients">Who it's built for</AccordionTrigger>
-              <AccordionContent className="text-[16px] leading-relaxed text-[#424245]">{f.clients}.</AccordionContent>
+              <AccordionContent forceMount className="text-[16px] leading-relaxed text-[#424245] data-[state=closed]:hidden">{f.clients}.</AccordionContent>
             </AccordionItem>
             <AccordionItem value="deploy" className="border-black/[0.08]">
               <AccordionTrigger className="text-[17px] font-medium hover:no-underline" data-testid="spec-acc-deploy">Deployment & security</AccordionTrigger>
-              <AccordionContent className="text-[16px] leading-relaxed text-[#424245]">Cloud-native, edge-capable and data-agnostic. Government-grade TLS 1.3 encryption, encryption at rest, RBAC and Indian data residency readiness.</AccordionContent>
+              <AccordionContent forceMount className="text-[16px] leading-relaxed text-[#424245] data-[state=closed]:hidden">Cloud-native, edge-capable and data-agnostic. Government-grade TLS 1.3 encryption, encryption at rest, RBAC and Indian data residency readiness.</AccordionContent>
             </AccordionItem>
           </Accordion>
         </div>

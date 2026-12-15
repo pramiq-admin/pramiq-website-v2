@@ -1,21 +1,21 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Linkedin } from "lucide-react";
+import { ArrowRight, Linkedin, X } from "lucide-react";
 import { TEAM } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { ClosingCTA, PageHero } from "@/components/site/Sections";
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 
 const Card = ({ m, onOpen, i }) => (
   <Reveal delay={i * 0.08}>
     <button type="button" onClick={onOpen} data-testid={`team-card-${m.slug}`} className="group block w-full rounded-[20px] bg-[#F5F5F7] p-3 text-left transition-transform duration-500 hover:-translate-y-1">
       <div className="aspect-[4/5] overflow-hidden rounded-[14px] bg-[#E8E8ED]">
-        <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover object-[50%_20%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+        <img src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} loading="lazy" className="h-full w-full object-cover object-[50%_20%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
       </div>
       <div className="px-3 pb-4 pt-6">
         <span className="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-medium text-[#1C3FA0]">{m.tag}</span>
-        <h3 className="h3 mt-4">{m.name}</h3>
+        <h2 className="h3 mt-4">{m.name}</h2>
         <p className="mt-1 text-[15px] text-[#6E6E73]">{m.role}</p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1C3FA0]">View Profile <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
       </div>
@@ -25,14 +25,14 @@ const Card = ({ m, onOpen, i }) => (
 
 const List = ({ title, items = [], testId }) => items.length > 0 && (
   <div className="mt-10" data-testid={testId}>
-    <p className="overline-tag">{title}</p>
+    <h3 className="overline-tag">{title}</h3>
     <ul className="mt-4">{items.map((x) => <li key={x} className="border-b border-black/[0.08] py-3 text-[16px] text-[#1D1D1F]">{x}</li>)}</ul>
   </div>
 );
 
 const Chips = ({ title, items = [] }) => items.length > 0 && (
   <div className="mt-10" data-testid="team-drawer-expertise">
-    <p className="overline-tag">{title}</p>
+    <h3 className="overline-tag">{title}</h3>
     <div className="mt-4 flex flex-wrap gap-2">{items.map((x) => <span key={x} className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-[14px] text-[#1D1D1F]">{x}</span>)}</div>
   </div>
 );
@@ -43,22 +43,64 @@ const LinkedInLink = ({ url }) => (
   </a>
 );
 
-const Profile = ({ m, onClose }) => (
-  <Sheet open={!!m} onOpenChange={(o) => !o && onClose()}>
-    <SheetContent side="right" data-lenis-prevent data-testid="team-drawer" className="w-full overflow-y-auto border-0 bg-white p-0 sm:max-w-[560px]">
-      {m && (
+const Profile = ({ m, onClose }) => {
+  useEffect(() => {
+    const lenis = window.__lenis;
+    if (!m) {
+      lenis?.start();
+      return undefined;
+    }
+    lenis?.stop();
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      lenis?.start();
+    };
+  }, [m, onClose]);
+
+  if (!m) return null;
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="team-drawer-title"
+        data-lenis-prevent
+        data-testid="team-drawer"
+        className="fixed inset-y-0 right-0 z-50 h-full w-full overflow-y-auto border-0 bg-white p-0 shadow-lg sm:max-w-[560px]"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </button>
         <div className="px-6 pb-14 pt-16 sm:px-10">
-          <div className="aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5F5F7]"><img src={m.image} alt={m.name} className="h-full w-full object-cover object-[50%_25%]" /></div>
+          <div className="aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5F5F7]">
+            <img src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} className="h-full w-full object-cover object-[50%_25%]" />
+          </div>
           <p className="overline-tag mt-8">{m.tag}</p>
-          <SheetTitle className="h2 mt-3 !text-[32px]">{m.name}</SheetTitle>
-          <SheetDescription className="mt-1 !text-[16px] text-[#6E6E73]">{m.role}</SheetDescription>
+          <h2 id="team-drawer-title" className="h2 mt-3 !text-[32px]">{m.name}</h2>
+          <p className="mt-1 !text-[16px] text-[#6E6E73]">{m.role}</p>
           {m.headline && <p className="mt-6 text-[19px] font-medium leading-[1.45] tracking-[-0.01em] text-[#1D1D1F]" data-testid="team-drawer-headline">{m.headline}</p>}
           {m.credentials?.length > 0 && (
             <div className="mt-6 grid grid-cols-1 gap-2" data-testid="team-drawer-credentials">
               {m.credentials.map((c) => <p key={c} className="rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[14px] font-medium text-[#1C3FA0]">{c}</p>)}
             </div>
           )}
-          <p className="overline-tag mt-10">About</p>
+          <h3 className="overline-tag mt-10">About</h3>
           <div className="mt-4 space-y-4" data-testid="team-drawer-bio">{m.bio.map((p) => <p key={p} className="body !text-[17px]">{p}</p>)}</div>
           <List title="Career highlights" items={m.milestones} testId="team-drawer-highlights" />
           <Chips title="Technical domain expertise" items={m.expertise} />
@@ -66,10 +108,10 @@ const Profile = ({ m, onClose }) => (
           <List title="Certifications" items={m.certifications} testId="team-drawer-certifications" />
           <LinkedInLink url={m.linkedin} />
         </div>
-      )}
-    </SheetContent>
-  </Sheet>
-);
+      </aside>
+    </>
+  );
+};
 
 export const TeamView = ({ member = null }) => {
   const router = useRouter();
