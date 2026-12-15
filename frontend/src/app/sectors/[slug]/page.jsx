@@ -5,11 +5,17 @@ import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { SectorParallax } from "@/components/site/SectorParallax";
+import { getRouteMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SECTORS.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  return getRouteMetadata(`/sectors/${slug}`);
 }
 
 const Strip = ({ s, fws }) => {

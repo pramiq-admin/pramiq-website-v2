@@ -2,6 +2,9 @@ import { ENGAGEMENT_MODELS, PARTNER_EDGE } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
+import { getRouteMetadata } from "@/lib/seo";
+
+export const metadata = getRouteMetadata("/partners");
 
 export default function PartnersPage() {
   return (

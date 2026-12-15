@@ -4,11 +4,17 @@ import legal from "@/data/legal.json";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { LegalBody } from "@/components/site/LegalRender";
 import { LEGAL_DOCS } from "@/components/site/legalRoutes";
+import { getRouteMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LEGAL_DOCS.map((d) => ({ slug: d.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  return getRouteMetadata(`/legal/${slug}`);
 }
 
 const fmt = (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

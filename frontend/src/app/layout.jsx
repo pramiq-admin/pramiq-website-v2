@@ -2,10 +2,21 @@ import "./globals.css";
 import { AppShell } from "@/components/site/AppShell";
 import { Footer } from "@/components/site/Footer";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FFFFFF",
+};
+
 export const metadata = {
-  title: "PramIQ - Intelligence Quantified",
+  metadataBase: new URL("https://www.pramiq.in"),
+  title: "PramIQ Technologies",
   description:
-    "A deep-tech startup building AI-enabled products, predictive spatial analytics and decision support systems that turn complex physical data into executive action.",
+    "PramIQ builds AI-enabled inspection products and decision support systems for critical physical infrastructure.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

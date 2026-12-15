@@ -4,6 +4,9 @@ import { Reveal, Overline } from "@/components/site/Motion";
 import { TextLink } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 import { GovernanceGrid } from "@/components/site/Trust";
+import { getRouteMetadata } from "@/lib/seo";
+
+export const metadata = getRouteMetadata("/about");
 
 const VALUES = [
   { t: "Who we are", d: "PramIQ Technologies Private Limited is an agile, founder-led deep-tech startup building AI-enabled products and AI-enabled Decision Support Systems powered by computer vision, GeoAI and predictive spatial analytics." },

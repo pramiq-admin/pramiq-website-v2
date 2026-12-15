@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { PageHero } from "@/components/site/Sections";
 
+export const metadata = {
+  title: { absolute: "Insights & News | PramIQ Technologies" },
+  description:
+    "Insights, announcements and technical updates from PramIQ Technologies on AI-enabled infrastructure inspection and decision support systems.",
+  alternates: { canonical: "https://www.pramiq.in/insights" },
+  robots: { index: false, follow: true },
+};
+
 export default function InsightsPage() {
   return (
     <div data-testid="utility-page">

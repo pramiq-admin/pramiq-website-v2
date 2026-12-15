@@ -3,6 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { SECTORS } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { ClosingCTA, PageHero } from "@/components/site/Sections";
+import { getRouteMetadata } from "@/lib/seo";
+
+export const metadata = getRouteMetadata("/sectors");
 
 export default function SectorsPage() {
   return (

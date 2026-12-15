@@ -36,3 +36,13 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
   - Trailing-slash stripping to match `trailingSlash: false` canonicals.
   - The 6 permanent (301) redirects listed above and `ErrorDocument 404 /404.html`.
 - Keep `.well-known/` and `.ftpquota` untouched on GoDaddy `public_html/`.
+
+## Phase 2: Metadata
+
+### Summary of Changes
+- Updated `frontend/src/data/seo.json` with exact Appendix A titles (`<= 60` chars) and descriptions (`133–151` chars), rewrote all three `/about/team/*` descriptions to complete 150-char sentences with no ellipsis, trimmed `/about/team/avinash-srivastava` title to 48 chars (`<= 60`), and marked all 7 `/legal/*` routes `noindex: true`.
+- Added `frontend/src/lib/seo.js` (`getRouteMetadata`) driven by `seo.json` to set `title.absolute`, `description`, `alternates.canonical`, `robots`, `openGraph` (`website`, `PramIQ Technologies`, `en_IN`, 1200x630 image + alt), and `twitter` (`summary_large_image`) across every page.
+- Updated `frontend/src/app/layout.jsx` with `viewport` (`themeColor: "#FFFFFF"`), `metadataBase: new URL("https://www.pramiq.in")`, and `icons` (`favicon.ico`, `apple-touch-icon.png`).
+- Added `frontend/src/app/manifest.js` (`force-static`) generating `/manifest.webmanifest`.
+- Deleted `frontend/src/components/site/RouteMeta.jsx` and `frontend/scripts/route-meta.js`, and removed `<RouteMeta />` from `AppShell.jsx`.
+

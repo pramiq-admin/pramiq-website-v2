@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { PageHero } from "@/components/site/Sections";
 
+export const metadata = {
+  title: { absolute: "Careers | PramIQ Technologies" },
+  description:
+    "Explore career opportunities at PramIQ Technologies in Noida, building AI-enabled products, computer vision and geospatial decision support systems.",
+  alternates: { canonical: "https://www.pramiq.in/careers" },
+  robots: { index: false, follow: true },
+};
+
 export default function CareersPage() {
   return (
     <div data-testid="utility-page">
