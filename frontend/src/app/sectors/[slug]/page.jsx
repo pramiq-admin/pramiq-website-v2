@@ -58,11 +58,11 @@ export default async function SectorDetailPage({ params }) {
       <JsonLd data={sectorServiceSchema(s)} />
       <section className="bg-white pb-12 pt-36 lg:pt-44">
         <div className="wrap">
-          <Reveal><Link href="/sectors" className="caption hover:text-[#1C3FA0]">Sectors /</Link></Reveal>
-          <Reveal delay={0.05}><h1 className="h1 mt-4 max-w-[900px]" data-testid="sector-title">{s.name}</h1></Reveal>
+          <Reveal immediate><Link href="/sectors" className="caption hover:text-[#1C3FA0]">Sectors /</Link></Reveal>
+          <Reveal immediate><h1 className="h1 mt-4 max-w-[900px]" data-testid="sector-title">{s.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal delay={0.1}><p className="body max-w-[600px]">{s.summary}</p></Reveal>
-            <Reveal delay={0.15}><BriefButton label="Contact Sales" inquiryType={fws[0]?.name || "General Inquiry"} testId="sector-hero-cta" cta={`sector-${s.slug}`} /></Reveal>
+            <Reveal immediate><p className="body max-w-[600px]">{s.summary}</p></Reveal>
+            <Reveal immediate><BriefButton label="Contact Sales" inquiryType={fws[0]?.name || "General Inquiry"} testId="sector-hero-cta" cta={`sector-${s.slug}`} /></Reveal>
           </div>
         </div>
       </section>

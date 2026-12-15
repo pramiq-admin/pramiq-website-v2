@@ -1,8 +1,16 @@
+import Script from "next/script";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/site/AppShell";
 import { Footer } from "@/components/site/Footer";
 import { JsonLd } from "@/components/site/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
@@ -23,17 +31,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="stylesheet" href="/assets/consent/consent.css" />
-        <script src="/assets/consent/consent.js" defer />
-      </head>
+    <html lang="en" className={inter.className}>
       <body>
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
@@ -41,6 +39,7 @@ export default function RootLayout({ children }) {
           <main className="min-h-screen bg-white">{children}</main>
           <Footer />
         </AppShell>
+        <Script src="/assets/consent/consent.js" strategy="afterInteractive" />
       </body>
     </html>
   );

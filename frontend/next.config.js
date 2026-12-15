@@ -5,6 +5,7 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  productionBrowserSourceMaps: false,
   ...(isStaticExport ? { output: "export", distDir: "out" } : {}),
   trailingSlash: false,
   images: {

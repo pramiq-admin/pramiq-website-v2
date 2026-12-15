@@ -1,12 +1,17 @@
 import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
 import { FRAMEWORKS, CASES, SECTORS, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { CompareSlider } from "@/components/site/CompareSlider";
-import { DemoBooking } from "@/components/site/DemoBooking";
 import { ClienteleBlock } from "@/components/site/Trust";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { FrameworkArchitecture } from "@/components/site/FrameworkArchitecture";
+
+const DemoBooking = dynamic(
+  () => import("@/components/site/DemoBooking").then((m) => m.DemoBooking)
+);
 
 export const FrameworkDetailView = ({ f }) => {
   const isProduct = !!f.product;
@@ -18,13 +23,13 @@ export const FrameworkDetailView = ({ f }) => {
     <div data-testid={`framework-page-${f.slug}`}>
       <section className="bg-white pb-16 pt-36 lg:pb-24 lg:pt-44">
         <div className="wrap">
-          <Reveal><Link href={isProduct ? "/products/inspectioniq" : "/frameworks"} className="caption hover:text-[#1C3FA0]" data-testid="framework-breadcrumb">{isProduct ? "Products / Flagship AI-Enabled Product" : "Frameworks & Consulting / Modular AI-Enabled DSS"}</Link></Reveal>
-          <Reveal delay={0.05}><h1 className="mt-4 text-[56px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[80px] lg:text-[112px]" data-testid="framework-title">{f.name}</h1></Reveal>
+          <Reveal immediate><Link href={isProduct ? "/products/inspectioniq" : "/frameworks"} className="caption hover:text-[#1C3FA0]" data-testid="framework-breadcrumb">{isProduct ? "Products / Flagship AI-Enabled Product" : "Frameworks & Consulting / Modular AI-Enabled DSS"}</Link></Reveal>
+          <Reveal immediate><h1 className="mt-4 text-[56px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[80px] lg:text-[112px]" data-testid="framework-title">{f.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal delay={0.1}><p className="body max-w-[620px]">{f.tagline} {f.coreCapability}</p></Reveal>
-            <Reveal delay={0.15}><BriefButton label={isProduct ? "Schedule a Live Product Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
+            <Reveal immediate><p className="body max-w-[620px]">{f.tagline} {f.coreCapability}</p></Reveal>
+            <Reveal immediate><BriefButton label={isProduct ? "Schedule a Live Product Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
           </div>
-          <Reveal delay={0.2} className="mt-14"><CompareSlider framework={f} className="lg:aspect-[21/9]" /></Reveal>
+          <Reveal immediate className="mt-14"><CompareSlider framework={f} className="lg:aspect-[21/9]" /></Reveal>
         </div>
       </section>
       <section className="section bg-[#F5F5F7]" data-testid="framework-capabilities">
@@ -50,7 +55,7 @@ export const FrameworkDetailView = ({ f }) => {
         <section className="bg-white pb-[88px] lg:pb-[140px]" data-testid="framework-reference">
           <div className="wrap">
             <Reveal className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-[#F5F5F7] lg:grid-cols-2">
-              <img src={c.image} alt={`${c.client} — ${c.title} infrastructure program`} className="h-64 w-full object-cover lg:h-full" loading="lazy" />
+              <Image src={c.image} alt={`${c.client} — ${c.title} infrastructure program`} width={1440} height={960} sizes="(max-width: 1024px) 100vw, 50vw" className="h-64 w-full object-cover lg:h-full" />
               <div className="p-8 sm:p-12 lg:p-14">
                 <Overline>Founder's Prior Delivery Pedigree</Overline>
                 <h2 className="h2 mt-4">{c.client} • {c.title}</h2>

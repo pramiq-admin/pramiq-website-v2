@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
 import { DPIIT, GOVERNANCE, CLIENTS, SHOW_CLIENTELE } from "@/data/trust";
 import { Reveal, Overline } from "./Motion";
 
 // Shows the logo file; if it is missing or fails to load, shows a neutral text lockup instead of a broken image.
-const LogoImg = ({ src, alt, className, fallback, testId }) => {
+const LogoImg = ({ src, alt, className, fallback, testId, width = 837, height = 316, priority = false }) => {
   const [failed, setFailed] = useState(false);
   if (failed) return fallback;
-  return <img src={src} alt={alt} onError={() => setFailed(true)} className={className} data-testid={testId} />;
+  return <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes="200px" onError={() => setFailed(true)} className={className} data-testid={testId} />;
 };
 
-const DpiitMark = ({ h = "h-9", testId }) => (
-  <LogoImg src={DPIIT.logo} alt="Startup India — DPIIT recognition" testId={testId} className={`${h} w-auto shrink-0 object-contain mix-blend-multiply`}
+const DpiitMark = ({ h = "h-9", testId, priority = false }) => (
+  <LogoImg src={DPIIT.logo} alt="Startup India — DPIIT recognition" testId={testId} priority={priority} className={`${h} w-auto shrink-0 object-contain mix-blend-multiply`}
     fallback={<span className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#1C3FA0]/[0.08] px-3 text-[12px] font-semibold tracking-[0.02em] text-[#1C3FA0]" data-testid={testId}>#startupindia</span>} />
 );
 
@@ -29,7 +30,7 @@ export const TrustStrip = () => (
       </Reveal>
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-[1.25fr_1fr_1fr]">
         <Reveal delay={0.05} className="flex items-center gap-4 md:flex-col md:items-start lg:flex-row lg:items-center">
-          <DpiitMark h="h-16" testId="trust-strip-dpiit-logo" />
+          <DpiitMark h="h-16" testId="trust-strip-dpiit-logo" priority />
           <div className="min-w-0">
             <p className="text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]" data-testid="trust-strip-title">{DPIIT.title}</p>
             <div className="mt-0.5 text-[13px] text-[#6E6E73]" data-testid="trust-strip-meta">

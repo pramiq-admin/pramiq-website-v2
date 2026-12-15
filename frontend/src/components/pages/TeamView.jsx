@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { ArrowRight, Linkedin, X } from "lucide-react";
 import { TEAM } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -10,8 +11,8 @@ import { ClosingCTA, PageHero } from "@/components/site/Sections";
 const Card = ({ m, onOpen, i }) => (
   <Reveal delay={i * 0.08}>
     <button type="button" onClick={onOpen} data-testid={`team-card-${m.slug}`} className="group block w-full rounded-[20px] bg-[#F5F5F7] p-3 text-left transition-transform duration-500 hover:-translate-y-1">
-      <div className="aspect-[4/5] overflow-hidden rounded-[14px] bg-[#E8E8ED]">
-        <img src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} loading="lazy" className="h-full w-full object-cover object-[50%_20%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-[#E8E8ED]">
+        <Image src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-[50%_20%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
       </div>
       <div className="px-3 pb-4 pt-6">
         <span className="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-medium text-[#1C3FA0]">{m.tag}</span>
@@ -88,8 +89,8 @@ const Profile = ({ m, onClose }) => {
           <span className="sr-only">Close</span>
         </button>
         <div className="px-6 pb-14 pt-16 sm:px-10">
-          <div className="aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5F5F7]">
-            <img src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} className="h-full w-full object-cover object-[50%_25%]" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5F5F7]">
+            <Image src={m.image} alt={`${m.name}, ${m.role} at PramIQ Technologies`} fill sizes="(max-width: 640px) 100vw, 520px" className="object-cover object-[50%_25%]" />
           </div>
           <p className="overline-tag mt-8">{m.tag}</p>
           <h2 id="team-drawer-title" className="h2 mt-3 !text-[32px]">{m.name}</h2>

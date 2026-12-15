@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FRAMEWORKS, TECH_STACK } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -26,7 +27,7 @@ const Row = ({ f, i }) => (
       </div>
       <div className="flex md:col-span-2 md:justify-end">
         <div className="relative h-20 w-28 overflow-hidden rounded-2xl">
-          <img src={f.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          <Image src={f.image} alt="" fill sizes="112px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
           <span className="absolute inset-0 flex items-center justify-center bg-[#1C3FA0]/0 transition-colors duration-300 group-hover:bg-[#1C3FA0]/70">
             <ArrowUpRight className="h-6 w-6 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </span>

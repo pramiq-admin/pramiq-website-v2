@@ -1,38 +1,69 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-const ease = [0.16, 1, 0.3, 1];
+export const Reveal = ({
+  children,
+  delay = 0,
+  y = 24,
+  className = "",
+  as = "div",
+  immediate = false,
+}) => {
+  const Tag = as;
+  const ref = useRef(null);
+  const [shown, setShown] = useState(immediate);
 
-export const Reveal = ({ children, delay = 0, y = 24, className = "", as = "div" }) => {
-  const M = motion[as];
+  useEffect(() => {
+    if (immediate) return undefined;
+    const el = ref.current;
+    if (!el) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return undefined;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      setShown(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [immediate]);
+
+  if (immediate) {
+    return <Tag className={className}>{children}</Tag>;
+  }
+
   return (
-    <M
+    <Tag
+      ref={ref}
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.9, delay, ease }}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : `translate3d(0, ${y}px, 0)`,
+        transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+      }}
     >
       {children}
-    </M>
+    </Tag>
   );
 };
 
-export const MaskLines = ({ lines, className = "", delay = 0.1, inView = false, testId }) => (
+export const MaskLines = ({ lines, className = "", testId }) => (
   <h1 className={className} data-testid={testId}>
     {lines.map((line, i) => (
-      <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-        <motion.span
-          className="block will-change-transform"
-          initial={{ y: "105%" }}
-          {...(inView
-            ? { whileInView: { y: "0%" }, viewport: { once: true, amount: 0.1 } }
-            : { animate: { y: "0%" } })}
-          transition={{ duration: 1.1, delay: delay + i * 0.12, ease }}
-        >
-          {line}
-        </motion.span>
+      <span key={i} className="block">
+        {line}
       </span>
     ))}
   </h1>

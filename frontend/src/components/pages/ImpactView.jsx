@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CASES, CASE_FILTERS, FRAMEWORKS, fwPath } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
@@ -17,7 +18,7 @@ const Case = ({ c, i }) => {
         <div className="lg:col-span-5">
           <p className="caption">Pre-PramIQ · {c.tag}</p>
           <h2 className="h2 mt-3">{c.client} • {c.title}</h2>
-          <div className="mt-8 overflow-hidden rounded-[20px]"><img src={c.image} alt={`${c.client} • ${c.title}`} loading="lazy" className="aspect-[16/10] w-full object-cover" /></div>
+          <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-[20px]"><Image src={c.image} alt={`${c.client} • ${c.title}`} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" /></div>
           <div className="mt-8 inline-flex flex-col rounded-[20px] bg-[#F5F5F7] px-7 py-6">
             <span className="text-[44px] font-bold leading-none tracking-[-0.03em] text-[#1C3FA0]" data-testid={`pedigree-metric-${c.slug}`}>{c.metric}</span>
             <span className="mt-2 text-[14px] text-[#424245]">{c.metricLabel}</span>

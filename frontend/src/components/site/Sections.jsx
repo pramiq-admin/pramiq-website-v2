@@ -22,10 +22,10 @@ export const ClosingCTA = ({ title = "Let's build something intelligent together
 export const PageHero = ({ overline, title, body, children, testId }) => (
   <section className="bg-white pb-16 pt-36 lg:pb-24 lg:pt-48" data-testid={testId}>
     <div className="wrap">
-      <Reveal><Overline>{overline}</Overline></Reveal>
-      <Reveal delay={0.05}><h1 className="h1 mt-5 max-w-[980px]">{title}</h1></Reveal>
-      {body && <Reveal delay={0.1}><p className="body mt-6 max-w-[640px]">{body}</p></Reveal>}
-      {children && <Reveal delay={0.15} className="mt-10">{children}</Reveal>}
+      <Reveal immediate><Overline>{overline}</Overline></Reveal>
+      <Reveal immediate><h1 className="h1 mt-5 max-w-[980px]">{title}</h1></Reveal>
+      {body && <Reveal immediate><p className="body mt-6 max-w-[640px]">{body}</p></Reveal>}
+      {children && <Reveal immediate className="mt-10">{children}</Reveal>}
     </div>
   </section>
 );

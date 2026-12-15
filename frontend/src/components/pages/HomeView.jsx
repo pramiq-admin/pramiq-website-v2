@@ -1,53 +1,66 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
+import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { DigitalTwin } from "@/components/site/DigitalTwin";
-import { IntelligenceStage } from "@/components/site/IntelligenceStage";
 import { MaskLines, Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { ClienteleBlock, TrustStrip } from "@/components/site/Trust";
-import { CASES, EDGE_STEPS, ENGAGEMENT_MODELS, PEDIGREE, SECTORS } from "@/data/content";
+import { CASES, ENGAGEMENT_MODELS, PEDIGREE, SECTORS } from "@/data/content";
+
+const DigitalTwin = dynamic(
+  () => import("@/components/site/DigitalTwin").then((m) => m.DigitalTwin),
+  { ssr: false, loading: () => <div className="aspect-[760/660] w-full" aria-hidden="true" /> }
+);
+
+const IntelligenceStage = dynamic(
+  () => import("@/components/site/IntelligenceStage").then((m) => m.IntelligenceStage),
+  { loading: () => <div className="wrap"><div className="h-[560px] rounded-[32px] bg-[#F5F5F7]" /></div> }
+);
+
+const Edge = dynamic(
+  () => import("@/components/site/HomeEdge").then((m) => m.HomeEdge)
+);
 
 const ease = [0.16, 1, 0.3, 1];
 
 const Hero = () => {
   const ref = useRef(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 90, damping: 18 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 90, damping: 18 });
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
+  const [mountTwin, setMountTwin] = useState(false);
+
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setMountTwin(true), { timeout: 500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(() => setMountTwin(true), 200);
+    return () => window.clearTimeout(id);
+  }, []);
 
   return (
-    <section ref={ref} onMouseMove={onMove} className="relative overflow-x-clip bg-white pb-20 pt-32 lg:pb-32 lg:pt-44" data-testid="hero-section">
+    <section ref={ref} className="relative overflow-x-clip bg-white pb-20 pt-32 lg:pb-32 lg:pt-44" data-testid="hero-section">
       <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="relative z-10 lg:col-span-7">
-          <motion.p className="overline-tag" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} data-testid="hero-overline">
+          <p className="overline-tag" data-testid="hero-overline">
             AI-Enabled Geospatial Intelligence
-          </motion.p>
-          <MaskLines testId="hero-headline" delay={0.15} lines={["Engineering", <>Intelligence<br className="sm:hidden" /> for the</>, "Physical World."]}
+          </p>
+          <MaskLines testId="hero-headline" lines={["Engineering", <>Intelligence<br className="sm:hidden" /> for the</>, "Physical World."]}
             className="mt-6 text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-[56px] lg:text-[60px] xl:text-[68px]" />
-          <motion.p className="mt-7 max-w-[620px] text-[17px] leading-[1.6] text-[#424245] sm:text-[18px]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease }} data-testid="hero-subheadline">
+          <p className="mt-7 max-w-[620px] text-[17px] leading-[1.6] text-[#424245] sm:text-[18px]" data-testid="hero-subheadline">
             PramIQ is a founder-led deep-tech company building AI-enabled products, AI-enabled Decision Support Systems and predictive spatial analytics that turn fragmented infrastructure data into decisions.
-          </motion.p>
-          <motion.div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }}>
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
             <BriefButton label="Contact Sales" testId="hero-cta-request-brief" cta="hero" />
-          </motion.div>
+          </div>
         </div>
-        <motion.div className="relative lg:col-span-5" style={{ perspective: 1400 }}
-          initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.4, delay: 0.3, ease }}>
-          <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
-            <div className="lg:origin-left lg:scale-[1.28] xl:scale-[1.34]"><DigitalTwin scrollRef={ref} /></div>
-          </motion.div>
-        </motion.div>
+        <div className="relative lg:col-span-5">
+          <div className="lg:origin-left lg:scale-[1.28] xl:scale-[1.34]">
+            {mountTwin ? <DigitalTwin scrollRef={ref} /> : <div className="aspect-[760/660] w-full" aria-hidden="true" />}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -81,12 +94,12 @@ const AuthorityBar = () => (
               className="group flex h-full flex-col items-center justify-between rounded-[20px] bg-white px-3 pb-4 pt-3.5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-16px_rgba(29,29,31,0.16)]"
             >
               <div className="flex h-[104px] w-full items-center justify-center">
-                <img
+                <Image
                   src={p.logo}
                   alt={p.alt}
                   width={540}
                   height={320}
-                  loading="lazy"
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
                   data-testid={`pedigree-logo-${p.slug}`}
                   className="h-24 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
@@ -113,39 +126,6 @@ const StageIntro = () => (
   </section>
 );
 
-const EdgeIcon = ({ i }) => {
-  const draw = { initial: { pathLength: 0 }, whileInView: { pathLength: 1 }, viewport: { once: true }, transition: { duration: 1.4, delay: 0.2 + i * 0.25, ease } };
-  const paths = [
-    ["M12 46 40 32l28 14-28 14z", "M12 36 40 22l28 14", "M12 26 40 12l28 14"],
-    ["M40 10 66 25v30L40 70 14 55V25z", "M40 28 52 35v14l-12 7-12-7V35z", "M40 10v18M66 25l-14 10M14 25l14 10"],
-    ["M14 66V44M30 66V32M46 66V38M62 66V18", "M10 66h60", "M52 12l10 6-10 6"],
-  ][i];
-  return (
-    <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none" strokeLinejoin="round" strokeLinecap="round">
-      {paths.map((d, k) => <motion.path key={k} d={d} stroke={k === 0 ? "#1C3FA0" : "#3D3D3D"} strokeWidth="1.6" {...draw} />)}
-    </svg>
-  );
-};
-
-const Edge = () => (
-  <section className="section bg-white" data-testid="pramiq-edge-section">
-    <div className="wrap">
-      <SectionHead overline="The PramIQ Edge" title="From fragmented feeds to quantified governance." />
-      <div className="relative mt-16 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8 lg:mt-24">
-        <motion.div className="absolute left-0 right-0 top-10 hidden h-px origin-left bg-[#1C3FA0]/25 md:block" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease }} />
-        {EDGE_STEPS.map((s, i) => (
-          <Reveal key={s.n} delay={i * 0.15} className="relative">
-            <div className="inline-flex bg-white pr-6"><EdgeIcon i={i} /></div>
-            <p className="mt-8 text-[13px] font-semibold text-[#1C3FA0]">{s.n}</p>
-            <h3 className="h3 mt-2">{s.t}</h3>
-            <p className="mt-3 max-w-[340px] text-[16px] leading-relaxed text-[#424245]">{s.d}</p>
-          </Reveal>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
 const Sectors = () => {
   const [hover, setHover] = useState(0);
   return (
@@ -160,7 +140,7 @@ const Sectors = () => {
             {SECTORS.map((s, i) => (
               <Link key={s.slug} href={`/sectors/${s.slug}`} onMouseEnter={() => setHover(i)} data-testid={`home-sector-${s.slug}`}
                 className="group flex items-center gap-5 border-b border-black/[0.08] py-6 first:border-t lg:py-7">
-                <img src={s.image} alt="" className="h-16 w-20 shrink-0 rounded-xl object-cover lg:hidden" loading="lazy" />
+                <Image src={s.image} alt="" width={160} height={128} sizes="80px" className="h-16 w-20 shrink-0 rounded-xl object-cover lg:hidden" />
                 <span className="hidden w-10 text-[13px] font-semibold text-[#6E6E73] lg:block">0{i + 1}</span>
                 <span className="flex-1">
                   <span className={`block text-[22px] font-semibold tracking-[-0.02em] transition-colors duration-300 sm:text-[28px] ${hover === i ? "lg:text-[#1C3FA0]" : ""} text-[#1D1D1F]`}>{s.name}</span>
@@ -173,8 +153,16 @@ const Sectors = () => {
           <div className="relative hidden lg:col-span-5 lg:block">
             <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F]">
               {SECTORS.map((s, i) => (
-                <motion.img key={s.slug} src={s.image} alt={s.imageAlt || s.name} className="absolute inset-0 h-full w-full object-cover"
-                  initial={false} animate={{ opacity: hover === i ? 1 : 0, scale: hover === i ? 1 : 1.06 }} transition={{ duration: 0.8, ease }} />
+                <div
+                  key={s.slug}
+                  className="absolute inset-0 transition-[opacity,transform] duration-700 ease-out"
+                  style={{
+                    opacity: hover === i ? 1 : 0,
+                    transform: hover === i ? "scale(1)" : "scale(1.06)",
+                  }}
+                >
+                  <Image src={s.image} alt={s.imageAlt || s.name} fill sizes="(max-width: 1024px) 1px, 40vw" className="object-cover" />
+                </div>
               ))}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-7">
                 <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-white/80">{SECTORS[hover].frameworks.join(" + ")}</p>
@@ -231,7 +219,7 @@ const ProductSpotlight = () => (
             <BriefButton label="Book an InspectionIQ Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!bg-white !text-[#1D1D1F]" />
           </div>
         </div>
-        <img src="/media/solar.jpg" alt="InspectionIQ drone inspection of a solar array" loading="lazy" className="h-64 w-full object-cover sm:h-80 lg:h-full" />
+        <Image src="/media/solar.webp" alt="InspectionIQ drone inspection of a solar array" width={1440} height={1080} sizes="(max-width: 1024px) 100vw, 50vw" className="h-64 w-full object-cover sm:h-80 lg:h-full" />
       </Reveal>
     </div>
   </section>

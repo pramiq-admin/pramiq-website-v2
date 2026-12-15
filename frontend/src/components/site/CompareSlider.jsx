@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronsLeftRight } from "lucide-react";
 import { OVERLAYS } from "./overlays";
@@ -29,14 +30,13 @@ export const CompareSlider = ({ framework, className = "" }) => {
     <div ref={ref} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       className={`relative aspect-[16/10] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[20px] bg-[#1D1D1F] ${className}`}
       data-testid={`compare-slider-${framework.slug}`}>
-      <img src={framework.image} alt={`${framework.name} raw field input`} draggable={false}
-        className="absolute inset-0 h-full w-full object-cover grayscale-[0.85] contrast-[0.9] brightness-[0.92]" />
+      <Image src={framework.image} alt={`${framework.name} raw field input`} fill priority sizes="(max-width: 1280px) 100vw, 1200px" draggable={false}
+        className="object-cover grayscale-[0.85] contrast-[0.9] brightness-[0.92]" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-        <img src={framework.image} alt={`${framework.name} intelligence layer`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
-        <motion.svg key={framework.slug} viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.15 }}>
+        <Image src={framework.image} alt={`${framework.name} intelligence layer`} fill priority sizes="(max-width: 1280px) 100vw, 1200px" draggable={false} className="object-cover" />
+        <svg key={framework.slug} viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
           <Overlay />
-        </motion.svg>
+        </svg>
       </div>
       <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-md sm:left-4 sm:top-4">Raw Field Input</span>
       <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#1C3FA0] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white sm:right-4 sm:top-4">PramIQ Intelligence Layer</span>

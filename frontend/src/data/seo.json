@@ -15,7 +15,7 @@
    "title": "AI Decision Support System Frameworks | PramIQ",
    "description": "Modular AI-enabled DSS accelerators (RoadIQ, EcoWatch, SecureIQ, UrbanWatch) configured to your infrastructure programs through technical consulting.",
    "og": "/og/frameworks.jpg",
-   "src": "/media/road.jpg",
+   "src": "/media/road.webp",
    "overline": "Frameworks & Consulting",
    "heading": "Modular AI-Enabled DSS & Consulting"
   },
@@ -24,7 +24,7 @@
    "title": "RoadIQ: AI Pavement Distress Detection | PramIQ",
    "description": "AI-enabled DSS for highway monitoring: automated pavement distress detection, 3D road reconstruction, quality control and digital asset management.",
    "og": "/og/frameworks-roadiq.jpg",
-   "src": "/media/road.jpg",
+   "src": "/media/road.webp",
    "overline": "Modular AI-Enabled DSS Framework",
    "heading": "RoadIQ",
    "sub": "Automated QC, 3D reconstruction, and pavement distress detection."
@@ -34,7 +34,7 @@
    "title": "InspectionIQ: AI Infrastructure Inspection | PramIQ",
    "description": "Unify LiDAR, aerial, drone and thermal data in one AI-enabled inspection and decision-support platform for roads, power, mining and oil & gas assets.",
    "og": "/og/products-inspectioniq.jpg",
-   "src": "/media/solar.jpg",
+   "src": "/media/solar.webp",
    "overline": "Flagship AI-Enabled Product",
    "heading": "InspectionIQ",
    "sub": "Ready-to-launch AI inspection platform fusing LiDAR, Aerial, Drone, Thermal and 3D imagery for defect detection and risk prioritization."
@@ -44,7 +44,7 @@
    "title": "EcoWatch: AI Environmental Monitoring | PramIQ",
    "description": "AI-enabled DSS for real-time air, dust, odor and noise monitoring across smart cities, industries and waterways, with hydrological intelligence.",
    "og": "/og/frameworks-ecowatch.jpg",
-   "src": "/media/river.jpg",
+   "src": "/media/river.webp",
    "overline": "Modular AI-Enabled DSS Framework",
    "heading": "EcoWatch",
    "sub": "Real-time Air, Dust, Odor, Noise monitoring + Hydrological spatial intelligence."
@@ -54,7 +54,7 @@
    "title": "SecureIQ: AI PPE Detection & Surveillance | PramIQ",
    "description": "AI video analytics for worker safety: PPE compliance detection, high-risk zone surveillance and proactive violation alerts for industrial sites.",
    "og": "/og/frameworks-secureiq.jpg",
-   "src": "/media/secure.jpg",
+   "src": "/media/secure.webp",
    "overline": "Modular AI-Enabled DSS Framework",
    "heading": "SecureIQ",
    "sub": "Proactive worker safety violation detection and high-risk zone surveillance."
@@ -64,7 +64,7 @@
    "title": "UrbanWatch: Urban Digital Twin & Land Data | PramIQ",
    "description": "ULPIN-based AI-enabled DSS for urban infrastructure, land records, waste and mobility governance for municipalities and urban development bodies.",
    "og": "/og/frameworks-urbanwatch.jpg",
-   "src": "/media/urban.jpg",
+   "src": "/media/urban.webp",
    "overline": "Modular AI-Enabled DSS Framework",
    "heading": "UrbanWatch",
    "sub": "ULPIN-based urban infrastructure, land records, waste, and mobility governance."
@@ -218,7 +218,7 @@
    "title": "Contact PramIQ Sales | AI Inspection Solutions",
    "description": "Talk to PramIQ about InspectionIQ, custom AI solutions or partnerships. Our Noida sales team replies within 24 business hours: sales@pramiq.in.",
    "og": "/og/contact.jpg",
-   "src": "/media/road.jpg",
+   "src": "/media/road.webp",
    "overline": "Contact Sales",
    "heading": "Connect with Our Sales Team"
   },

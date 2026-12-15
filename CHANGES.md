@@ -92,6 +92,34 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
 - `frontend/src/data/content.js`: Supply a dedicated railway sector image to replace temporary `/industry/highway.webp`.
 - `frontend/src/data/seo.json`: Supply a dedicated `/og/sectors-railways.jpg` (1200x630) OG image to replace temporary `/og/sectors.jpg`.
 
+## Phase 7: Performance and Third-Party Scripts
+
+### Summary of Changes
+- **Fonts (`next/font/google`):** Replaced render-blocking Google Fonts `<link>` tags in `frontend/src/app/layout.jsx` with `Inter` (`400/500/600/700`, `display: "swap"`).
+- **Images (`next/image` + WebP):** Converted large `frontend/public/media/*.jpg` assets (300 KB – 1.1 MB) to WebP via `sharp`: `river.webp` (104.6 KB), `road.webp` (141.3 KB), `secure.webp` (119.6 KB), `solar.webp` (139.6 KB), `urban.webp` (129.6 KB). Kept `public/og/*.jpg` at 1200x630. Replaced `<img>` tags across pages and components with `next/image` (`width`/`height` or `fill` + `sizes`).
+- **Third-party scripts & consent:**
+  - Deleted obsolete CRA `frontend/public/index.html`, removing `https://assets.emergent.sh/scripts/emergent-main.js`, its inline `DataCloneError` handler, and the `ap.emergent.sh` PostHog snippet.
+  - Loaded `/assets/consent/consent.js` via `next/script` (`strategy="afterInteractive"`) and `/assets/consent/consent.css` non-blockingly on mount in `frontend/src/components/site/ConsentAnalytics.jsx`.
+  - Added consent-gated GA4 loading (`next/script`, `strategy="afterInteractive"`) integrated with `window.PramIQConsent` (`pramiq:consent-changed`), currently disabled behind `NEXT_PUBLIC_GA_ID` (added to `frontend/.env.example`).
+- **Code splitting & hydration (`next/dynamic`):** Lazy-loaded `DigitalTwin` (`ssr: false` on idle), `IntelligenceStage`, `HomeEdge`, `DemoBooking`, and `BriefDrawer`. Replaced `Reveal` framer-motion wrappers with lightweight CSS + `IntersectionObserver` so above-the-fold hero elements render at `opacity: 1` immediately, and restricted Lenis smooth scrolling to fine-pointer desktop devices on idle.
+- **Source maps & dependencies:** Explicitly set `productionBrowserSourceMaps: false` in `frontend/next.config.js` and removed unused CRA/third-party packages (`axios`, `swr`, `lodash`, `@types/lodash`, `dayjs`, `cra-template`, `react-scripts`, `@craco/craco`, `@tanstack/react-query`, `recharts`, `@emergentbase/overlay`, `@emergentbase/visual-edits`, `@babel/plugin-proposal-private-property-in-object`, `dotenv`).
+
+### Mobile Lighthouse Results (Phase 7)
+Measured against `next start` (`http://localhost:3000`) via headless Edge mobile throttling:
+
+| Route | Performance | SEO | Accessibility | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 78 | 100 | 100 | 0.9 s | 0.9 s | 0 | 950 ms |
+| `/sectors/roads-highways` | 82 | 100 | 100 | 1.0 s | 2.5 s | 0 | 640 ms |
+| `/frameworks/roadiq` | 75 | 100 | 100 | 1.1 s | 2.9 s | 0 | 820 ms |
+
+- **Targets met:** `SEO = 100`, `Accessibility = 100` (`>= 95`), `CLS = 0` (`< 0.1`) on all three routes; `/` LCP `0.9 s` (`< 2.5 s`, down from `7.2 s` before above-the-fold optimization).
+- **Targets missed & reasons:** Performance (`75–82 < 90`) due to Total Blocking Time (`640–950 ms`) from React 19 + Next.js + `framer-motion` (`Nav`/interactive widgets) hydration under 4× simulated mobile CPU throttling; `/frameworks/roadiq` LCP (`2.9 s > 2.5 s`) because `CompareSlider` paints two stacked `1440×710` (`141.3 KB`) WebP layers over Lighthouse's simulated 1.6 Mbps mobile network.
+
+### TODO(human) Items (Phase 7)
+- Supply `NEXT_PUBLIC_GA_ID` in `frontend/.env` when GA4 is provisioned (and document `_ga` in `frontend/public/assets/consent/cookies.json`).
+
+
 
 
 
