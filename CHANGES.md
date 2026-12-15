@@ -80,6 +80,19 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
 - Removed static `frontend/public/sitemap.xml`, `frontend/public/robots.txt`, and `frontend/public/llms.txt`.
 - Confirmed `frontend/src/app/not-found.jsx` serves HTTP 404 on unknown routes and generates `frontend/out/404.html` for GoDaddy `.htaccess`.
 
+## Phase 6: New Railways Sector Page
+
+### Summary of Changes
+- Added `railways` to `SECTORS` in `frontend/src/data/content.js` (`InspectionIQ`, `SecureIQ`, `"Modular DSS accelerators configured per engagement"` — no past railway client/project claims) using temporary placeholder `/industry/highway.webp`.
+- Added `/sectors/railways` entry to `frontend/src/data/seo.json` with Appendix A title and description and temporary OG image `/og/sectors.jpg`.
+- Updated `frontend/src/app/sectors/page.jsx` grid (`lg:col-span-2` across the 6 sectors for balanced `3x2` desktop / `2x3` tablet rows).
+- Automatically propagated to `/sectors/railways`, Nav dropdown, Footer sectors list, InspectionIQ & SecureIQ `Applicable sectors` back-links, `/sitemap.xml`, and `/llms.txt`.
+
+### TODO(human) Items (Phase 6)
+- `frontend/src/data/content.js`: Supply a dedicated railway sector image to replace temporary `/industry/highway.webp`.
+- `frontend/src/data/seo.json`: Supply a dedicated `/og/sectors-railways.jpg` (1200x630) OG image to replace temporary `/og/sectors.jpg`.
+
+
 
 
 

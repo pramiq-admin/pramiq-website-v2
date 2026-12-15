@@ -18,7 +18,7 @@ export default function SectorsPage() {
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           {SECTORS.map((s, i) => (
-            <Reveal key={s.slug} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
+            <Reveal key={s.slug} delay={i * 0.05} className="lg:col-span-2">
               <Link href={`/sectors/${s.slug}`} data-testid={`sector-card-${s.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1D1D1F] sm:aspect-[4/3] lg:aspect-auto lg:h-[460px]">
                 <img src={s.image} alt={s.imageAlt || s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />

@@ -213,6 +213,24 @@ export const SECTORS = [
     outcome: "Statewide land record digitization, reducing disputes and improving governance transparency.",
     useCases: ["ULPIN-based land management and digital governance", "Forest cover change detection via satellite imagery", "Urban sprawl monitoring and planning analytics", "Environmental monitoring dashboards"],
   },
+  {
+    slug: "railways",
+    name: "Railways",
+    frameworks: ["InspectionIQ", "SecureIQ"],
+    summary: "AI-enabled inspection and monitoring of railway tracks, corridors and assets using drone, LiDAR and thermal data.",
+    reference: "Modular DSS accelerators configured per engagement",
+    // TODO(human): supply railway image (temporary placeholder /industry/highway.webp)
+    image: "/industry/highway.webp",
+    imageAlt: "Aerial view of a rail and transport corridor monitored for track, overhead and safety assets",
+    challenge: "Vast linear rail corridors, track geometry, overhead equipment and yard safety zones are slow and hazardous to inspect manually.",
+    outcome: "Targeted multi-sensor defect detection, corridor asset tracking and automated yard safety governance configured per engagement.",
+    useCases: [
+      "Drone, LiDAR and thermal inspection of railway tracks and corridors",
+      "Overhead equipment, bridge and wayside asset anomaly detection",
+      "Yard, workshop and level-crossing PPE and intrusion surveillance",
+      "Prioritized maintenance scoring and corridor condition analytics",
+    ],
+  },
 ];
 
 export const CASES = [
