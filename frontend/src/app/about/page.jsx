@@ -5,6 +5,8 @@ import { TextLink } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 import { GovernanceGrid } from "@/components/site/Trust";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { aboutPageSchema, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = getRouteMetadata("/about");
 
@@ -17,6 +19,8 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <div data-testid="company-page">
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
+      <JsonLd data={aboutPageSchema()} />
       <PageHero testId="company-hero" overline="About · Company & Vision" title="AI-enabled products. AI-enabled decisions."
         body="An agile, founder-led deep-tech startup headquartered in Noida, India. We pair a flagship AI-enabled product, InspectionIQ, with modular AI-enabled Decision Support System frameworks and strategic technical consulting — closing the gap between fragmented physical infrastructure and actionable governance." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">

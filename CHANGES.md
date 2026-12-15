@@ -56,4 +56,20 @@ Configured in `frontend/next.config.js` (`redirects()`) for Node/Next server run
 - Enabled `forceMount` on `AccordionContent` in `FrameworkArchitecture.jsx` (with `data-[state=closed]:hidden`) so architecture specs appear in server HTML.
 - Set `distDir: "out"` for `NEXT_STATIC_EXPORT=true` in `frontend/next.config.js` so `build:export` writes directly to `frontend/out/`.
 
+## Phase 4: Structured Data (JSON-LD)
+
+### Summary of Changes
+- Created `frontend/src/components/site/JsonLd.jsx` (`JSON.stringify(...).replace(/</g, "\\u003c")`) and `frontend/src/lib/schema.js` with stable `@id`s (`https://www.pramiq.in/#organization`, `https://www.pramiq.in/#website`, `https://www.pramiq.in/about/team/avinash-srivastava#person`).
+- Added sitewide `Organization` and `WebSite` JSON-LD in `frontend/src/app/layout.jsx` including Noida `PostalAddress`, sales `ContactPoint`, `areaServed` (`India`, `Worldwide`), `knowsAbout`, `founder` reference, and `sameAs` (`https://x.com/PramIQTech`, `https://www.youtube.com/@PramIQTechnologies`).
+- Added `BreadcrumbList` on every inner page matching the navigation hierarchy.
+- Added `SoftwareApplication` (without `offers`, `aggregateRating`, or `review`) on `/products/[slug]` and `/frameworks/[slug]`.
+- Added `Service` on `/sectors/[slug]`.
+- Added `Person` on `/about/team` and `/about/team/[member]` using only `TEAM` fields.
+- Added `AboutPage` on `/about` and `ContactPage` on `/contact`.
+
+### TODO(human) Items
+- `frontend/src/lib/schema.js`: Add `Organization.foundingDate` (ISO `YYYY-MM-DD`) once confirmed.
+- `frontend/src/lib/schema.js`: Add official LinkedIn company URL to `Organization.sameAs` once created.
+
+
 

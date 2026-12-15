@@ -5,6 +5,8 @@ import { Reveal, Overline } from "@/components/site/Motion";
 import { LegalBody } from "@/components/site/LegalRender";
 import { LEGAL_DOCS } from "@/components/site/legalRoutes";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -39,6 +41,13 @@ export default async function LegalPage({ params }) {
 
   return (
     <div data-testid={`legal-page-${slug}`}>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Legal", path: "/legal/privacy-notice" },
+          { name: doc.pageTitle, path: `/legal/${slug}` },
+        ])}
+      />
       <section className="bg-white pb-12 pt-36 lg:pb-16 lg:pt-44">
         <div className="wrap">
           <Reveal><Overline>Legal</Overline></Reveal>

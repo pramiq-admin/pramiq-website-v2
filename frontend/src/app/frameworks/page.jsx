@@ -5,6 +5,8 @@ import { Reveal } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = getRouteMetadata("/frameworks");
 
@@ -37,6 +39,7 @@ const Row = ({ f, i }) => (
 export default function FrameworksPage() {
   return (
     <div data-testid="frameworks-page">
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Frameworks & Consulting", path: "/frameworks" }])} />
       <PageHero testId="frameworks-hero" overline="Frameworks & Consulting" title="Modular AI-enabled DSS. Configured through consulting."
         body="RoadIQ, EcoWatch, SecureIQ and UrbanWatch are modular AI-enabled Decision Support System accelerators — not finished, off-the-shelf products. We configure them to your programs, data and workflows through strategic technical consulting.">
         <BriefButton label="Discuss DSS & Consulting" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-hero-cta" cta="frameworks-hero" />

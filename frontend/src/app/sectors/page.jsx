@@ -4,12 +4,15 @@ import { SECTORS } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
 import { ClosingCTA, PageHero } from "@/components/site/Sections";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = getRouteMetadata("/sectors");
 
 export default function SectorsPage() {
   return (
     <div data-testid="sectors-page">
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Sectors", path: "/sectors" }])} />
       <PageHero testId="sectors-hero" overline="Sectors" title="Intelligence for every asset class that keeps a nation moving."
         body="Each sector follows one clear path: the field challenge, the PramIQ product or DSS framework, and the outcome." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">

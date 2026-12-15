@@ -5,6 +5,8 @@ import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefForm } from "@/components/site/BriefForm";
 import { ContactFormClient } from "@/components/pages/ContactFormClient";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema, contactPageSchema } from "@/lib/schema";
 
 export const metadata = getRouteMetadata("/contact");
 
@@ -17,6 +19,8 @@ export default function ContactPage() {
 
   return (
     <section className="bg-white pb-[88px] pt-36 lg:pb-[140px] lg:pt-44" data-testid="contact-page">
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact Sales", path: "/contact" }])} />
+      <JsonLd data={contactPageSchema()} />
       <div className="wrap grid grid-cols-1 gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal><Overline>Contact Sales</Overline></Reveal>

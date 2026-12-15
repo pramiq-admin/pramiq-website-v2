@@ -6,6 +6,8 @@ import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { SectorParallax } from "@/components/site/SectorParallax";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema, sectorServiceSchema } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -46,6 +48,14 @@ export default async function SectorDetailPage({ params }) {
 
   return (
     <div data-testid={`sector-page-${s.slug}`}>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Sectors", path: "/sectors" },
+          { name: s.name, path: `/sectors/${s.slug}` },
+        ])}
+      />
+      <JsonLd data={sectorServiceSchema(s)} />
       <section className="bg-white pb-12 pt-36 lg:pt-44">
         <div className="wrap">
           <Reveal><Link href="/sectors" className="caption hover:text-[#1C3FA0]">Sectors /</Link></Reveal>

@@ -1,6 +1,8 @@
 import "./globals.css";
 import { AppShell } from "@/components/site/AppShell";
 import { Footer } from "@/components/site/Footer";
+import { JsonLd } from "@/components/site/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 export const viewport = {
   width: "device-width",
@@ -33,6 +35,8 @@ export default function RootLayout({ children }) {
         <script src="/assets/consent/consent.js" defer />
       </head>
       <body>
+        <JsonLd data={organizationSchema()} />
+        <JsonLd data={websiteSchema()} />
         <AppShell>
           <main className="min-h-screen bg-white">{children}</main>
           <Footer />

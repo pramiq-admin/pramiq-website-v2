@@ -3,12 +3,15 @@ import { Reveal } from "@/components/site/Motion";
 import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 import { getRouteMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = getRouteMetadata("/partners");
 
 export default function PartnersPage() {
   return (
     <div data-testid="partners-page">
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Partners & JVs", path: "/partners" }])} />
       <PageHero testId="partners-hero" overline="Partners & JVs · Prime Contractor Gateway" title="Technical IP for Global System Integrators and Prime Contractors."
         body="InspectionIQ, our flagship AI-enabled product, plus modular AI-enabled DSS accelerators and strategic architecture consulting — helping Prime Contractors meet complex technical mandates with reduced R&D risk.">
         <div className="flex flex-wrap gap-3">
