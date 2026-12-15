@@ -1,7 +1,7 @@
 // Institutional trust: DPIIT recognition, ISO roadmap and PramIQ corporate clientele.
 // Corporate clients are kept separate from the founder's prior delivery pedigree.
 export const DPIIT = {
-  logo: "/images/certifications/startup-india-dpiit.png",
+  logo: "/images/certifications/dpiit-startup-india-original.jpg",
   title: "DPIIT Recognized Startup",
   certNo: "DIPP295596",
   meta: "Certificate No: DIPP295596 • Govt. of India",
@@ -33,6 +33,9 @@ export const GOVERNANCE = [
     details: "Quality Management System (QMS) — Standardized AI model validation, geospatial engineering workflows, and enterprise software delivery.",
   },
 ];
+
+// Toggle to true to show Clientele & Enterprise Validations sections again.
+export const SHOW_CLIENTELE = false;
 
 // Add further clients here; the grid grows without layout changes.
 export const CLIENTS = [

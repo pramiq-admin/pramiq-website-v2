@@ -308,7 +308,56 @@ export const PARTNER_EDGE = [
   { t: "Founder-led pedigree", d: "Our founder's prior architecture leadership on some of India's largest digital infrastructure programs." },
 ];
 
-export const PEDIGREE = ["NHAI • Roads & Highways", "NTPC • Power & Renewables", "IOCL • Oil & Gas", "NMCG • Water & Environment", "DILRMP • Urban & Land Governance"];
+export const PEDIGREE = [
+  {
+    slug: "nasa-utm",
+    org: "NASA",
+    sector: "UAS Traffic Management (UTM)",
+    logo: "/images/pedigree/nasa.png",
+    alt: "NASA logo",
+    to: "/about/team/avinash-srivastava",
+  },
+  {
+    slug: "nhai",
+    org: "NHAI",
+    sector: "Roads & Highways",
+    logo: "/images/pedigree/nhai.png",
+    alt: "National Highways Authority of India (NHAI) logo",
+    to: "/pedigree#nhai",
+  },
+  {
+    slug: "ntpc",
+    org: "NTPC",
+    sector: "Power & Renewables",
+    logo: "/images/pedigree/ntpc.png",
+    alt: "NTPC Limited logo",
+    to: "/pedigree#ntpc",
+  },
+  {
+    slug: "iocl",
+    org: "IOCL",
+    sector: "Oil & Gas",
+    logo: "/images/pedigree/iocl.png",
+    alt: "Indian Oil Corporation Limited (IOCL) logo",
+    to: "/pedigree#iocl",
+  },
+  {
+    slug: "nmcg",
+    org: "NMCG",
+    sector: "Water & Environment",
+    logo: "/images/pedigree/nmcg.png",
+    alt: "National Mission for Clean Ganga (NMCG) logo",
+    to: "/pedigree#nmcg",
+  },
+  {
+    slug: "dilrmp",
+    org: "DILRMP",
+    sector: "Urban & Land Governance",
+    logo: "/images/pedigree/dilrmp.png",
+    alt: "Government of Meghalaya Revenue & Disaster Management Department (DILRMP) logo",
+    to: "/pedigree#dilrmp",
+  },
+];
 
 export const LEADERSHIP_PROGRAMS = [
   { org: "NHAI • Roads & Highways", d: "Architected a national-scale AI-geospatial platform covering 50,000+ km of highways." },
@@ -401,7 +450,7 @@ export const TEAM = [
   },
   {
     slug: "sahil-chandel",
-    name: "Sahil Chandel",
+    name: "Sahil",
     role: "AI Product Manager",
     tag: "Generative & Agentic AI",
     image: "/team/sahil-chandel.jpeg",
@@ -412,7 +461,7 @@ export const TEAM = [
       "Specialized in RAG Architecture, Multi-LLM Orchestration, LLM Fine-Tuning, AI Agents, Computer Vision & AI-Powered Automation",
     ],
     bio: [
-      "Sahil Chandel is an AI Product Manager at PramIQ Technologies Private Limited, designing and deploying enterprise-grade artificial intelligence platforms, Generative AI applications, and advanced machine learning solutions. He specializes in Agentic AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Computer Vision, and scalable AI-driven backend architectures.",
+      "Sahil is an AI Product Manager at PramIQ Technologies Private Limited, designing and deploying enterprise-grade artificial intelligence platforms, Generative AI applications, and advanced machine learning solutions. He specializes in Agentic AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Computer Vision, and scalable AI-driven backend architectures.",
       "Throughout his professional journey, he has contributed to mission-critical enterprise AI solutions, including AI-powered automated inspection systems for national highway infrastructure, drone-based defect detection and predictive maintenance platforms for the power sector, and intelligent CRM automation platforms for enterprise sales and customer operations.",
       "His technical expertise includes architecting enterprise RAG systems using hybrid search, Qdrant vector databases, Neo4j knowledge graphs, and multi-LLM orchestration. He has also developed autonomous AI assistants, intelligent workflow automation systems, and natural-language interfaces for complex business operations.",
       "Combining expertise in Generative AI, machine learning, computer vision, cloud infrastructure, and enterprise software engineering, he focuses on transforming complex business challenges into scalable, reliable, and production-ready intelligent platforms.",

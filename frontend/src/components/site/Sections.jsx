@@ -9,10 +9,11 @@ export const SectionHead = ({ overline, title, body, className = "", center }) =
   </div>
 );
 
-export const ClosingCTA = ({ title = "Let's build something intelligent together.", label = "Request a Technical Brief", inquiryType, testId = "closing-cta" }) => (
+export const ClosingCTA = ({ title = "Let's build something intelligent together.", subtitle, label = "Contact Sales", inquiryType, testId = "closing-cta" }) => (
   <section className="section bg-white" data-testid="closing-cta-section">
     <div className="wrap text-center">
       <Reveal><h2 className="mx-auto max-w-[900px] text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-5xl lg:text-[72px]">{title}</h2></Reveal>
+      {subtitle && <Reveal delay={0.05}><p className="body mx-auto mt-5 max-w-[640px]">{subtitle}</p></Reveal>}
       <Reveal delay={0.1} className="mt-10 flex justify-center"><BriefButton label={label} inquiryType={inquiryType} testId={testId} /></Reveal>
     </div>
   </section>

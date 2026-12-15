@@ -25,7 +25,7 @@ const routes = [
   r("/about", "About PramIQ Technologies — Company & Vision", "An agile, founder-led deep-tech startup in Noida, India, building AI-enabled products and AI-enabled Decision Support Systems with computer vision, GeoAI and predictive spatial analytics.", "/industry/urban.webp", "About · Company & Vision", "AI-enabled products. AI-enabled decisions."),
   r("/about/team", "Leadership & Team | PramIQ Technologies", "Meet the founder-led PramIQ team building AI-enabled products and decision support systems — led by a founder with 20+ years of national-scale delivery experience.", TEAM[0].image, "Leadership & Team", "The minds behind PramIQ", { team: TEAM.map((t) => t.image) }),
   ...TEAM.map((t) => r(`/about/team/${t.slug}`, `${t.name}, ${t.role} | PramIQ Technologies`, t.headline || t.bio[0], t.image, t.role, t.name, { sub: t.tag, portrait: true })),
-  r("/contact", "Contact PramIQ — Request a Technical Brief", "Tell us about your program. PramIQ's architecture team responds within 24 business hours. sales@pramiq.in · +91-9971015575 · Noida, India.", "/media/road.jpg", "Contact", "Let's build something intelligent together"),
+  r("/contact", "Contact Sales | PramIQ Technologies", "Have a question about InspectionIQ, custom AI solutions, or partnerships? Our sales team will connect with you within 24 business hours. sales@pramiq.in · +91-9971015575 · Noida, India.", "/media/road.jpg", "Contact Sales", "Connect with Our Sales Team"),
   ...Object.entries(legal.docs).map(([, d]) => r(`/legal/${d.slug}`, `${d.pageTitle} | PramIQ Technologies`, d.metaDescription, null, "Legal", d.pageTitle, { sub: d.summaryLine, noindex: d.slug === "data-request" })),
 ];
 

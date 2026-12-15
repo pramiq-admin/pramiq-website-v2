@@ -66,7 +66,7 @@ const MobileMenu = ({ onClose }) => (
         )}
       </motion.div>
     ))}
-    <BriefButton label="Request Technical Brief" testId="mobile-nav-cta" cta="mobile-nav" className="mt-8 w-full" />
+    <BriefButton label="Contact Sales" testId="mobile-nav-cta" cta="mobile-nav" className="mt-8 w-full" />
   </motion.div>
 );
 
@@ -90,7 +90,7 @@ export const Nav = () => {
         <Link to="/" data-testid="nav-logo" aria-label="PramIQ home" className="shrink-0"><Logo /></Link>
         <DesktopLinks />
         <div className="flex items-center gap-2">
-          <BriefButton label="Request Technical Brief" testId="nav-cta-request-brief" cta="navbar" className="hidden !px-5 !py-2.5 !text-[14px] lg:inline-flex" />
+          <BriefButton label="Contact Sales" testId="nav-cta-request-brief" cta="navbar" className="hidden !px-5 !py-2.5 !text-[14px] lg:inline-flex" />
           <button type="button" aria-label="Menu" data-testid="mobile-menu-toggle" onClick={() => setOpen((o) => !o)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F5F7] lg:hidden">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

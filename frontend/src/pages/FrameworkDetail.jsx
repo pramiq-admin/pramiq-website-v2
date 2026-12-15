@@ -6,7 +6,7 @@ import { Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
 import { CompareSlider } from "@/components/site/CompareSlider";
 import { DemoBooking } from "@/components/site/DemoBooking";
-import { ClienteleBlock, GovernanceGrid } from "@/components/site/Trust";
+import { ClienteleBlock } from "@/components/site/Trust";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -76,7 +76,7 @@ export default function FrameworkDetail() {
           <Reveal delay={0.05}><h1 className="mt-4 text-[56px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[80px] lg:text-[112px]" data-testid="framework-title">{f.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal delay={0.1}><p className="body max-w-[620px]">{f.tagline} {f.coreCapability}</p></Reveal>
-            <Reveal delay={0.15}><BriefButton label={isProduct ? "Request a Product Demo" : "Request Consulting Brief"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
+            <Reveal delay={0.15}><BriefButton label={isProduct ? "Schedule a Live Product Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
           </div>
           <Reveal delay={0.2} className="mt-14"><CompareSlider framework={f} className="lg:aspect-[21/9]" /></Reveal>
         </div>
@@ -99,7 +99,6 @@ export default function FrameworkDetail() {
       </section>
       {isProduct && <ClienteleBlock overline="Validated In The Field" title="Proven on real infrastructure data." testId="product-clientele" testPrefix="product-client" />}
       <Architecture f={f} />
-      {isProduct && <GovernanceGrid testId="product-governance" />}
       {isProduct && <DemoBooking />}
       {c && (
         <section className="bg-white pb-[88px] lg:pb-[140px]" data-testid="framework-reference">
@@ -122,7 +121,7 @@ export default function FrameworkDetail() {
           {others.map((o) => <Link key={o.slug} to={fwPath(o)} className="pill-btn-ghost !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`other-framework-${o.slug}`}>{o.name}</Link>)}
         </div>
       </section>
-      <ClosingCTA label={isProduct ? "Request a Product Demo" : "Request Consulting Brief"} inquiryType={f.name} testId="framework-closing-cta" />
+      <ClosingCTA label={isProduct ? "Book an InspectionIQ Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-closing-cta" />
     </div>
   );
 }

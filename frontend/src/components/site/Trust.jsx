@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BadgeCheck } from "lucide-react";
-import { DPIIT, GOVERNANCE, CLIENTS } from "@/data/trust";
+import { DPIIT, GOVERNANCE, CLIENTS, SHOW_CLIENTELE } from "@/data/trust";
 import { Reveal, Overline } from "./Motion";
 
 // Shows the logo file; if it is missing or fails to load, shows a neutral text lockup instead of a broken image.
@@ -11,19 +11,47 @@ const LogoImg = ({ src, alt, className, fallback, testId }) => {
 };
 
 const DpiitMark = ({ h = "h-9", testId }) => (
-  <LogoImg src={DPIIT.logo} alt="Startup India — DPIIT recognition" testId={testId} className={`${h} w-auto shrink-0 object-contain`}
+  <LogoImg src={DPIIT.logo} alt="Startup India — DPIIT recognition" testId={testId} className={`${h} w-auto shrink-0 object-contain mix-blend-multiply`}
     fallback={<span className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#1C3FA0]/[0.08] px-3 text-[12px] font-semibold tracking-[0.02em] text-[#1C3FA0]" data-testid={testId}>#startupindia</span>} />
 );
 
+const ISO_STANDARDS = GOVERNANCE.filter((g) => g.seal);
+
 export const TrustStrip = () => (
-  <section className="border-y border-black/[0.06] bg-white" data-testid="home-trust-strip">
-    <Reveal className="wrap flex flex-col items-start gap-4 py-7 sm:flex-row sm:items-center sm:gap-6">
-      <DpiitMark h="h-10" testId="trust-strip-dpiit-logo" />
-      <div>
-        <p className="text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]" data-testid="trust-strip-title">{DPIIT.title}</p>
-        <p className="mt-0.5 text-[13px] text-[#6E6E73]" data-testid="trust-strip-meta">{DPIIT.meta}</p>
+  <section className="border-y border-black/[0.06] bg-white py-9 lg:py-11" data-testid="home-trust-strip">
+    <div className="wrap">
+      <Reveal>
+        <h2 className="text-[13px] font-semibold uppercase leading-[1.7] tracking-[0.18em] text-[#1C3FA0]" data-testid="governance-title">
+          Governance, Security & Quality Standards
+        </h2>
+      </Reveal>
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-[1.25fr_1fr_1fr]">
+        <Reveal delay={0.05} className="flex items-center gap-4 md:flex-col md:items-start lg:flex-row lg:items-center">
+          <DpiitMark h="h-16" testId="trust-strip-dpiit-logo" />
+          <div className="min-w-0">
+            <p className="text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]" data-testid="trust-strip-title">{DPIIT.title}</p>
+            <div className="mt-0.5 text-[13px] text-[#6E6E73]" data-testid="trust-strip-meta">
+              <p>Certificate No: {DPIIT.certNo}</p>
+              <p>Govt. of India</p>
+            </div>
+          </div>
+        </Reveal>
+        {ISO_STANDARDS.map((g, i) => (
+          <Reveal key={g.key} delay={0.08 + i * 0.04}>
+            <div data-testid={`governance-card-${g.key}`} className="flex items-center gap-4 md:flex-col md:items-start lg:flex-row lg:items-center">
+              <IsoSeal std={g.seal} testId={`governance-seal-${g.key}`} className="h-16 w-16 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">{g.title}</p>
+                <div className="mt-0.5" data-testid={`governance-status-${g.key}`}>
+                  <p className="text-[13px] text-[#6E6E73]">{g.area}</p>
+                  <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#B45309]">{g.status}</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        ))}
       </div>
-    </Reveal>
+    </div>
   </section>
 );
 
@@ -42,8 +70,8 @@ const StatusLine = ({ g }) => (
 );
 
 // PramIQ-drawn roadmap seal (not the official ISO emblem): ring text states the certification is in progress.
-const IsoSeal = ({ std, testId }) => (
-  <svg viewBox="0 0 100 100" className="h-[84px] w-[84px] shrink-0" role="img" aria-label={`ISO ${std} — certification in progress`} data-testid={testId}>
+const IsoSeal = ({ std, testId, className = "h-[84px] w-[84px] shrink-0" }) => (
+  <svg viewBox="0 0 100 100" className={className} role="img" aria-label={`ISO ${std} — certification in progress`} data-testid={testId}>
     <defs><path id={`ring-${std}`} d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
     <circle cx="50" cy="50" r="48" fill="#1D1D1F" />
     <circle cx="50" cy="50" r="30" fill="#FFFFFF" />
@@ -103,15 +131,19 @@ const ClientCard = ({ c, testPrefix }) => (
   </article>
 );
 
-export const ClienteleBlock = ({ overline = "Clientele & Enterprise Validations", title = "PramIQ corporate clientele.", testId = "clientele-section", testPrefix = "client" }) => (
-  <section className="section bg-white" data-testid={testId}>
-    <div className="wrap">
-      <Reveal><Overline>{overline}</Overline></Reveal>
-      <Reveal delay={0.05}><h2 className="h2 mt-4">{title}</h2></Reveal>
-      <p className="mt-4 max-w-[620px] text-[15px] text-[#6E6E73]">Engagements delivered by PramIQ Technologies — separate from our founder's prior delivery pedigree.</p>
-      <div className="mt-12 grid grid-cols-1 gap-4">
-        {CLIENTS.map((c, i) => <Reveal key={c.slug} delay={0.08 + i * 0.06}><ClientCard c={c} testPrefix={testPrefix} /></Reveal>)}
+export const ClienteleBlock = ({ overline = "Clientele & Enterprise Validations", title = "PramIQ corporate clientele.", testId = "clientele-section", testPrefix = "client" }) => {
+  if (!SHOW_CLIENTELE || CLIENTS.length === 0) return null;
+
+  return (
+    <section className="section bg-white" data-testid={testId}>
+      <div className="wrap">
+        <Reveal><Overline>{overline}</Overline></Reveal>
+        <Reveal delay={0.05}><h2 className="h2 mt-4">{title}</h2></Reveal>
+        <p className="mt-4 max-w-[620px] text-[15px] text-[#6E6E73]">Engagements delivered by PramIQ Technologies — separate from our founder's prior delivery pedigree.</p>
+        <div className="mt-12 grid grid-cols-1 gap-4">
+          {CLIENTS.map((c, i) => <Reveal key={c.slug} delay={0.08 + i * 0.06}><ClientCard c={c} testPrefix={testPrefix} /></Reveal>)}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

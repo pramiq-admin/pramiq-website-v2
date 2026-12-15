@@ -6,7 +6,7 @@ import { DigitalTwin } from "@/components/site/DigitalTwin";
 import { IntelligenceStage } from "@/components/site/IntelligenceStage";
 import { MaskLines, Reveal, Overline } from "@/components/site/Motion";
 import { BriefButton, TextLink } from "@/components/site/Pill";
-import { ClosingCTA, Marquee, SectionHead } from "@/components/site/Sections";
+import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { ClienteleBlock, TrustStrip } from "@/components/site/Trust";
 import { CASES, EDGE_STEPS, ENGAGEMENT_MODELS, PEDIGREE, SECTORS } from "@/data/content";
 
@@ -37,8 +37,7 @@ const Hero = () => {
             PramIQ is a founder-led deep-tech company building AI-enabled products, AI-enabled Decision Support Systems and predictive spatial analytics that turn fragmented infrastructure data into decisions.
           </motion.p>
           <motion.div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }}>
-            <BriefButton label="Request a Technical Brief" testId="hero-cta-request-brief" cta="hero" />
-            <TextLink to="/products/inspectioniq" testId="hero-explore-product">Explore InspectionIQ</TextLink>
+            <BriefButton label="Contact Sales" testId="hero-cta-request-brief" cta="hero" />
           </motion.div>
         </div>
         <motion.div className="relative lg:col-span-5" style={{ perspective: 1400 }}
@@ -68,9 +67,40 @@ const AuthorityBar = () => (
         </Reveal>
       ))}
     </div>
-    <div className="mt-16 lg:mt-24">
-      <p className="wrap caption mb-6 uppercase tracking-[0.08em]">Founder's prior delivery pedigree</p>
-      <Marquee items={PEDIGREE} testId="pedigree-marquee" />
+    <div className="wrap mt-16 lg:mt-24">
+      <p className="caption mb-6 uppercase tracking-[0.08em]">Founder's prior delivery pedigree</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4" data-testid="pedigree-strip">
+        {PEDIGREE.map((p, i) => (
+          <Reveal key={p.slug} delay={i * 0.05} className="h-full">
+            <Link
+              to={p.to}
+              data-testid={`pedigree-tile-${p.slug}`}
+              aria-label={`${p.org} — ${p.sector}`}
+              className="group flex h-full flex-col items-center justify-between rounded-[20px] bg-white px-3 pb-4 pt-3.5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-16px_rgba(29,29,31,0.16)]"
+            >
+              <div className="flex h-[104px] w-full items-center justify-center">
+                <img
+                  src={p.logo}
+                  alt={p.alt}
+                  width={540}
+                  height={320}
+                  loading="lazy"
+                  data-testid={`pedigree-logo-${p.slug}`}
+                  className="h-24 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="mt-2.5 w-full border-t border-black/[0.06] pt-2.5">
+                <p className="text-[13px] font-semibold leading-snug tracking-[-0.01em] text-[#1D1D1F] transition-colors group-hover:text-[#1C3FA0]">
+                  {p.sector}
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#6E6E73]">
+                  {p.org}
+                </p>
+              </div>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
     </div>
   </section>
 );
@@ -196,8 +226,7 @@ const ProductSpotlight = () => (
           <h2 className="mt-4 text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px]">InspectionIQ</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-zinc-300">A ready-to-launch, generalized inspection platform for physical infrastructure — fusing LiDAR, Aerial, Drone, Thermal and 3D imagery into AI-detected defects and prioritized maintenance decisions.</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link to="/products/inspectioniq" data-testid="home-product-cta" className="pill-btn">Explore InspectionIQ</Link>
-            <BriefButton label="Request a Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!bg-white !text-[#1D1D1F]" />
+            <BriefButton label="Book an InspectionIQ Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!bg-white !text-[#1D1D1F]" />
           </div>
         </div>
         <img src="/media/solar.jpg" alt="InspectionIQ drone inspection of a solar array" loading="lazy" className="h-64 w-full object-cover sm:h-80 lg:h-full" />
@@ -243,7 +272,7 @@ export default function Home() {
       <Sectors />
       <ImpactBento />
       <PrimeBanner />
-      <ClosingCTA testId="home-closing-cta" />
+      <ClosingCTA subtitle="Whether deploying InspectionIQ or scoping a custom AI Decision Support System, connect with our sales team to get started." testId="home-closing-cta" />
     </div>
   );
 }

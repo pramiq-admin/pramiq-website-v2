@@ -18,10 +18,10 @@ export const BriefDrawer = () => {
       <SheetContent side="right" data-lenis-prevent data-testid="brief-drawer"
         className="w-full overflow-y-auto border-0 bg-white p-0 sm:max-w-[620px] [&>button]:right-6 [&>button]:top-6 [&>button]:flex [&>button]:h-10 [&>button]:w-10 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-full [&>button]:bg-[#F5F5F7]">
         <div className="px-6 pb-12 pt-16 sm:px-12">
-          <p className="overline-tag">Technical Brief</p>
-          <SheetTitle className="h2 mt-4 !text-[32px] sm:!text-[40px]">Request a Technical Brief</SheetTitle>
+          <p className="overline-tag">Sales & Partnerships</p>
+          <SheetTitle className="h2 mt-4 !text-[32px] sm:!text-[40px]">Contact Sales</SheetTitle>
           <SheetDescription className="body mt-4 !text-[16px]">
-            Share your program context and our architecture team will prepare a tailored brief. Prefer email? Write to {CONTACT.email}.
+            Have a question about InspectionIQ, custom AI solutions, or partnerships? Share your details below and our sales team will connect with you within 24 business hours. Prefer email? Write to {CONTACT.email}.
           </SheetDescription>
           <div className="mt-10"><BriefForm key={key} initialType={inquiryType} cta={cta} idPrefix="brief" /></div>
         </div>

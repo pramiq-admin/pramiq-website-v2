@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useBrief } from "@/context/BriefContext";
 
-export const BriefButton = ({ label = "Request a Technical Brief", inquiryType = "General Inquiry", cta, testId, variant = "solid", className = "" }) => {
+export const BriefButton = ({ label = "Contact Sales", inquiryType = "General Inquiry", cta, testId, variant = "solid", className = "" }) => {
   const { open } = useBrief();
   return (
     <button

@@ -3,7 +3,7 @@
  "routes": [
   {
    "path": "/",
-   "title": "AI-Enabled Products & Decision Support Systems | PramIQ",
+   "title": "PramIQ - Intelligence Quantified",
    "description": "A deep-tech startup building AI-enabled products, predictive spatial analytics and decision support systems that turn complex physical data into executive…",
    "og": "/og/home.jpg",
    "src": "/industry/highway.webp",
@@ -193,23 +193,23 @@
   },
   {
    "path": "/about/team/sahil-chandel",
-   "title": "Sahil Chandel, AI Product Manager | PramIQ Technologies",
+   "title": "Sahil, AI Product Manager | PramIQ Technologies",
    "description": "AI Product Manager and Generative AI Specialist designing, developing, and deploying enterprise-grade AI platforms, Agentic AI systems, intelligent automation…",
    "og": "/og/about-team-sahil-chandel.jpg",
    "src": "/team/sahil-chandel.jpeg",
    "overline": "AI Product Manager",
-   "heading": "Sahil Chandel",
+   "heading": "Sahil",
    "sub": "Generative & Agentic AI",
    "portrait": true
   },
   {
    "path": "/contact",
-   "title": "Contact PramIQ — Request a Technical Brief",
-   "description": "Tell us about your program. PramIQ's architecture team responds within 24 business hours. sales@pramiq.in · +91-9971015575 · Noida, India.",
+   "title": "Contact Sales | PramIQ Technologies",
+   "description": "Have a question about InspectionIQ, custom AI solutions, or partnerships? Our sales team will connect with you within 24 business hours. sales@pramiq.in ·…",
    "og": "/og/contact.jpg",
    "src": "/media/road.jpg",
-   "overline": "Contact",
-   "heading": "Let's build something intelligent together"
+   "overline": "Contact Sales",
+   "heading": "Connect with Our Sales Team"
   },
   {
    "path": "/legal/privacy-notice",

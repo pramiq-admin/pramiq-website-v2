@@ -44,11 +44,36 @@ const Field = ({ id, label, error, children, optional }) => (
   </label>
 );
 
-const Success = ({ title = "Technical Brief Request Received" }) => (
+const DEFAULT_CONFIRMATION = {
+  title: "Inquiry Received",
+  message: "Thank you for contacting PramIQ Technologies Private Limited. Our sales team has received your message and will respond within 24 business hours.",
+};
+
+const CONFIRMATION_BY_TYPE = {
+  "InspectionIQ — AI Product Demo / Evaluation": {
+    title: "Demo Request Received",
+    message: "Thank you for your interest in InspectionIQ. Our sales team will reach out within 24 business hours to schedule your live walkthrough.",
+  },
+  "AI Decision Support System (DSS) & Strategic Consultancy": {
+    title: "Consultation Inquiry Received",
+    message: "Thank you for reaching out to PramIQ Technologies. Our sales team will connect with you within 24 business hours to discuss your requirements and align the right specialists.",
+  },
+  "Custom AI Framework Deployment (RoadIQ / EcoWatch / SecureIQ / UrbanWatch)": {
+    title: "Solution Inquiry Received",
+    message: "Thank you for your inquiry. Our sales team will get in touch within 24 business hours to understand your operational scope and next steps.",
+  },
+  "Prime Contractor / System Integrator Partnership": {
+    title: "Partnership Inquiry Received",
+    message: "Thank you for reaching out regarding a potential partnership. Our sales & partnerships team will respond within 24 business hours.",
+  },
+  "General Inquiry": DEFAULT_CONFIRMATION,
+};
+
+const Success = ({ title, message }) => (
   <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="py-10" data-testid="brief-success">
     <CheckCircle2 className="h-12 w-12 text-[#1C3FA0]" strokeWidth={1.5} />
     <h3 className="h3 mt-6">{title}</h3>
-    <p className="body mt-3">Our architecture team will respond within 24 business hours.</p>
+    <p className="body mt-3">{message}</p>
   </motion.div>
 );
 
@@ -68,7 +93,7 @@ const Chips = ({ group, picked, toggle, error, idPrefix }) => (
   </fieldset>
 );
 
-export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief", groups = [], hideType = false, submitLabel = "Submit Request", successTitle }) => {
+export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix = "brief", groups = [], hideType = false, submitLabel = "Send Inquiry", successTitle }) => {
   const { pathname } = useLocation();
   const [v, setV] = useState({ ...EMPTY, inquiry_type: normalizeType(initialType) });
   const [picks, setPicks] = useState({});
@@ -112,9 +137,11 @@ export const BriefForm = ({ initialType = "General Inquiry", cta = "", idPrefix 
     }
   };
 
+  const confirmation = CONFIRMATION_BY_TYPE[v.inquiry_type] || DEFAULT_CONFIRMATION;
+
   return (
     <AnimatePresence initial={false}>
-      {status === "done" ? <Success key="ok" title={successTitle} /> : (
+      {status === "done" ? <Success key="ok" title={successTitle || confirmation.title} message={confirmation.message} /> : (
         <form key="form" onSubmit={submit} noValidate className="space-y-5" data-testid={`${idPrefix}-form`}>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field id="name" label="Full name" error={errors.name}><input id={`${idPrefix}-name`} data-testid={`${idPrefix}-input-name`} className="field" value={v.name} onChange={set("name")} autoComplete="name" /></Field>

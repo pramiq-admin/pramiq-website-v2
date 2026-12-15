@@ -36,7 +36,7 @@ export default function Frameworks() {
     <div data-testid="frameworks-page">
       <PageHero testId="frameworks-hero" overline="Frameworks & Consulting" title="Modular AI-enabled DSS. Configured through consulting."
         body="RoadIQ, EcoWatch, SecureIQ and UrbanWatch are modular AI-enabled Decision Support System accelerators — not finished, off-the-shelf products. We configure them to your programs, data and workflows through strategic technical consulting.">
-        <BriefButton label="Request Consulting Brief" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-hero-cta" cta="frameworks-hero" />
+        <BriefButton label="Discuss DSS & Consulting" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-hero-cta" cta="frameworks-hero" />
       </PageHero>
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap border-t border-black/[0.08]">{DSS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>

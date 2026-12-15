@@ -43,7 +43,7 @@ export default function SectorDetail() {
           <Reveal delay={0.05}><h1 className="h1 mt-4 max-w-[900px]" data-testid="sector-title">{s.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal delay={0.1}><p className="body max-w-[600px]">{s.summary}</p></Reveal>
-            <Reveal delay={0.15}><BriefButton label="Request a Technical Brief" inquiryType={fws[0]?.name || "General Inquiry"} testId="sector-hero-cta" cta={`sector-${s.slug}`} /></Reveal>
+            <Reveal delay={0.15}><BriefButton label="Contact Sales" inquiryType={fws[0]?.name || "General Inquiry"} testId="sector-hero-cta" cta={`sector-${s.slug}`} /></Reveal>
           </div>
         </div>
       </section>

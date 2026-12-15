@@ -7,7 +7,7 @@ const GROUPS = [
   { key: "sectors", label: "Asset sectors", options: ["Power transmission", "Solar & wind farms", "Bridges & highways", "Telecom towers", "Industrial plants", "Ash dykes"] },
 ];
 
-const STEPS = ["Pick the sensors and assets you work with.", "We prepare a demo on matching sample data.", "Our team responds within 24 business hours to schedule a walkthrough."];
+const STEPS = ["Pick the sensors and assets you work with.", "We prepare a demo on matching sample data.", "Our sales team responds within 24 business hours to schedule a walkthrough."];
 
 export const DemoBooking = () => (
   <section id="demo" className="section scroll-mt-20 bg-[#F5F5F7]" data-testid="inspectioniq-demo-section">
@@ -25,7 +25,7 @@ export const DemoBooking = () => (
       </div>
       <Reveal delay={0.1} className="lg:col-span-7">
         <div className="rounded-[24px] bg-white p-6 sm:p-10" data-testid="inspectioniq-demo-card">
-          <BriefForm idPrefix="demo" cta="inspectioniq-demo" initialType={INQUIRY_TYPES[0]} groups={GROUPS} hideType submitLabel="Request Demo" successTitle="Demo Request Received" />
+          <BriefForm idPrefix="demo" cta="inspectioniq-demo" initialType={INQUIRY_TYPES[0]} groups={GROUPS} hideType submitLabel="Request Demo" />
         </div>
       </Reveal>
     </div>
