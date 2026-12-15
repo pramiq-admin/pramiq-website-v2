@@ -119,6 +119,43 @@ Measured against `next start` (`http://localhost:3000`) via headless Edge mobile
 ### TODO(human) Items (Phase 7)
 - Supply `NEXT_PUBLIC_GA_ID` in `frontend/.env` when GA4 is provisioned (and document `_ga` in `frontend/public/assets/consent/cookies.json`).
 
+## Phase 8: Security, Hosting and Hygiene
+
+### Summary of Changes
+- **Security headers:** Added `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()` in `frontend/next.config.js` (`headers()`) and mirrored them inside `<IfModule mod_headers.c>` in `frontend/public/.htaccess` for GoDaddy cPanel Apache hosting.
+- **Google Search Console verification:** Added optional `verification.google` in `frontend/src/app/layout.jsx` driven by `NEXT_PUBLIC_GSC_VERIFICATION` (added empty to `frontend/.env.example`).
+- **SEO verification script:** Added `frontend/scripts/seo-check.mjs` and `"seo:check": "node scripts/seo-check.mjs"` in `frontend/package.json`.
+
+### Supabase RLS Security Note
+- `frontend/src/lib/supabase.js` uses `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SUPABASE_INQUIRIES_TABLE` (which are compiled into browser JS).
+- Ensure **Row Level Security (RLS)** is enabled on `sales_enquiries` in Supabase with an **`INSERT`-only** policy for `anon` (and no public `SELECT`, `UPDATE`, or `DELETE` access).
+
+### GoDaddy cPanel Deploy Guide
+1. Run `npm run build:export` inside `frontend/` (this builds static HTML/CSS/JS into `frontend/out/` and copies `frontend/public/.htaccess` to `frontend/out/.htaccess`).
+2. In GoDaddy cPanel File Manager (`public_html/`), enable **Show Hidden Files (dotfiles)**.
+3. Keep `.well-known/` and `.ftpquota` untouched. Remove old site files (`assets/`, `hero/`, `industry/`, `team/`, `index.html`, `og-preview.webp`, `placeholder.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`).
+4. Upload and overwrite with everything **inside** `frontend/out/` (including `.htaccess`).
+5. `.htaccess` enforces `http -> https`, non-`www -> www` (`https://www.pramiq.in`), trailing-slash removal, all 6 `301` redirects, extensionless `.html` rewrites, security headers, and `ErrorDocument 404 /404.html`.
+
+### All `TODO(human)` Items
+1. `frontend/src/lib/schema.js`: Add `Organization.foundingDate` (ISO `YYYY-MM-DD`) once confirmed.
+2. `frontend/src/lib/schema.js`: Add official LinkedIn company URL to `Organization.sameAs` once created.
+3. `frontend/src/data/content.js`: Supply a dedicated railway image to replace temporary `/industry/highway.webp`.
+4. `frontend/src/data/seo.json`: Supply a dedicated `/og/sectors-railways.jpg` (`1200×630`) OG image to replace temporary `/og/sectors.jpg`.
+5. `frontend/.env`: Supply `NEXT_PUBLIC_GA_ID` when GA4 is provisioned (and document `_ga` in `frontend/public/assets/consent/cookies.json`).
+6. `frontend/.env`: Supply `NEXT_PUBLIC_GSC_VERIFICATION` for Google Search Console verification if using the HTML meta tag method.
+
+### How to Add a New Page
+1. **Data-driven page (new sector, framework, team member, or legal doc):**
+   - Add the entry to `SECTORS`, `FRAMEWORKS`, `TEAM`, or `legal.json` in `frontend/src/data/`.
+   - Add a matching entry (`path`, `title` `<= 60` chars, `description` `120–160` chars, `og`, `src`, `overline`, `heading`) to `frontend/src/data/seo.json`.
+   - The dynamic route (`generateStaticParams`), metadata (`getRouteMetadata`), JSON-LD schema, `/sitemap.xml`, and `/llms.txt` update automatically.
+2. **Standalone page (new top-level route):**
+   - Create `frontend/src/app/<route>/page.jsx` exporting `export const metadata = getRouteMetadata("/<route>");` and rendering `<JsonLd data={breadcrumbSchema([...])} />`.
+   - Add the route entry to `frontend/src/data/seo.json`; `/sitemap.xml` picks it up automatically (unless `"noindex": true`).
+   - Run `npm run seo:check` inside `frontend/` to verify build, metadata, headings, `alt` tags, JSON-LD, and sitemap rules.
+
+
 
 
 

@@ -1,5 +1,12 @@
 const isStaticExport = process.env.NEXT_STATIC_EXPORT === "true";
 
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   turbopack: {
@@ -13,6 +20,14 @@ const nextConfig = {
   },
   ...(!isStaticExport
     ? {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: SECURITY_HEADERS,
+            },
+          ];
+        },
         async redirects() {
           return [
             {

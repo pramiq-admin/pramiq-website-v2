@@ -59,7 +59,8 @@
     "build": "next build",
     "build:export": "node -e \"process.env.NEXT_STATIC_EXPORT='true'; const {execSync}=require('child_process'), fs=require('fs'); execSync('npx next build', {stdio: 'inherit'}); fs.copyFileSync('public/.htaccess', 'out/.htaccess');\"",
     "start": "next start",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "seo:check": "node scripts/seo-check.mjs"
   },
   "browserslist": {
     "production": [
