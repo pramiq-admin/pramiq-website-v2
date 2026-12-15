@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { LEADERSHIP_PROGRAMS, EDGE_STEPS } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
 import { TextLink } from "@/components/site/Pill";
-import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
+import { PageHero, SectionHead } from "@/components/site/Sections";
 import { GovernanceGrid } from "@/components/site/Trust";
 import { getRouteMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -61,11 +60,9 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10"><Link href="/about/team" className="pill-btn" data-testid="company-team-cta">Leadership & Team</Link></Reveal>
         </div>
       </section>
       <GovernanceGrid testId="company-governance" />
-      <ClosingCTA testId="company-closing-cta" />
     </div>
   );
 }

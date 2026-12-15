@@ -73,7 +73,7 @@ const MobileMenu = ({ onClose }) => (
         )}
       </motion.div>
     ))}
-    <BriefButton label="Contact Sales" testId="mobile-nav-cta" cta="mobile-nav" className="mt-8 w-full" />
+    <BriefButton label="Start a Conversation" testId="mobile-nav-cta" cta="mobile-nav" className="mt-8 w-full" />
   </motion.div>
 );
 

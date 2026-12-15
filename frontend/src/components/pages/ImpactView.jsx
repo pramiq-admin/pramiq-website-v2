@@ -6,7 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CASES, CASE_FILTERS, FRAMEWORKS, fwPath } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
-import { ClosingCTA, PageHero } from "@/components/site/Sections";
+import { PageHero } from "@/components/site/Sections";
 
 const Case = ({ c, i }) => {
   const fw = FRAMEWORKS.find((f) => f.slug === c.framework);
@@ -87,7 +87,6 @@ export const ImpactView = () => {
           <AnimatePresence mode="popLayout">{list.map((c, i) => <Case key={c.slug} c={c} i={i} />)}</AnimatePresence>
         </div>
       </section>
-      <ClosingCTA testId="pedigree-closing-cta" />
     </div>
   );
 };

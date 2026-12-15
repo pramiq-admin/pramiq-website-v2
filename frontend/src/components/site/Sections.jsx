@@ -9,7 +9,7 @@ export const SectionHead = ({ overline, title, body, className = "", center }) =
   </div>
 );
 
-export const ClosingCTA = ({ title = "Let's build something intelligent together.", subtitle, label = "Contact Sales", inquiryType, testId = "closing-cta" }) => (
+export const ClosingCTA = ({ title = "Let's build something intelligent together.", subtitle, label = "Start a Conversation", inquiryType = "General Inquiry", testId = "closing-cta" }) => (
   <section className="section bg-white" data-testid="closing-cta-section">
     <div className="wrap text-center">
       <Reveal><h2 className="mx-auto max-w-[900px] text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-5xl lg:text-[72px]">{title}</h2></Reveal>

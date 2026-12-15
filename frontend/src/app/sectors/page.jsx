@@ -34,7 +34,7 @@ export default function SectorsPage() {
           ))}
         </div>
       </section>
-      <ClosingCTA testId="sectors-closing-cta" />
+      <ClosingCTA label="Scope a Solution" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="sectors-closing-cta" />
     </div>
   );
 }

@@ -19,11 +19,11 @@ export default function ContactPage() {
 
   return (
     <section className="bg-white pb-[88px] pt-36 lg:pb-[140px] lg:pt-44" data-testid="contact-page">
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact Sales", path: "/contact" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <JsonLd data={contactPageSchema()} />
       <div className="wrap grid grid-cols-1 gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Reveal><Overline>Contact Sales</Overline></Reveal>
+          <Reveal immediate><Overline>Contact</Overline></Reveal>
           <Reveal delay={0.05}><h1 className="h1 mt-5">Connect with Our Sales Team.</h1></Reveal>
           <Reveal delay={0.1}><p className="body mt-6">Have a question about InspectionIQ, custom AI solutions, or partnerships? Share your details below and our sales team will connect with you within 24 business hours.</p></Reveal>
           <div className="mt-12 space-y-6">

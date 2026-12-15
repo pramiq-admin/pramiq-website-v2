@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FRAMEWORKS, fwPath } from "@/data/content";
 import { CompareSlider } from "./CompareSlider";
-import { TextLink } from "./Pill";
+import { BriefButton } from "./Pill";
 
 const Tabs = ({ active, setActive }) => (
   <div className="flex justify-start overflow-x-auto pb-1 sm:justify-center" data-lenis-prevent>
@@ -38,7 +38,7 @@ const KpiCard = ({ f }) => (
       <p className="caption">Founder's prior delivery pedigree</p>
       <p className="mt-1 text-[15px] font-medium text-[#1D1D1F]">{f.reference.replace("Founder's prior delivery pedigree: ", "")}</p>
     </div>
-    <div className="mt-auto pt-6"><TextLink to={fwPath(f)} testId={`stage-explore-${f.slug}`}>{f.product ? "Explore Product" : "Explore DSS Framework"}</TextLink></div>
+    <div className="mt-auto pt-6"><BriefButton variant="link" label="Request a Tailored Solution" inquiryType="Custom AI Framework Deployment (RoadIQ / EcoWatch / SecureIQ / UrbanWatch)" testId={`stage-deploy-${f.slug}`} cta={`stage-${f.slug}`} /></div>
   </motion.div>
 );
 

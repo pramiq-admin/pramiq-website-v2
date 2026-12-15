@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FRAMEWORKS, TECH_STACK } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
-import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, PageHero, SectionHead } from "@/components/site/Sections";
 import { getRouteMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -42,9 +41,7 @@ export default function FrameworksPage() {
     <div data-testid="frameworks-page">
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Frameworks & Consulting", path: "/frameworks" }])} />
       <PageHero testId="frameworks-hero" overline="Frameworks & Consulting" title="Modular AI-enabled DSS. Configured through consulting."
-        body="RoadIQ, EcoWatch, SecureIQ and UrbanWatch are modular AI-enabled Decision Support System accelerators — not finished, off-the-shelf products. We configure them to your programs, data and workflows through strategic technical consulting.">
-        <BriefButton label="Discuss DSS & Consulting" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-hero-cta" cta="frameworks-hero" />
-      </PageHero>
+        body="RoadIQ, EcoWatch, SecureIQ and UrbanWatch are modular AI-enabled Decision Support System accelerators — not finished, off-the-shelf products. We configure them to your programs, data and workflows through strategic technical consulting." />
       <section className="bg-white pb-[88px] lg:pb-[140px]">
         <div className="wrap border-t border-black/[0.08]">{DSS.map((f, i) => <Row key={f.slug} f={f} i={i} />)}</div>
         <div className="wrap mt-12">
@@ -70,7 +67,7 @@ export default function FrameworksPage() {
           </div>
         </div>
       </section>
-      <ClosingCTA testId="frameworks-closing-cta" />
+      <ClosingCTA label="Request a Tailored Solution" inquiryType="AI Decision Support System (DSS) & Strategic Consultancy" testId="frameworks-closing-cta" />
     </div>
   );
 }

@@ -27,7 +27,7 @@ export const FrameworkDetailView = ({ f }) => {
           <Reveal immediate><h1 className="mt-4 text-[56px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[80px] lg:text-[112px]" data-testid="framework-title">{f.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal immediate><p className="body max-w-[620px]">{f.tagline} {f.coreCapability}</p></Reveal>
-            <Reveal immediate><BriefButton label={isProduct ? "Schedule a Live Product Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>
+            {isProduct && <Reveal immediate><BriefButton label="Schedule a Live Demo" inquiryType={f.name} testId="framework-hero-cta" cta={`framework-${f.slug}`} /></Reveal>}
           </div>
           <Reveal immediate className="mt-14"><CompareSlider framework={f} className="lg:aspect-[21/9]" /></Reveal>
         </div>
@@ -80,7 +80,7 @@ export const FrameworkDetailView = ({ f }) => {
           {others.map((o) => <Link key={o.slug} href={fwPath(o)} className="pill-btn-ghost !min-h-[40px] !px-5 !py-2 !text-[14px]" data-testid={`other-framework-${o.slug}`}>{o.name}</Link>)}
         </div>
       </section>
-      <ClosingCTA label={isProduct ? "Book an InspectionIQ Demo" : "Discuss Custom Deployment"} inquiryType={f.name} testId="framework-closing-cta" />
+      <ClosingCTA label={isProduct ? "Schedule a Live Demo" : "Request a Tailored Solution"} inquiryType={f.name} testId="framework-closing-cta" />
     </div>
   );
 };

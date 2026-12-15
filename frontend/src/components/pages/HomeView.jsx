@@ -52,9 +52,6 @@ const Hero = () => {
           <p className="mt-7 max-w-[620px] text-[17px] leading-[1.6] text-[#424245] sm:text-[18px]" data-testid="hero-subheadline">
             PramIQ is a founder-led deep-tech company building AI-enabled products, AI-enabled Decision Support Systems and predictive spatial analytics that turn fragmented infrastructure data into decisions.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <BriefButton label="Contact Sales" testId="hero-cta-request-brief" cta="hero" />
-          </div>
         </div>
         <div className="relative lg:col-span-5">
           <div className="lg:origin-left lg:scale-[1.28] xl:scale-[1.34]">
@@ -216,7 +213,7 @@ const ProductSpotlight = () => (
           <h2 className="mt-4 text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px]">InspectionIQ</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-zinc-300">A ready-to-launch, generalized inspection platform for physical infrastructure — fusing LiDAR, Aerial, Drone, Thermal and 3D imagery into AI-detected defects and prioritized maintenance decisions.</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <BriefButton label="Book an InspectionIQ Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!bg-white !text-[#1D1D1F]" />
+            <BriefButton variant="link" label="Schedule a Live Demo" inquiryType="InspectionIQ" testId="home-product-demo" cta="home-product" className="!text-white hover:!text-[#8FA8FF]" />
           </div>
         </div>
         <Image src="/media/solar.webp" alt="InspectionIQ drone inspection of a solar array" width={1440} height={1080} sizes="(max-width: 1024px) 100vw, 50vw" className="h-64 w-full object-cover sm:h-80 lg:h-full" />

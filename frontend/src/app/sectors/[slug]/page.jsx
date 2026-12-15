@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FRAMEWORKS, SECTORS, fwPath } from "@/data/content";
 import { Reveal, Overline } from "@/components/site/Motion";
-import { BriefButton } from "@/components/site/Pill";
 import { ClosingCTA, SectionHead } from "@/components/site/Sections";
 import { SectorParallax } from "@/components/site/SectorParallax";
 import { getRouteMetadata } from "@/lib/seo";
@@ -62,7 +61,6 @@ export default async function SectorDetailPage({ params }) {
           <Reveal immediate><h1 className="h1 mt-4 max-w-[900px]" data-testid="sector-title">{s.name}</h1></Reveal>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal immediate><p className="body max-w-[600px]">{s.summary}</p></Reveal>
-            <Reveal immediate><BriefButton label="Contact Sales" inquiryType={fws[0]?.name || "General Inquiry"} testId="sector-hero-cta" cta={`sector-${s.slug}`} /></Reveal>
           </div>
         </div>
       </section>
@@ -92,7 +90,7 @@ export default async function SectorDetailPage({ params }) {
           </ul>
         </div>
       </section>
-      <ClosingCTA inquiryType={fws[0]?.name} testId="sector-closing-cta" />
+      <ClosingCTA label="Scope a Solution" inquiryType={fws[0]?.name || "AI Decision Support System (DSS) & Strategic Consultancy"} testId="sector-closing-cta" />
     </div>
   );
 }

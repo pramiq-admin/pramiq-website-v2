@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Linkedin, X } from "lucide-react";
 import { TEAM } from "@/data/content";
 import { Reveal } from "@/components/site/Motion";
-import { ClosingCTA, PageHero } from "@/components/site/Sections";
+import { PageHero } from "@/components/site/Sections";
 
 const Card = ({ m, onOpen, i }) => (
   <Reveal delay={i * 0.08}>
@@ -129,7 +129,6 @@ export const TeamView = ({ member = null }) => {
         </div>
       </section>
       <Profile m={active} onClose={() => setActive(null)} />
-      <ClosingCTA testId="team-closing-cta" />
     </div>
   );
 };
