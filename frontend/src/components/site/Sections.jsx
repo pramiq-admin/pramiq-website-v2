@@ -29,20 +29,3 @@ export const PageHero = ({ overline, title, body, children, testId }) => (
     </div>
   </section>
 );
-
-export const Marquee = ({ items, testId = "marquee" }) => (
-  <div className="relative overflow-hidden" data-testid={testId} aria-label={items.join(", ")}>
-    <div className="marquee-track flex w-max">
-      {[0, 1].map((k) => (
-        <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
-          {[...items, ...items].map((t, i) => (
-            <span key={i} className="flex items-center whitespace-nowrap text-[44px] font-semibold tracking-[-0.03em] text-[#3D3D3D] sm:text-[64px] lg:text-[88px]">
-              <span className="px-8 lg:px-12">{t}</span>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#1C3FA0]" />
-            </span>
-          ))}
-        </div>
-      ))}
-    </div>
-  </div>
-);
